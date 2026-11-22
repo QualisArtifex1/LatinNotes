@@ -1,0 +1,398 @@
+/* Qualis Artifex theme: parchment, ink, gold and deep red — shared with the main site.
+   Loaded after compact-header.css so it can restyle existing pieces. */
+:root {
+  --qa-parchment: #f4ecdc;
+  --qa-paper: #fffcf5;
+  --qa-ink: #2b2118;
+  --qa-muted: #6f6253;
+  --qa-line: #e2d5bd;
+  --qa-gold: #b8862f;
+  --qa-gold-soft: #f6e7c4;
+  --qa-red: #8f2f2f;
+  --qa-red-dark: #6f2222;
+  --qa-focus: #b8862f;
+}
+.dark {
+  --qa-parchment: #17120d;
+  --qa-paper: #221b14;
+  --qa-ink: #f3e9d6;
+  --qa-muted: #b5a690;
+  --qa-line: #4a3c2c;
+  --qa-gold: #e0b35a;
+  --qa-gold-soft: #3a2d1a;
+  --qa-red: #e07a6a;
+  --qa-red-dark: #f09a8a;
+}
+
+body, #root > div { background: var(--qa-parchment) !important; color: var(--qa-ink); }
+:focus-visible { outline: 3px solid var(--qa-focus); outline-offset: 2px; }
+
+/* ---------- Header ---------- */
+.compact-header, #root header { background: var(--qa-paper) !important; border-color: var(--qa-line) !important; color: var(--qa-ink) !important; }
+.qa-home-link { color: var(--qa-red); text-decoration: none; font-family: 'EB Garamond', serif; }
+.qa-home-link:hover { text-decoration: underline; text-underline-offset: 4px; }
+.dark .qa-home-link { color: var(--qa-gold); }
+.snapshot-bar { background: var(--qa-parchment) !important; border-color: var(--qa-line) !important; color: var(--qa-muted) !important; }
+
+/* ---------- Shared buttons ---------- */
+.qa-btn { display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px; border-radius: 9px; border: 1px solid var(--qa-line); background: var(--qa-paper); color: var(--qa-ink); font-weight: 600; font-size: 14px; cursor: pointer; white-space: nowrap; }
+.qa-btn:hover { border-color: var(--qa-gold); }
+.qa-btn-primary { background: var(--qa-red); border-color: var(--qa-red); color: #fff; }
+.qa-btn-primary:hover { background: var(--qa-red-dark); }
+.dark .qa-btn-primary { color: #1a120b; }
+.qa-btn-quiet { background: transparent; border-color: transparent; color: var(--qa-muted); }
+
+/* ---------- Start screen ---------- */
+#root main > div:has(.qa-start) { background: var(--qa-parchment) !important; }
+#root main div:has(> .qa-start) { background: var(--qa-paper) !important; border-color: var(--qa-line) !important; box-shadow: 0 18px 50px rgba(60, 40, 15, .12) !important; }
+.qa-start-heading { padding: 28px 24px 12px; text-align: center; }
+.qa-start-heading h2 { font-family: 'EB Garamond', serif; font-size: 36px; font-weight: 700; color: var(--qa-red); margin: 0; }
+.dark .qa-start-heading h2 { color: var(--qa-gold); }
+.qa-start-heading p { color: var(--qa-muted); margin: 6px 0 0; font-size: 15px; }
+.qa-start button[type=submit] { background: var(--qa-red) !important; padding: 10px 28px !important; font-size: 16px; }
+.qa-start button[type=submit]:hover { background: var(--qa-red-dark) !important; }
+.qa-start textarea { background: var(--qa-paper) !important; border-color: var(--qa-line) !important; font-size: 19px; }
+.qa-start .meet-authors { padding: 10px 12px; border: 1px dashed var(--qa-line); border-radius: 10px; }
+
+.qa-restore { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin: 16px 16px 0; padding: 14px 16px; border-radius: 12px; background: var(--qa-gold-soft); border: 1px solid var(--qa-gold); color: var(--qa-ink); text-align: left; }
+.qa-restore strong { font-family: 'EB Garamond', serif; font-size: 20px; }
+.qa-restore p { margin: 2px 0 0; font-size: 13px; color: var(--qa-muted); }
+.qa-restore-actions { display: flex; gap: 8px; }
+
+/* ---------- Toolbar ---------- */
+.annotation-toolbar { gap: 14px !important; align-items: flex-end !important; }
+.annotation-toolbar > div[data-tool-group]::before { color: var(--qa-muted) !important; font-size: 11px !important; }
+.annotation-toolbar [data-tool-group=Color] button { width: 30px !important; height: 30px !important; }
+.annotation-toolbar [data-tool-group=Mark] button { width: 34px !important; height: 34px !important; font-size: 20px !important; }
+.annotation-toolbar [data-tool-group=Annotate] button { display: inline-flex; align-items: center; gap: 4px; min-height: 36px; padding: 6px 9px !important; }
+.qa-tool-label { font-size: 13px; font-weight: 600; }
+.qa-tool-inline { display: inline-flex; align-items: center; gap: 5px; font-size: 13px; font-weight: 600; }
+.annotation-toolbar [data-tool-group=Session] > div > button { padding: 7px 10px !important; }
+.qa-underline-glyph { font-weight: 700; text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 3px; font-size: 16px; padding: 0 4px; }
+.qa-more-button { min-height: 36px; padding: 6px 12px; border-radius: 9px; border: 1px solid var(--qa-line); background: var(--qa-paper); color: var(--qa-ink); font-size: 13px; font-weight: 600; }
+.qa-more-panel { position: absolute; top: calc(100% + 8px); left: 0; z-index: 1200; display: grid; gap: 6px; padding: 12px 14px; min-width: 240px; background: var(--qa-paper); color: var(--qa-ink); border: 1px solid var(--qa-line); border-radius: 12px; box-shadow: 0 12px 30px rgba(40, 25, 10, .18); }
+.qa-more-panel p { margin: 4px 0 0; font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--qa-muted); font-weight: 600; }
+.qa-more-panel button { min-width: 34px; min-height: 34px; font-size: 18px; }
+.annotation-toolbar { flex-wrap: wrap !important; row-gap: 10px !important; }
+.annotation-toolbar > div.qa-status-slot { flex: 1 0 auto !important; min-width: max-content !important; }
+.annotation-toolbar > div:last-child { flex-wrap: nowrap; margin-left: auto; }
+.qa-status-slot { display: flex; align-items: center; justify-content: center; align-self: center; }
+.qa-save-status { font-size: 12px; font-weight: 600; color: #2f7a4f; background: #e8f5ec; border-radius: 999px; padding: 4px 10px; white-space: nowrap; }
+.qa-save-status.is-error { color: #9b1c1c; background: #fde8e8; }
+.dark .qa-save-status { background: #173323; color: #8fdcab; }
+#qa-commentary-toggle { background: var(--qa-red) !important; }
+#qa-commentary-toggle[aria-pressed=false] { background: var(--qa-paper) !important; color: var(--qa-red) !important; box-shadow: inset 0 0 0 1px var(--qa-red) !important; }
+.annotation-toolbar > div:last-child > button:last-child { background: var(--qa-ink) !important; color: var(--qa-paper) !important; }
+
+/* ---------- Reading surface ---------- */
+#editor-container { background: var(--qa-paper) !important; }
+.dark #editor-container { background: var(--qa-paper) !important; }
+main > div > div:has(> #editor-container) { background: var(--qa-paper) !important; border-color: var(--qa-line) !important; }
+.notes-drawer { background: var(--qa-parchment) !important; border-color: var(--qa-line) !important; }
+
+/* Bolder highlight colors that stay distinct for color-blind readers (Okabe–Ito based)
+   and on washed-out projectors. Dark ink on every color. */
+.qa-highlight-red { --highlight-color: #f4796b; }
+.qa-highlight-orange { --highlight-color: #f5a623; }
+.qa-highlight-yellow { --highlight-color: #f2e33b; }
+.qa-highlight-green { --highlight-color: #34c39a; }
+.qa-highlight-blue { --highlight-color: #5eb1ef; }
+.qa-highlight-purple { --highlight-color: #d08fd8; }
+.qa-swatch { display: inline-block; width: 16px; height: 16px; border-radius: 4px; background: var(--highlight-color); box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .25); flex: none; }
+
+/* ---------- Color key ---------- */
+.qa-color-key { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; padding: 8px 16px; border-bottom: 1px solid var(--qa-line); background: var(--qa-parchment); font-size: 13px; color: var(--qa-ink); }
+.qa-color-key-title { font-weight: 700; text-transform: uppercase; letter-spacing: .06em; font-size: 11px; color: var(--qa-muted); margin-right: 4px; }
+.qa-color-key-hint { color: var(--qa-muted); font-style: italic; }
+.qa-key-item { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--qa-line); background: var(--qa-paper); color: var(--qa-ink); font-weight: 600; }
+.qa-key-item input { border: 0; outline: 0; background: transparent; color: inherit; width: 160px; font-weight: 600; }
+.qa-key-add { border: 1px dashed var(--qa-line); background: transparent; border-radius: 999px; padding: 4px 8px; color: var(--qa-muted); font-size: 13px; }
+
+/* ---------- Quick dictionary popup ---------- */
+.qa-gloss { position: fixed; z-index: 2000; padding: 14px 16px; background: var(--qa-paper); color: var(--qa-ink); border: 1px solid var(--qa-gold); border-radius: 14px; box-shadow: 0 16px 40px rgba(40, 25, 10, .25); max-height: 60vh; overflow: auto; }
+.qa-gloss-head { display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--qa-line); padding-bottom: 6px; margin-bottom: 8px; }
+.qa-gloss-word { font: italic 700 24px 'EB Garamond', serif; color: var(--qa-red); }
+.dark .qa-gloss-word { color: var(--qa-gold); }
+.qa-gloss-close { font-size: 22px; line-height: 1; padding: 0 6px; color: var(--qa-muted); }
+.qa-gloss-entry { padding: 6px 0; border-bottom: 1px dashed var(--qa-line); }
+.qa-gloss-lemma { font: 700 18px 'EB Garamond', serif; }
+.qa-gloss-lemma span { font: 500 12px Inter, sans-serif; color: var(--qa-muted); margin-left: 8px; }
+.qa-gloss-meaning { font-size: 14px; margin-top: 2px; }
+.qa-gloss-forms { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+.qa-gloss-forms span { font-size: 11px; padding: 2px 7px; border-radius: 999px; background: var(--qa-gold-soft); }
+.qa-gloss-muted { font-size: 13px; color: var(--qa-muted); margin: 6px 0; }
+.qa-gloss-full { margin-top: 10px; font-size: 13px; font-weight: 700; color: var(--qa-red); }
+.dark .qa-gloss-full { color: var(--qa-gold); }
+
+/* ---------- Commentary panel ---------- */
+#qa-commentary-panel { background: var(--qa-paper) !important; border-top: 1px solid var(--qa-gold) !important; color: var(--qa-ink) !important; }
+#qa-commentary-panel summary, .qa-note-link { color: var(--qa-red) !important; }
+.dark #qa-commentary-panel summary, .dark .qa-note-link { color: var(--qa-gold) !important; }
+.qa-panel-body .qa-note-selected { border-left-color: var(--qa-gold) !important; background: var(--qa-gold-soft) !important; }
+.qa-commentary-selected { background: var(--qa-gold-soft) !important; }
+.qa-resize-handle { height: 12px; cursor: ns-resize; display: grid; place-items: center; touch-action: none; }
+.qa-resize-handle::before { content: ''; width: 48px; height: 4px; border-radius: 999px; background: var(--qa-line); }
+.qa-resize-handle:hover::before, .qa-resize-handle:focus-visible::before { background: var(--qa-gold); }
+
+/* ---------- Shortcut sheet ---------- */
+#qa-shortcuts { width: min(560px, calc(100vw - 32px)); padding: 24px 28px; border: 1px solid var(--qa-gold); border-radius: 16px; background: var(--qa-paper); color: var(--qa-ink); }
+#qa-shortcuts::backdrop { background: rgba(20, 12, 4, .5); }
+#qa-shortcuts h2 { font: 700 28px 'EB Garamond', serif; margin: 0 0 12px; color: var(--qa-red); }
+#qa-shortcuts dl { display: grid; grid-template-columns: max-content 1fr; gap: 8px 18px; margin: 0 0 18px; font-size: 14px; }
+#qa-shortcuts dt { text-align: right; }
+#qa-shortcuts kbd { display: inline-block; min-width: 22px; padding: 2px 7px; border: 1px solid var(--qa-line); border-bottom-width: 3px; border-radius: 6px; background: var(--qa-parchment); font: 600 12px Inter, sans-serif; text-align: center; }
+
+/* ---------- Phones ---------- */
+@media (max-width: 640px) {
+  .annotation-toolbar { position: fixed !important; left: 0; right: 0; bottom: 0; z-index: 1500; flex-wrap: nowrap !important; overflow-x: auto; padding: 8px 10px calc(8px + env(safe-area-inset-bottom)) !important; background: var(--qa-paper) !important; border-top: 1px solid var(--qa-line) !important; box-shadow: 0 -8px 24px rgba(40, 25, 10, .12) !important; gap: 10px !important; }
+  /* A transformed ancestor would trap the fixed toolbar, so drop the entrance animation here. */
+  .animate-fadeInUp:has(> .annotation-toolbar) { transform: none !important; animation: none !important; opacity: 1 !important; }
+  .snapshot-bar { flex-wrap: nowrap !important; overflow-x: auto; padding: 4px 12px !important; }
+  .annotation-toolbar > div[data-tool-group] { padding-top: 0 !important; min-height: 0 !important; }
+  .annotation-toolbar > div[data-tool-group]::before { display: none; }
+  .annotation-toolbar [data-tool-group=Color] button { width: 38px !important; height: 38px !important; }
+  .annotation-toolbar [data-tool-group=Mark], .annotation-toolbar [data-tool-group=Text], .annotation-toolbar .qa-status-slot { display: none !important; }
+  .qa-more-panel { position: fixed; top: auto; bottom: 72px; left: 12px; right: 12px; }
+  #root main > div > div:has(> #editor-container) { margin-bottom: 70px; }
+  .latin-page { padding: 20px 14px !important; }
+  .qa-color-key { padding: 6px 10px; }
+  .qa-start-heading h2 { font-size: 28px; }
+}
+.snapshot-bar button{white-space:nowrap}
+
+/* ---------- Saved-slot hover preview ---------- */
+.qa-slot-tip { position: absolute; top: calc(100% + 8px); left: 50%; transform: translateX(-50%); z-index: 1300; display: grid; gap: 3px; width: max-content; max-width: 260px; padding: 9px 12px; text-align: left; white-space: normal; background: var(--qa-ink); color: var(--qa-paper); border-radius: 10px; box-shadow: 0 10px 24px rgba(30, 20, 8, .3); opacity: 0; pointer-events: none; transition: opacity .12s; }
+.qa-slot-tip strong { font: 700 15px 'EB Garamond', serif; color: var(--qa-gold); }
+.qa-slot-tip em { font: italic 15px/1.3 'EB Garamond', serif; }
+.qa-slot-tip small { font-size: 11px; opacity: .75; }
+button:hover > .qa-slot-tip, button:focus-visible > .qa-slot-tip, .group:hover > button > .qa-slot-tip { opacity: 1; }
+[data-tool-group=Session] .qa-slot-tip { left: auto; right: -6px; transform: none; }
+
+/* ---------- More room for the reading ---------- */
+/* Toolbar: one row, no group captions (names stay in each button's tooltip). */
+.annotation-toolbar { padding: 4px 0 6px !important; gap: 8px !important; row-gap: 6px !important; align-items: center !important; }
+.annotation-toolbar > div[data-tool-group] { padding-top: 0 !important; min-height: 0 !important; }
+.annotation-toolbar > div[data-tool-group]::before { display: none !important; }
+.annotation-toolbar [data-tool-group=Color] button { width: 26px !important; height: 26px !important; }
+.annotation-toolbar [data-tool-group=Mark] button { width: 28px !important; height: 28px !important; font-size: 18px !important; }
+.annotation-toolbar [data-tool-group=Annotate] button, .annotation-toolbar [data-tool-group=Session] > div > button, .qa-more-button { min-height: 32px !important; padding: 4px 8px !important; }
+.annotation-toolbar > div:last-child > button, #qa-commentary-toggle { padding: 6px 12px !important; }
+#root main > div > div.animate-fadeInUp:has(> .annotation-toolbar) { margin-bottom: 0; }
+#root main > div:has(#editor-container) { padding-top: 6px !important; }
+#root main > div > div:has(> #editor-container) { margin-top: 6px !important; }
+
+
+/* Header: slimmer, and the share links sit inside it on wide screens. */
+.compact-header { min-height: 46px !important; padding: 4px 20px !important; }
+.compact-header button { min-height: 30px !important; }
+.qa-tools-toggle { border: 1px solid var(--qa-line) !important; border-radius: 8px; background: var(--qa-paper); color: var(--qa-ink); font-weight: 600; font-size: 13px !important; padding: 4px 10px !important; }
+.qa-tools-toggle.is-hidden { background: var(--qa-gold-soft); border-color: var(--qa-gold) !important; }
+.snapshot-bar { padding: 2px 20px !important; min-height: 0; }
+.snapshot-bar .before-you-read-panel > summary, .snapshot-bar > details > summary { padding-top: 2px; padding-bottom: 2px; }
+@media (min-width: 1280px) {
+  #root > div { position: relative; }
+  #root > div > .snapshot-bar { position: absolute; top: 0; left: 210px; height: 46px; z-index: 61; border: 0 !important; background: transparent !important; padding: 0 !important; gap: 14px; }
+}
+/* Attribution moves under the reading instead of above it. */
+#root > div > #qa-commentary-credit { order: 10; text-align: center; padding: 2px 12px !important; font-size: 10.5px !important; }
+#root > div > main { order: 5; }
+/* Thinner color key; it hides itself when there is nothing to show and the tools are hidden. */
+.qa-color-key { padding: 3px 14px !important; gap: 6px; font-size: 12px; }
+.qa-key-item { padding: 2px 9px; }
+.qa-key-add { padding: 2px 6px; font-size: 12px; }
+body.qa-tools-hidden .qa-color-key:has(.qa-color-key-hint) { display: none; }
+body.qa-tools-hidden .qa-key-add { display: none; }
+
+/* Tools hidden: no toolbar at all. */
+body.qa-tools-hidden .annotation-toolbar { display: none !important; }
+body.qa-tools-hidden #root main > div:has(#editor-container) { padding-top: 4px !important; }
+
+/* Floating palette above the selected word. */
+.qa-palette { position: fixed; z-index: 1900; display: flex; align-items: center; gap: 5px; padding: 6px 8px; width: max-content; background: var(--qa-paper); border: 1px solid var(--qa-gold); border-radius: 999px; box-shadow: 0 10px 26px rgba(40, 25, 10, .22); }
+.qa-palette button { width: 32px; height: 32px; border-radius: 999px; display: grid; place-items: center; font-size: 15px; color: var(--qa-ink); }
+.qa-palette button:hover { background: var(--qa-gold-soft); }
+.qa-palette button:disabled { opacity: .35; }
+.qa-palette .qa-palette-color { background: var(--highlight-color); box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .2); }
+.qa-palette .qa-palette-color:hover { background: var(--highlight-color); transform: scale(1.12); }
+.qa-palette .is-on { box-shadow: 0 0 0 2px var(--qa-paper), 0 0 0 4px var(--qa-ink); }
+.qa-palette-u { font-weight: 800; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.qa-palette-clear { color: var(--qa-red) !important; }
+.qa-palette-sep { width: 1px; height: 22px; background: var(--qa-line); margin: 0 2px; }
+@media (max-width: 640px) { body:not(.qa-tools-hidden) .qa-palette { display: none; } }
+@media (max-width: 1300px) { .annotation-toolbar > div.qa-status-slot { display: none !important; } .annotation-toolbar { gap: 6px !important; } }
+@media (max-width: 1300px) {
+  .annotation-toolbar > div[data-tool-group] { padding-right: 6px !important; gap: 3px !important; }
+  .annotation-toolbar [data-tool-group=Color] button { width: 22px !important; height: 22px !important; }
+  .annotation-toolbar [data-tool-group=Mark] button { width: 24px !important; height: 24px !important; font-size: 16px !important; }
+  
+  .annotation-toolbar > div:last-child { gap: 4px !important; }
+}
+#root > div > #qa-commentary-credit { background: var(--qa-parchment) !important; color: var(--qa-muted) !important; border-top: 1px solid var(--qa-line); }
+@media (max-width: 640px) {
+  .qa-palette { gap: 2px; padding: 5px 6px; }
+  .qa-palette button { width: 30px; height: 30px; }
+  .compact-header h1 { font-size: 19px !important; }
+  .compact-help { display: none; } /* keyboard shortcuts don't apply on touch screens */
+  .qa-tools-toggle { padding: 3px 8px !important; font-size: 12px !important; }
+  body.qa-tools-hidden .snapshot-bar { display: none !important; }
+}
+
+/* Color key: all six cases always visible; colors in use are emphasized. */
+.qa-key-item { opacity: .72; }
+.qa-key-item.is-used, .qa-key-item.is-editing, .qa-key-item:hover { opacity: 1; }
+.qa-key-item.is-used { border-color: var(--qa-gold); }
+.qa-key-item.is-custom span:last-child { font-style: italic; }
+.qa-key-reset { font-size: 12px; color: var(--qa-muted); text-decoration: underline; text-underline-offset: 3px; padding: 2px 6px; }
+body.qa-tools-hidden .qa-key-reset { display: none; }
+#qa-flash { position: fixed; left: 50%; bottom: 60px; transform: translateX(-50%) translateY(10px); z-index: 3000; padding: 10px 18px; border-radius: 999px; background: var(--qa-ink); color: var(--qa-paper); font-size: 14px; font-weight: 600; opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s; }
+#qa-flash.is-on { opacity: 1; transform: translateX(-50%); }
+
+/* ---------- Share & open ---------- */
+.snapshot-bar .qa-share-button { text-decoration: none !important; padding: 4px 12px !important; border: 1px solid var(--qa-gold); border-radius: 8px; background: var(--qa-gold-soft); color: var(--qa-ink); font-weight: 600; font-size: 13px; }
+.qa-received { display: inline-flex; align-items: center; gap: 10px; padding: 3px 4px 3px 12px; border-radius: 999px; background: #e8f0fb; color: #1e3a5f; font-size: 12px; }
+.qa-received > span:first-child { font-weight: 700; margin: 0 !important; color: inherit !important; }
+.qa-received button { text-decoration: none !important; padding: 2px 10px !important; border-radius: 999px; background: #fff; border: 1px solid #b9cbe6; font-weight: 600; }
+.dark .qa-received { background: #1d2a3b; color: #cfe0f7; }
+.dark .qa-received button { background: #233246; border-color: #3b5577; color: inherit; }
+.qa-received-save { position: relative; }
+.qa-received-slots { position: absolute; top: calc(100% + 6px); left: 0; display: flex; gap: 4px; padding: 6px; background: var(--qa-paper); border: 1px solid var(--qa-line); border-radius: 10px; box-shadow: 0 8px 20px rgba(40, 25, 10, .18); z-index: 80; }
+.qa-received-slots button { width: 30px; padding: 4px 0 !important; border-radius: 6px !important; }
+.qa-received-slots button.is-full { background: #e7f6ec; border-color: #9fd3b0; }
+.qa-share-dialog { background: var(--qa-paper) !important; color: var(--qa-ink) !important; border-color: var(--qa-gold) !important; width: min(520px, calc(100vw - 32px)) !important; }
+.qa-share-head { display: flex; align-items: center; justify-content: space-between; }
+.qa-share-head h2 { margin: 0; color: var(--qa-red); }
+.qa-share-close { font-size: 26px; line-height: 1; color: var(--qa-muted); padding: 0 6px; }
+.qa-share-tabs { display: flex; gap: 4px; margin: 14px 0 16px; border-bottom: 1px solid var(--qa-line); }
+.qa-share-tabs button { padding: 8px 14px; font-weight: 600; font-size: 14px; color: var(--qa-muted); border-bottom: 3px solid transparent; margin-bottom: -1px; }
+.qa-share-tabs button.is-active { color: var(--qa-ink); border-bottom-color: var(--qa-gold); }
+.qa-share-dialog label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; }
+.qa-share-dialog input#qa-share-name { width: 100%; padding: 9px 12px; border: 1px solid var(--qa-line); border-radius: 8px; background: var(--qa-parchment); color: var(--qa-ink); font-size: 15px; }
+.qa-share-actions { display: flex; gap: 8px; margin-top: 14px; }
+.qa-share-status { min-height: 1.2em; font-weight: 600; color: #2f7a4f; }
+.qa-share-note { font-size: 12.5px !important; color: var(--qa-muted); }
+.qa-manual-link { height: 70px !important; background: var(--qa-parchment) !important; color: var(--qa-ink); }
+.qa-drop { padding: 14px; border: 2px dashed var(--qa-line); border-radius: 12px; text-align: center; }
+.qa-drop.is-dragging { border-color: var(--qa-gold); background: var(--qa-gold-soft); }
+.qa-drop label { text-align: left; }
+.qa-drop textarea { background: var(--qa-parchment) !important; color: var(--qa-ink); border-color: var(--qa-line) !important; }
+.qa-drop-or { font-size: 12px !important; color: var(--qa-muted); margin: 10px 0 !important; }
+
+/* Phone fixes: the attribution must not cover the bottom toolbar, and the color key stays one row. */
+#root > div > #qa-commentary-credit { z-index: auto !important; }
+@media (max-width: 640px) {
+  #root main > div > div:has(> #editor-container) { margin-bottom: 0 !important; }
+  body:not(.qa-tools-hidden) #root > div > #qa-commentary-credit { padding-bottom: 58px !important; }
+  body:not(.qa-tools-hidden) #root > div:not(:has(#qa-commentary-credit)) main { padding-bottom: 56px; }
+  .qa-color-key { flex-wrap: nowrap !important; overflow-x: auto; scrollbar-width: none; }
+  .qa-color-key::-webkit-scrollbar { display: none; }
+  .qa-color-key-title { display: none; }
+  .qa-key-item, .qa-key-reset { flex: none; }
+}
+
+/* ---------- Study tools ---------- */
+.qa-study-btn { display: inline-flex; align-items: center; gap: 5px; padding: 6px 10px; border-radius: 9px; border: 1px solid var(--qa-line); background: var(--qa-paper); color: var(--qa-ink); font-size: 13px; font-weight: 600; white-space: nowrap; }
+.qa-study-btn:hover { border-color: var(--qa-gold); }
+.qa-study-btn.is-on { background: var(--qa-gold-soft); border-color: var(--qa-gold); }
+.qa-study-glyph { font-weight: 800; min-width: 14px; text-align: center; }
+/* Study buttons always show their names. */
+.qa-study-btn .qa-tool-label { display: inline !important; }
+
+/* Tap-to-connect is a phone-layout feature only. */
+.qa-mobile-only { display: none !important; }
+@media (max-width: 640px) { .qa-mobile-only { display: inline-flex !important; } .qa-connect-button { white-space: nowrap; font-size: 13px; font-weight: 600; } }
+.qa-connect-banner { position: fixed; left: 50%; top: 12px; transform: translateX(-50%); z-index: 2500; display: flex; align-items: center; gap: 12px; padding: 8px 10px 8px 16px; border-radius: 999px; background: var(--qa-ink); color: var(--qa-paper); font-size: 14px; font-weight: 600; box-shadow: 0 10px 24px rgba(30, 20, 8, .3); }
+.qa-connect-banner button { padding: 4px 12px; border-radius: 999px; background: var(--qa-paper); color: var(--qa-ink); }
+
+/* Scansion */
+.qa-scan-bar { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; padding: 6px 14px; background: #eef3fb; border-bottom: 1px solid #b9cbe6; color: #1e3a5f; font-size: 13px; }
+.dark .qa-scan-bar { background: #1d2a3b; color: #cfe0f7; border-color: #3b5577; }
+.qa-scan-bar strong { font-family: 'EB Garamond', serif; font-size: 18px; }
+.qa-scan-bar button { padding: 4px 10px; border-radius: 8px; border: 1px solid #b9cbe6; background: var(--qa-paper); color: var(--qa-ink); font-weight: 600; }
+.qa-scan-bar button.is-on { background: #1e3a5f; color: #fff; border-color: #1e3a5f; }
+.qa-scan-tools { display: inline-flex; gap: 4px; }
+.qa-scan-help { color: inherit; opacity: .8; font-style: italic; margin-right: auto; }
+.qa-scan-row { display: inline-flex; align-items: flex-end; gap: 1px; margin-top: 2px; font: 600 12px/1 Inter, sans-serif; color: #1e3a5f; white-space: nowrap; }
+.dark .qa-scan-row { color: #cfe0f7; }
+.qa-scan-row.is-editing { pointer-events: auto; }
+.qa-syl { display: inline-flex; flex-direction: column; align-items: center; padding: 1px 3px; border-radius: 5px; letter-spacing: .02em; }
+.qa-syl i { font: 700 15px/12px Inter, sans-serif; font-style: normal; height: 10px; }
+.qa-scan-row.is-editing .qa-syl { background: #eef3fb; border: 1px solid #b9cbe6; cursor: pointer; min-width: 18px; }
+.dark .qa-scan-row.is-editing .qa-syl { background: #233246; border-color: #3b5577; }
+.qa-scan-row.is-editing .qa-syl:hover { border-color: #1e3a5f; }
+.qa-syl-E { text-decoration: line-through; opacity: .55; }
+.qa-syl-L i { color: #8f2f2f; } .qa-syl-S i { color: #1d6fb8; }
+.dark .qa-syl-L i { color: #f09a8a; } .dark .qa-syl-S i { color: #7cc0f5; }
+.qa-foot, .qa-caesura { font: 700 16px/1 Inter, sans-serif; color: #8f2f2f; padding: 0 1px; align-self: center; }
+.qa-caesura { color: #6b21a8; }
+.dark .qa-foot { color: #f09a8a; } .dark .qa-caesura { color: #d8b4fe; }
+
+/* Check my cases */
+.qa-case-bar { padding: 6px 14px; background: #f3f7ef; border-bottom: 1px solid #b8d4a8; font-size: 13px; color: #1f3b17; }
+.dark .qa-case-bar { background: #1c2a18; color: #d5ebc8; border-color: #3e5c33; }
+.qa-case-summary { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.qa-case-summary strong { font-family: 'EB Garamond', serif; font-size: 18px; }
+.qa-case-summary > button:last-child { margin-left: auto; font-size: 20px; line-height: 1; padding: 0 6px; }
+.qa-case-summary > button:not(:last-child) { text-decoration: underline; text-underline-offset: 3px; }
+.qa-case-ok { color: #1f8a4c; font-weight: 700; } .qa-case-bad { color: #b42318; font-weight: 700; } .qa-case-unknown { color: #78716c; font-weight: 700; }
+.dark .qa-case-ok { color: #6fdc9b; } .dark .qa-case-bad { color: #ff8a7a; }
+.qa-case-bar ul { margin: 6px 0 2px; padding-left: 18px; max-height: 110px; overflow: auto; }
+.qa-case-bar li { margin: 2px 0; }
+.qa-case-bar li button { text-decoration: underline; text-underline-offset: 2px; font-family: 'EB Garamond', serif; font-size: 16px; }
+.qa-case-note { margin: 4px 0 0; font-size: 11.5px; opacity: .75; }
+.qa-wcase::after { position: absolute; top: -.75em; right: -.55em; font: 800 12px/1 Inter, sans-serif; color: #fff; border-radius: 999px; padding: 2px 4px; z-index: 5; }
+.qa-wcase-ok::after { content: '✓'; background: #1f8a4c; }
+.qa-wcase-bad::after { content: '✗'; background: #b42318; }
+.qa-wcase-unknown::after { content: '?'; background: #78716c; }
+.qa-wcase-bad { outline: 3px solid #b42318; outline-offset: 2px; }
+
+/* Word list and worksheet dialogs */
+.qa-study-dialog { width: min(820px, calc(100vw - 24px)); max-height: 88vh; padding: 20px 24px; border: 1px solid var(--qa-gold); border-radius: 16px; background: var(--qa-paper); color: var(--qa-ink); overflow: auto; }
+.qa-study-dialog::backdrop { background: rgba(20, 12, 4, .5); }
+.qa-study-dialog h2 { font: 700 26px 'EB Garamond', serif; color: var(--qa-red); margin: 0; }
+.qa-study-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 10px 0; font-size: 13px; }
+.qa-study-actions label { margin-right: auto; }
+.qa-study-actions select, .qa-ws-options select, .qa-ws-options textarea { border: 1px solid var(--qa-line); border-radius: 7px; padding: 4px 8px; background: var(--qa-parchment); color: var(--qa-ink); }
+.qa-wordlist { max-height: 58vh; overflow: auto; border: 1px solid var(--qa-line); border-radius: 10px; }
+.qa-wordlist table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.qa-wordlist th { position: sticky; top: 0; background: var(--qa-parchment); text-align: left; padding: 8px 10px; font-size: 11px; text-transform: uppercase; letter-spacing: .05em; color: var(--qa-muted); }
+.qa-wordlist td { padding: 6px 10px; border-top: 1px solid var(--qa-line); vertical-align: top; }
+.qa-wordlist td:first-child { font: italic 16px 'EB Garamond', serif; }
+.qa-wordlist td b { font: 700 16px 'EB Garamond', serif; }
+.qa-wordlist small { display: block; font-size: 11px; color: var(--qa-muted); }
+.qa-ws-layout { display: grid; grid-template-columns: 240px 1fr; gap: 18px; margin-top: 12px; }
+.qa-ws-options { display: grid; gap: 10px; align-content: start; font-size: 13px; }
+.qa-ws-options label { display: grid; gap: 4px; font-weight: 600; }
+.qa-ws-options .qa-check { display: flex; align-items: center; gap: 8px; font-weight: 500; }
+.qa-ws-preview { max-height: 62vh; overflow: auto; background: #e7e2d8; border-radius: 10px; padding: 14px; }
+.qa-ws-page { background: #fff; color: #1c1917; padding: 28px 32px; box-shadow: 0 2px 10px rgba(0, 0, 0, .15); font: 15px/1.5 'EB Garamond', Georgia, serif; min-height: 400px; }
+@media (max-width: 700px) { .qa-ws-layout { grid-template-columns: 1fr; } .qa-ws-preview { max-height: 40vh; } }
+.qa-scan-row { font-size: 14px; gap: 2px; }
+.qa-syl { padding: 2px 4px; }
+.qa-syl i { font-size: 20px; line-height: 13px; height: 13px; }
+
+.annotation-toolbar .qa-study-btn { font-size: 13px !important; padding: 6px 10px !important; gap: 5px !important; }
+/* Button text is centered everywhere in the toolbar and study bars. */
+.annotation-toolbar button, .qa-study-btn, .qa-more-button, #qa-commentary-toggle, .qa-scan-bar button, .qa-case-bar button, .qa-share-actions button, .qa-study-actions button { justify-content: center !important; text-align: center; align-items: center; }
+/* On narrow windows the action buttons wrap instead of running off the edge. */
+@media (max-width: 1000px) { .annotation-toolbar > div:last-child { flex-wrap: wrap !important; justify-content: flex-start; margin-left: 0 !important; row-gap: 6px !important; } }
+
+/* Every toolbar button keeps its name visible (Look up, Note, Clear, Save, Open, Reset). */
+.qa-tool-label, .qa-tool-inline { font-size: 13px !important; }
+.qa-tool-label { display: inline !important; }
+.annotation-toolbar > div:last-child > button { font-size: 13px !important; gap: 6px !important; }
+/* Let the action group shrink and wrap instead of overflowing narrow windows. */
+.annotation-toolbar > div:last-child { flex-shrink: 1 !important; min-width: 0; max-width: 100%; flex-wrap: wrap !important; justify-content: flex-end; row-gap: 6px !important; }
+/* Features that aren't ready yet */
+.qa-under-construction { opacity: .7; cursor: not-allowed; border-style: dashed !important; }
+.qa-uc-tag { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; padding: 2px 6px; border-radius: 999px; background: #fde68a; color: #78350f; }
+.dark .qa-uc-tag { background: #78350f; color: #fde68a; }
+.qa-scan-row, .qa-scan-bar { display: none !important; } /* scansion is under construction */
+/* Bold divider line between words */
+/* Zero width so a line break never separates the divider from the word before it;
+   the bar itself is drawn into the space that follows. */
+.qa-divider { display: inline-block; width: 0; height: 1.25em; color: transparent !important; margin: 0; padding: 0 !important; overflow: visible; position: relative; }
+.qa-divider::after { content: ''; position: absolute; left: .18em; top: 0; bottom: 0; width: 5px; border-radius: 2px; background: var(--qa-ink); }
+div[draggable]:has(> .qa-divider), .inline-flex:has(> div[draggable] > .qa-divider) { padding: 0 !important; width: 0 !important; min-width: 0 !important; margin: 0 !important; }
+.qa-divider-button { display: inline-flex !important; align-items: center; gap: 8px; font-size: 13px !important; font-weight: 600; padding: 4px 10px; border: 1px solid var(--qa-line); border-radius: 8px; }
+.qa-divider-sample { display: inline-block; width: 0; height: 16px; border-left: 4px solid var(--qa-ink); }
+#pdf-export-surface .qa-divider::after { background: #1c1917; }

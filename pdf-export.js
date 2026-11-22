@@ -1,4 +1,31 @@
 let exporting = false;
+let fontCssPromise = null;
+
+// The PDF pages are captured as SVG images, which cannot see the page's web fonts.
+// Inline the Latin-script EB Garamond files as data URLs so the PDF matches the screen.
+function embeddedFontCss() {
+  fontCssPromise ||= (async () => {
+    const link = [...document.querySelectorAll('link[rel=stylesheet]')].find(l => l.href.includes('fonts.googleapis.com'));
+    if (!link) return '';
+    const css = await (await fetch(link.href)).text();
+    const blocks = css.split(/(?=\/\*\s*[\w-]+\s*\*\/)/).filter(b => /\/\*\s*latin(-ext)?\s*\*\//.test(b) && b.includes('EB Garamond'));
+    const toDataUrl = async url => {
+      const bytes = new Uint8Array(await (await fetch(url)).arrayBuffer());
+      let binary = '';
+      for (let i = 0; i < bytes.length; i += 0x8000) binary += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
+      return `data:font/woff2;base64,${btoa(binary)}`;
+    };
+    const out = [];
+    for (const block of blocks) {
+      const url = block.match(/url\(([^)]+)\)/)?.[1];
+      // A private family name, so the page's own (unloadable here) Google Fonts rules can't win.
+      if (url) out.push(block.replace(url, await toDataUrl(url)).replace(/font-family:\s*'EB Garamond'/, "font-family: 'QA PDF Garamond'"));
+    }
+    if (!out.length) return '';
+    return out.join('\n') + "\n#pdf-export-surface .font-serif, #pdf-export-surface .pdf-text-section { font-family: 'QA PDF Garamond', 'EB Garamond', serif !important; }";
+  })().catch(error => { console.warn('PDF font embedding skipped:', error); fontCssPromise = null; return ''; });
+  return fontCssPromise;
+}
 
 // Render outside the bounded application layout. Capture one page at a time so
 // long readings never exceed browser canvas height/area limits.
@@ -17,7 +44,8 @@ export async function exportAnnotatedPdf({renderReading, translation, notes}) {
     surface.style.cssText = `position:absolute;left:0;top:0;width:${Math.max(800,editor.clientWidth)}px;background:white;color:#292524;z-index:-10000;pointer-events:none;overflow:visible;`;
     surface.setAttribute('aria-hidden', 'true');
     const style = document.createElement('style');
-    style.textContent = '#pdf-export-surface *{animation:none!important;transition:none!important;opacity:1!important} #pdf-export-surface .pdf-text-section{padding:24px 64px;font:24px/1.5 "EB Garamond",serif;white-space:pre-wrap;overflow-wrap:anywhere} #pdf-export-surface h2{font:bold 28px/1.5 sans-serif;margin-bottom:16px}';
+    const fontCss = await embeddedFontCss();
+    style.textContent = fontCss + '\n#pdf-export-surface *{animation:none!important;transition:none!important;opacity:1!important} #pdf-export-surface .pdf-text-section{padding:24px 64px;font:24px/1.5 "EB Garamond",serif;white-space:pre-wrap;overflow-wrap:anywhere} #pdf-export-surface h2{font:bold 28px/1.5 sans-serif;margin-bottom:16px} #pdf-export-surface .qa-pdf-legend{display:flex;flex-wrap:wrap;gap:10px 22px;padding:0 64px 28px;font:18px/1.4 Inter,sans-serif;color:#44403c} #pdf-export-surface .qa-pdf-legend b{font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:13px;color:#78716c;align-self:center} #pdf-export-surface .qa-pdf-legend span{display:inline-flex;align-items:center;gap:8px} #pdf-export-surface .qa-pdf-legend i{display:inline-block;width:18px;height:18px;border-radius:4px;background:var(--highlight-color)}';
     surface.append(style);
     const reading = document.createElement('div');
     reading.style.padding = '96px 0 24px';
@@ -71,7 +99,12 @@ export async function exportAnnotatedPdf({renderReading, translation, notes}) {
         canvas = await window.html2canvas(tile, {
           foreignObjectRendering:true, scale:2, width, height:end-offset,
           useCORS:true, backgroundColor:'#ffffff', logging:false,
-          onclone: doc => { doc.documentElement.classList.remove('dark'); doc.body.classList.remove('dark'); }
+          onclone: doc => {
+            doc.documentElement.classList.remove('dark'); doc.body.classList.remove('dark');
+            // html2canvas drops <style> blocks from its copy and snapshots only the copied
+            // section, so put the embedded font back inside each copied export surface.
+            if (fontCss) doc.querySelectorAll('#pdf-export-surface').forEach(el => { const face = doc.createElement('style'); face.textContent = fontCss; el.prepend(face); });
+          }
         });
       } finally { tile.remove(); }
       if (page++) pdf.addPage();

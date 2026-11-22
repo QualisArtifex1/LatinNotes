@@ -8,10 +8,12 @@ const read = name => fs.readFileSync(path.join(root, name), 'utf8');
 const context = { window: {} };
 vm.runInNewContext(read('lesson-readings.js'), context);
 const lessons = JSON.parse(JSON.stringify(context.window.LATIN_LESSONS));
-const bundle = read('assets/index-DNmu9U65.js');
-const marker = 'zc=Object.assign({},window.LATIN_READINGS=';
-const start = bundle.indexOf(marker) + marker.length;
-const end = bundle.indexOf(',window.LATIN_LESSON_READINGS)', start);
+const bundle = read('assets/app.js');
+// Tolerant of minified or formatted app code.
+const startMatch = /zc\s*=\s*Object\.assign\(\s*\{\},\s*\(?window\.LATIN_READINGS\s*=\s*/.exec(bundle);
+const start = startMatch ? startMatch.index + startMatch[0].length : -1;
+const endPattern = /\)?,\s*window\.LATIN_LESSON_READINGS/g; endPattern.lastIndex = Math.max(start, 0);
+const end = endPattern.exec(bundle)?.index ?? -1;
 assert(start > 0 && end > start);
 const original = vm.runInNewContext('(' + bundle.slice(start, end) + ')');
 const chunks = [1, 2, 3, 4].map(n => read(`commentary-data-0${n}.js`).match(/push\('([^']+)'\)/)[1]).join('');
@@ -77,8 +79,8 @@ for (const author of Object.keys(original).filter(a => !['Pliny the Younger', 'V
   assert.deepEqual(applied[author], original[author]);
 }
 const html = read('index.html');
-assert(html.indexOf('lesson-readings.js') < html.indexOf('assets/index-DNmu9U65.js'));
-assert.match(html, /index-DNmu9U65\.js\?v=20261117-gather-1/);
+assert(html.indexOf('lesson-readings.js') < html.indexOf('assets/app.js'));
+assert.match(html, /assets\/app\.js\?v=20261122-qol-1/);
 console.log('PASS: 69 ordered lessons; exact Latin coverage; combined passages; lesson-specific commentary; other authors unchanged; cache version.');
 // Exercise the shipped decoder and lesson enrichment, including exact verse maps.
 (async () => {

@@ -1,4 +1,5 @@
-const DATA_ROOT = "./open-words";
+// Resolve data next to this module so it also works when imported from the annotator.
+const DATA_ROOT = new URL("./open-words", import.meta.url).href;
 // Keep browser caches from pairing a newly deployed parser with stale data.
 // Bump this whenever the bundled dictionary engine or its data contract changes.
 const ENGINE_ASSET_VERSION = "2026-08-12-2";

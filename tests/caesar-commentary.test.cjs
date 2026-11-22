@@ -9,10 +9,12 @@ const matching = require('../commentary-matching.js');
 const context = {window:{}};
 vm.runInNewContext(read('caesar-commentary.js'), context);
 const entries = context.window.LATIN_CAESAR_COMMENTARY;
-const bundle = read('assets/index-DNmu9U65.js');
-const marker = 'zc=Object.assign({},window.LATIN_READINGS=';
-const start = bundle.indexOf(marker) + marker.length;
-const end = bundle.indexOf(',window.LATIN_LESSON_READINGS)', start);
+const bundle = read('assets/app.js');
+// Tolerant of minified or formatted app code.
+const startMatch = /zc\s*=\s*Object\.assign\(\s*\{\},\s*\(?window\.LATIN_READINGS\s*=\s*/.exec(bundle);
+const start = startMatch ? startMatch.index + startMatch[0].length : -1;
+const endPattern = /\)?,\s*window\.LATIN_LESSON_READINGS/g; endPattern.lastIndex = Math.max(start, 0);
+const end = endPattern.exec(bundle)?.index ?? -1;
 const readings = vm.runInNewContext('(' + bundle.slice(start,end) + ')').Caesar;
 const counts = [21,13,20,11,11,17,15];
 const plain = html => html.replace(/<[^>]*>/g,'').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&nbsp;/g,'\u00a0').replace(/\s+/g,' ').trim();
