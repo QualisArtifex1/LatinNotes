@@ -1,7 +1,7 @@
 import { GatherText } from "../gather-text.js?v=20261117-gather-1";
 import { exportAnnotatedPdf } from "../pdf-export.js?v=20261122-qol-1";
 import { AuthorIntroduction } from "../before-you-read.js?v=20261122-video-1";
-import { SnapshotPanel } from "../snapshot.js?v=20261122-video-1";
+import { SnapshotPanel } from "../snapshot.js?v=20261123-scan-1";
 import { NotesDrawer } from "../notes-drawer.js";
 import { CompactHeader } from "../compact-header.js?v=20261122-qol-1";
 import {
@@ -31,19 +31,21 @@ import {
   HOME_URL,
 } from "../enhancements.js?v=20261122-qol-1";
 installGlobalEnhancements();
-// Scansion stays switched off until syllable division handles prefixes (e.g. con-iūrātiōne).
-const SCANSION_NOTICE = "Scansion is under construction — coming soon.";
 import {
-  ScansionRow,
   ScansionBar,
-  suggestScansion,
-  updateSyllable,
+  ScanMarksLayer,
+  addScanMark,
+  removeScanMark,
+  moveScanMark,
+  clearScanMarks,
+  countScanMarks,
+  wordAtPoint,
   ConnectBanner,
   WordListDialog,
   WorksheetDialog,
   checkCases,
   CaseCheckBar,
-} from "../study-tools.js?v=20261122-qol-1";
+} from "../study-tools.js?v=20261123-scan-1";
 (function () {
   const _ = document.createElement("link").relList;
   if (_ && _.supports && _.supports("modulepreload")) return;
@@ -13879,11 +13881,19 @@ mittere si velles, vel si componere scires.`,
   }) => {
     const [he, Y] = Mc.useState(!1),
       [ee, j] = Mc.useState(!1),
-      [more, setMore] = Mc.useState(!1);
+      [more, setMore] = Mc.useState(!1),
+      [sheet, setSheet] = Mc.useState(!1);
     return r.jsxs("div", {
       className:
-        "annotation-toolbar flex flex-wrap items-center gap-2 p-2 bg-white/90 dark:bg-stone-900/90 backdrop-blur-md border border-stone-200 dark:border-stone-800 rounded-xl shadow-lg",
+        `annotation-toolbar flex flex-wrap items-center gap-2 p-2 bg-white/90 dark:bg-stone-900/90 backdrop-blur-md border border-stone-200 dark:border-stone-800 rounded-xl shadow-lg ${sheet ? "qa-sheet-open" : ""}`,
       children: [
+        r.jsxs("button", {
+          type: "button",
+          className: "qa-sheet-toggle",
+          "aria-expanded": sheet,
+          onClick: () => setSheet(!sheet),
+          children: sheet ? ["Close ", r.jsx("span", { "aria-hidden": true, children: "✕" })] : ["More tools ", r.jsx("span", { "aria-hidden": true, children: "▴" })],
+        }),
         r.jsx("div", {
           className:
             "flex items-center gap-1.5 border-r border-stone-200 dark:border-stone-800 pr-3",
@@ -13925,13 +13935,13 @@ mittere si velles, vel si componere scires.`,
             "flex items-center gap-1 border-r border-stone-200 dark:border-stone-800 pr-3",
           "data-tool-group": "Annotate",
           children: [
-            r.jsx("button", {
+            r.jsxs("button", {
               onClick: _,
               disabled: !M,
               className:
                 "p-2 rounded-lg hover:bg-stone-100 dark:hover:bg-stone-800 transition-colors disabled:opacity-30",
               title: "Underline [U]",
-              children: r.jsx("span", { className: "qa-underline-glyph", children: "U" }),
+              children: [r.jsx("span", { className: "qa-underline-glyph", children: "U" }), r.jsx("span", { className: "qa-phone-label", children: "Underline" })],
             }),
             r.jsxs("button", {
               onClick: O,
@@ -13949,12 +13959,12 @@ mittere si velles, vel si componere scires.`,
               title: "Add Interlinear Note [N]",
               children: [r.jsx(Sp, {}), r.jsx("span", { className: "qa-tool-label", children: "Note" })],
             }),
-            r.jsx("button", {
+            r.jsxs("button", {
               onClick: CN,
               disabled: !M,
               className: "qa-mobile-only qa-connect-button p-2 rounded-lg disabled:opacity-30",
               title: "Connect this word to another word",
-              children: "🔗 Connect",
+              children: [r.jsx("span", { className: "qa-connect-glyph", children: "🔗" }), r.jsx("span", { className: "qa-tool-label", children: "Connect" })],
             }),
             r.jsxs("button", {
               onClick: L,
@@ -14109,7 +14119,7 @@ mittere si velles, vel si componere scires.`,
               title: "Brackets and line spacing",
               children: more ? "More ▴" : "More ▾",
             }),
-            more &&
+            (more || sheet) &&
               r.jsxs("div", {
                 className: "qa-more-panel",
                 children: [
@@ -14194,6 +14204,7 @@ mittere si velles, vel si componere scires.`,
         r.jsx("div", { className: "flex-grow min-w-[20px] qa-status-slot", children: SS }),
         r.jsxs("div", {
           className: "flex items-center gap-2",
+          "data-tool-group": "Study & file",
           children: [
             SB,
             r.jsxs("button", {
@@ -14410,7 +14421,18 @@ mittere si velles, vel si componere scires.`,
                     "div",
                     {
                       className: "inline-flex flex-col items-center relative",
+                      "data-word-wrap": j.id,
                       children: [
+                        !E &&
+                          r.jsx(ScanMarksLayer, {
+                            React: W,
+                            word: j,
+                            editing: !!SC?.editing,
+                            selectedId: SC?.selectedId,
+                            onSelect: SC?.onSelect,
+                            onMove: SC?.onMove,
+                            onDelete: SC?.onDelete,
+                          }),
                         r.jsxs("div", {
                           className:
                             "absolute bottom-[calc(100%+4px)] left-1/2 -translate-x-1/2 flex flex-col items-center pointer-events-none overflow-visible z-30 w-fit",
@@ -14426,14 +14448,6 @@ mittere si velles, vel si componere scires.`,
                                 className:
                                   "text-[16px] font-serif font-black text-amber-800 dark:text-amber-300 leading-none animate-fadeIn pdf-marker opacity-100",
                                 children: j.marker,
-                              }),
-                            !E &&
-                              (j.scansion || SC?.editing) &&
-                              r.jsx(ScansionRow, {
-                                React: W,
-                                word: j,
-                                editing: !!SC?.editing,
-                                onSyllable: SC?.onSyllable,
                               }),
                           ],
                         }),
@@ -14694,7 +14708,7 @@ mittere si velles, vel si componere scires.`,
       [gloss, setGloss] = W.useState(null),
       [toolsHidden, setToolsHidden] = W.useState(() => readToolsHidden()),
       [scanMode, setScanMode] = W.useState(!1),
-      [scanTool, setScanTool] = W.useState("mark"),
+      [selectedMark, setSelectedMark] = W.useState(null),
       [connectFrom, setConnectFrom] = W.useState(null),
       [caseCheck, setCaseCheck] = W.useState(null),
       [studyDialog, setStudyDialog] = W.useState(null),
@@ -14766,7 +14780,7 @@ mittere si velles, vel si componere scires.`,
       const scanKey = (e) => {
         if (e.key.toLowerCase() !== "s" || e.shiftKey || e.ctrlKey || e.metaKey || e.altKey || _ !== "annotating") return;
         if (e.target.closest?.("input,textarea,select,[contenteditable=true]") || document.querySelector("dialog[open]")) return;
-        flashMessage(SCANSION_NOTICE);
+        setScanMode((v) => !v);
       };
       window.addEventListener("keydown", scanKey);
       window.addEventListener("keydown", toggle);
@@ -14775,6 +14789,29 @@ mittere si velles, vel si componere scires.`,
         window.removeEventListener("keydown", scanKey);
       };
     }, [_]);
+    W.useEffect(() => {
+      if (!scanMode) {
+        setSelectedMark(null);
+        return;
+      }
+      const onKey = (e) => {
+        if (!selectedMark || e.target.closest?.("input,textarea,select,[contenteditable=true]")) return;
+        if (e.key === "Delete" || e.key === "Backspace") {
+          e.preventDefault();
+          e.stopImmediatePropagation();
+          deleteMark(selectedMark);
+        } else if (e.key === "Escape") setSelectedMark(null);
+      };
+      const onDown = (e) => {
+        if (!e.target.closest?.(".qa-smark, .qa-smark-del, .qa-scan-bar")) setSelectedMark(null);
+      };
+      window.addEventListener("keydown", onKey, true);
+      document.addEventListener("pointerdown", onDown, true);
+      return () => {
+        window.removeEventListener("keydown", onKey, true);
+        document.removeEventListener("pointerdown", onDown, true);
+      };
+    }, [scanMode, selectedMark]);
     W.useEffect(() => {
       writeToolsHidden(toolsHidden);
       document.body.classList.toggle("qa-tools-hidden", toolsHidden && _ === "annotating");
@@ -14892,18 +14929,34 @@ mittere si velles, vel si componere scires.`,
       startConnect = () => {
         b && (setConnectFrom(b), setGloss(null));
       },
-      markSyllable = (id, index) => {
-        ae((rows) => rows.map((row) => row.map((w) => (w.id === id ? updateSyllable(w, index, scanTool) : w))));
+      placeMark = (t, x, y) => {
+        const target = wordAtPoint(x, y);
+        if (!target) {
+          flashMessage("Drop the symbol just above a word.");
+          return;
+        }
+        const id = crypto.randomUUID();
+        ae((rows) => addScanMark(rows, target.id, t, target.x, id));
+        setSelectedMark(id);
       },
-      suggestMarks = () => {
-        ae((rows) => suggestScansion(rows)), Be("Suggested marks added — check them against the meter");
+      tapPlaceMark = (t) => {
+        if (!b) {
+          flashMessage("Drag the symbol above a word — or select a word first, then tap the symbol.");
+          return;
+        }
+        const id = crypto.randomUUID();
+        ae((rows) => addScanMark(rows, b, t, 0.5, id));
+        setSelectedMark(id);
       },
-      clearScansion = () => {
-        ae((rows) => rows.map((row) => row.map((w) => {
-          if (!w.scansion) return w;
-          const { scansion, ...rest } = w;
-          return rest;
-        })));
+      moveMark = (id, x, y) => {
+        const target = wordAtPoint(x, y);
+        target && ae((rows) => moveScanMark(rows, id, target.id, target.x));
+      },
+      deleteMark = (id) => {
+        id && (ae((rows) => removeScanMark(rows, id)), setSelectedMark((s) => (s === id ? null : s)));
+      },
+      clearMarks = () => {
+        ae((rows) => clearScanMarks(rows)), setSelectedMark(null);
       },
       runCaseCheck = async () => {
         setCaseCheck({ loading: !0, results: {} });
@@ -15430,15 +15483,11 @@ mittere si velles, vel si componere scires.`,
                               children: [
                                 r.jsxs("button", {
                                   type: "button",
-                                  className: "qa-study-btn qa-under-construction",
-                                  "aria-disabled": "true",
-                                  onClick: () => flashMessage(SCANSION_NOTICE),
-                                  title: "Scansion is under construction",
-                                  children: [
-                                    r.jsx("span", { className: "qa-study-glyph", children: "¯˘" }),
-                                    r.jsx("span", { className: "qa-tool-label", children: "Scansion" }),
-                                    r.jsx("span", { className: "qa-uc-tag", children: "Under construction" }),
-                                  ],
+                                  className: `qa-study-btn ${scanMode ? "is-on" : ""}`,
+                                  "aria-pressed": scanMode,
+                                  onClick: () => setScanMode((v) => !v),
+                                  title: "Scansion: drag long, short, foot, elision and link marks above words [S]",
+                                  children: [r.jsx("span", { className: "qa-study-glyph", children: "¯˘" }), r.jsx("span", { className: "qa-tool-label", children: "Scansion" })],
                                 }),
                                 r.jsxs("button", {
                                   type: "button",
@@ -15475,10 +15524,12 @@ mittere si velles, vel si componere scires.`,
                           !history.reading &&
                           r.jsx(ScansionBar, {
                             React: W,
-                            tool: scanTool,
-                            onTool: setScanTool,
-                            onSuggest: suggestMarks,
-                            onClear: clearScansion,
+                            count: countScanMarks(G),
+                            selected: !!selectedMark,
+                            onPlace: placeMark,
+                            onTapPlace: tapPlaceMark,
+                            onDelete: () => deleteMark(selectedMark),
+                            onClear: clearMarks,
                             onDone: () => setScanMode(!1),
                           }),
                         caseCheck &&
@@ -15516,7 +15567,13 @@ mittere si velles, vel si componere scires.`,
                                 selectedWordId: b,
                                 fontSize: N,
                                 lineSpacing: fe,
-                                scan: { editing: scanMode, onSyllable: markSyllable },
+                                scan: {
+                                  editing: scanMode,
+                                  selectedId: selectedMark,
+                                  onSelect: setSelectedMark,
+                                  onMove: moveMark,
+                                  onDelete: deleteMark,
+                                },
                                 caseResults: caseCheck?.results,
                               }),
                         }),

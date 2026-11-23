@@ -2,37 +2,25 @@ import assert from 'node:assert/strict';
 globalThis.localStorage = { getItem: () => null, setItem() {}, removeItem() {} };
 const T = await import('../study-tools.js');
 const { encodeSnapshot, decodeSnapshot } = await import('../snapshot.js');
-const split = w => T.syllabify(w).map(s => s.text).join('-');
+// Scansion marks: add, move between words, delete, clear.
+let lines = [[{ id: 'a', text: 'Arma' }, { id: 's', text: ' ' }, { id: 'b', text: 'virumque' }]];
+lines = T.addScanMark(lines, 'a', 'L', 0.3, 'm1');
+lines = T.addScanMark(lines, 'a', 'S', 0.8, 'm2');
+lines = T.addScanMark(lines, 'b', 'Q', 0.5, 'bad');
+assert.deepEqual(lines[0][0].scanMarks, [{ id: 'm1', t: 'L', x: 0.3 }, { id: 'm2', t: 'S', x: 0.8 }]);
+assert.equal(lines[0][2].scanMarks, undefined, 'unknown symbols are ignored');
+lines = T.moveScanMark(lines, 'm2', 'b', 9);
+assert.deepEqual(lines[0][2].scanMarks, [{ id: 'm2', t: 'S', x: 1.6 }], 'moved and clamped');
+assert.equal(lines[0][0].scanMarks.length, 1);
+lines = T.removeScanMark(lines, 'm1');
+assert.equal(lines[0][0].scanMarks, undefined, 'empty list removed');
+assert.equal(T.countScanMarks(lines), 1);
+assert.equal(T.countScanMarks(T.clearScanMarks(lines)), 0);
+assert.deepEqual(T.SCAN_MARKS.map(m => m.t), ['L', 'S', 'F', 'X', 'U']);
 
-// Syllables: qu, muta cum liquida, consonantal i, diphthongs, digraphs, enclitics.
-assert.equal(split('virumque'), 'vi-rum-que');
-assert.equal(split('Lāvīniaque'), 'Lā-vī-ni-a-que');
-assert.equal(split('patrēs'), 'pa-trēs');
-assert.equal(split('Trōiae'), 'Trō-iae');
-assert.equal(split('deum'), 'de-um');
-assert.equal(split('huic'), 'huic');
-assert.equal(split('aethera'), 'ae-the-ra');
-assert.equal(split('pulcherrima'), 'pul-cher-ri-ma');
-assert(T.syllabify('canō')[1].long, 'macron = long');
-assert(T.syllabify('Ītaliam')[2].short, 'vowel before vowel = short');
-
-// Suggested marks: position, elision, and no elision before consonantal i.
-const line = text => [text.split(' ').flatMap((t, i) => [{ id: 'w' + i, text: t }, { id: 's' + i, text: ' ' }])];
-const marks = (text, word) => T.suggestScansion(line(text))[0].find(w => w.text === word)?.scansion?.marks || [];
-assert.equal(marks('Arma virumque canō', 'Arma')[0], 'L');
-assert.equal(marks('multum ille et', 'multum')[1], 'E');
-assert.equal(marks('memorem Iūnōnis', 'memorem')[2], undefined);
-
-// Tapping cycles long → short → elided → blank; foot and caesura toggle.
-let w = { id: 'a', text: 'arma' };
-for (const expected of ['L', 'S', 'E']) { w = T.updateSyllable(w, 0, 'mark'); assert.equal(w.scansion.marks[0], expected); }
-w = T.updateSyllable(w, 0, 'mark'); assert.equal(w.scansion, undefined);
-w = T.updateSyllable(w, 1, 'foot'); assert.deepEqual(w.scansion.feet, [1]);
-w = T.updateSyllable(w, 1, 'caesura'); assert.deepEqual(w.scansion.caesura, [1]);
-
-// Snapshots keep scansion.
-const session = { words: [[{ id: 'a', text: 'arma', scansion: { marks: ['L', 'S'], feet: [1], caesura: [] } }]], lines: [], translation: '', notes: '', fontSize: 48, lineSpacing: 32 };
-assert.deepEqual((await decodeSnapshot((await encodeSnapshot(session)).code)).session.words[0][0].scansion, { marks: ['L', 'S'], feet: [1], caesura: [] });
+// Shared copies keep marks and drop bad ones.
+const session = { words: [[{ id: 'a', text: 'arma', scanMarks: [{ id: 'k', t: 'U', x: 1.1 }, { id: 'z', t: 'Q', x: 0 }] }]], lines: [], translation: '', notes: '', fontSize: 48, lineSpacing: 32 };
+assert.deepEqual((await decodeSnapshot((await encodeSnapshot(session)).code)).session.words[0][0].scanMarks, [{ id: 'k', t: 'U', x: 1.1 }]);
 
 // Dictionary ranking: common, non-imperative entries first; duplicate headwords merge.
 const ranked = T.rankEntries([
@@ -58,4 +46,4 @@ assert.equal(results.b.status, 'bad');
 assert.deepEqual(results.b.possible.sort(), ['accusative', 'nominative']);
 assert.equal(results.c.status, 'unknown');
 assert.equal(results.d, undefined, 'renamed colors are not checked');
-console.log('PASS: syllables, suggested scansion, syllable marking, scansion in snapshots, dictionary ranking, word list, worksheet lines, case checking.');
+console.log('PASS: scansion marks (add, move, delete, clear, shared), dictionary ranking, word list, worksheet lines, case checking.');

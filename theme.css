@@ -386,7 +386,7 @@ body.qa-tools-hidden .qa-key-reset { display: none; }
 .qa-under-construction { opacity: .7; cursor: not-allowed; border-style: dashed !important; }
 .qa-uc-tag { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; padding: 2px 6px; border-radius: 999px; background: #fde68a; color: #78350f; }
 .dark .qa-uc-tag { background: #78350f; color: #fde68a; }
-.qa-scan-row, .qa-scan-bar { display: none !important; } /* scansion is under construction */
+
 /* Bold divider line between words */
 /* Zero width so a line break never separates the divider from the word before it;
    the bar itself is drawn into the space that follows. */
@@ -409,3 +409,102 @@ div[draggable]:has(> .qa-divider), .inline-flex:has(> div[draggable] > .qa-divid
 @media (min-width: 1280px) { #root > div > .snapshot-bar .before-you-read-panel { width: min(850px, calc(100vw - 260px)); } }
 /* Phones: the share row must not clip the "Before you read" pop-out. */
 @media (max-width: 640px) { .snapshot-bar { overflow: visible !important; flex-wrap: wrap !important; } }
+
+/* ---------- Phone toolbar: two tidy rows + a "More tools" sheet ---------- */
+.qa-sheet-toggle, .qa-phone-label { display: none; }
+@media (max-width: 640px) {
+  .annotation-toolbar {
+    display: grid !important; grid-template-columns: 1fr auto; grid-template-areas: "colors toggle" "tools tools";
+    align-items: center !important; gap: 8px 10px !important; overflow: visible !important;
+    padding: 8px 12px calc(8px + env(safe-area-inset-bottom)) !important; max-height: none;
+  }
+  .annotation-toolbar > * { display: none !important; }
+  .annotation-toolbar > [data-tool-group=Color] { grid-area: colors; display: flex !important; justify-content: space-between; gap: 6px !important; padding: 0 !important; border: 0 !important; }
+  .annotation-toolbar [data-tool-group=Color] button { width: 34px !important; height: 34px !important; }
+  .annotation-toolbar > .qa-sheet-toggle { grid-area: toggle; display: inline-flex !important; align-items: center; gap: 4px; padding: 7px 12px; border-radius: 999px; border: 1px solid var(--qa-gold); background: var(--qa-gold-soft); color: var(--qa-ink); font-size: 13px; font-weight: 700; white-space: nowrap; }
+  .annotation-toolbar > [data-tool-group=Annotate] { grid-area: tools; display: grid !important; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 4px !important; padding: 6px 0 0 !important; border: 0 !important; border-top: 1px solid var(--qa-line) !important; }
+  .annotation-toolbar [data-tool-group=Annotate] > button { display: flex !important; flex-direction: column; align-items: center; justify-content: center; gap: 2px !important; padding: 4px 2px !important; min-height: 46px !important; border-radius: 10px; }
+  .annotation-toolbar [data-tool-group=Annotate] > button svg { width: 20px; height: 20px; }
+  .annotation-toolbar [data-tool-group=Annotate] .qa-underline-glyph { font-size: 18px; line-height: 20px; padding: 0; }
+  .annotation-toolbar [data-tool-group=Annotate] .qa-tool-label, .annotation-toolbar [data-tool-group=Annotate] .qa-phone-label { display: block !important; font-size: 11px !important; font-weight: 600; line-height: 1.1; }
+  .annotation-toolbar .qa-connect-button { font-size: 11px !important; line-height: 1.1; }
+
+  /* The sheet */
+  .annotation-toolbar.qa-sheet-open { display: flex !important; flex-direction: column !important; align-items: stretch !important; gap: 0 !important; max-height: 78dvh; overflow-y: auto !important; border-radius: 18px 18px 0 0 !important; box-shadow: 0 -12px 36px rgba(30, 20, 8, .25) !important; padding-top: 0 !important; }
+  .qa-sheet-open > .qa-sheet-toggle { order: 0; align-self: stretch; justify-content: center; position: sticky; top: 0; z-index: 2; margin: 0 -12px 4px; border-radius: 0 !important; border: 0 !important; border-bottom: 1px solid var(--qa-line) !important; background: var(--qa-paper) !important; padding: 12px !important; font-size: 14px !important; }
+  .qa-sheet-open > [data-tool-group] { display: flex !important; flex-wrap: wrap !important; align-items: center; gap: 8px !important; padding: 26px 0 12px !important; position: relative; border: 0 !important; border-bottom: 1px solid var(--qa-line) !important; min-height: 0 !important; }
+  .qa-sheet-open > [data-tool-group]::before { display: block !important; content: attr(data-tool-group); position: absolute; top: 6px; left: 0; font-size: 11px !important; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--qa-muted) !important; }
+  .qa-sheet-open > [data-tool-group=Mark] { order: 1; } .qa-sheet-open > [data-tool-group=More] { order: 2; }
+  .qa-sheet-open > [data-tool-group=Text] { order: 3; } .qa-sheet-open > [data-tool-group="Study & file"] { order: 4; }
+  .qa-sheet-open > [data-tool-group=Session] { order: 5; }
+  .qa-sheet-open > [data-tool-group=Color] { order: 8; border-bottom: 0 !important; padding-top: 12px !important; }
+  .qa-sheet-open > [data-tool-group=Color]::before, .qa-sheet-open > [data-tool-group=Annotate]::before { display: none !important; }
+  .qa-sheet-open > [data-tool-group=Annotate] { order: 9; display: grid !important; padding-top: 6px !important; border-bottom: 0 !important; }
+  .qa-sheet-open [data-tool-group=Mark] button { width: 38px !important; height: 38px !important; font-size: 22px !important; }
+  .qa-sheet-open [data-tool-group=More] .qa-more-button { display: none !important; }
+  .qa-sheet-open .qa-more-panel { position: static !important; box-shadow: none !important; border: 0 !important; padding: 0 !important; background: transparent !important; min-width: 0 !important; width: 100%; }
+  .qa-sheet-open [data-tool-group=More]::before { content: 'Brackets, divider & spacing' !important; }
+  .qa-sheet-open [data-tool-group="Study & file"] > button { flex: 1 1 calc(50% - 8px); min-height: 40px; }
+  .qa-sheet-open [data-tool-group=Session] .absolute { position: static !important; margin-top: 6px !important; }
+  .qa-sheet-open [data-tool-group=Text] > div { padding: 6px 10px !important; }
+  .qa-sheet-open [data-tool-group=Text] button { min-width: 34px; min-height: 34px; }
+}
+@media (max-width: 640px) {
+  .annotation-toolbar { background: var(--qa-paper) !important; backdrop-filter: none !important; }
+  body:not(.qa-tools-hidden) #root > div > #qa-commentary-credit { padding-bottom: 118px !important; }
+  body:not(.qa-tools-hidden) #root > div:not(:has(#qa-commentary-credit)) main { padding-bottom: 112px; }
+}
+@media (max-width: 640px) { .qa-connect-glyph { font-size: 17px; line-height: 20px; } }
+@media (max-width: 640px) {
+  .annotation-toolbar.qa-sheet-open > * { flex-shrink: 0 !important; }
+  .annotation-toolbar.qa-sheet-open > div[data-tool-group]::before { display: block !important; content: attr(data-tool-group); position: absolute; top: 6px; left: 0; font-size: 11px !important; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--qa-muted) !important; }
+  .annotation-toolbar.qa-sheet-open > div[data-tool-group=Mark]::before { content: 'Markers'; }
+  .annotation-toolbar.qa-sheet-open > div[data-tool-group=Text]::before { content: 'Text size'; }
+  .annotation-toolbar.qa-sheet-open > div[data-tool-group=Session]::before { content: 'Save & open (this browser)'; }
+  .annotation-toolbar.qa-sheet-open > div[data-tool-group=More]::before { content: 'Brackets, divider & spacing'; }
+  .annotation-toolbar.qa-sheet-open > div[data-tool-group=Color]::before, .annotation-toolbar.qa-sheet-open > div[data-tool-group=Annotate]::before { display: none !important; }
+  .qa-sheet-open .qa-more-panel > p { text-transform: none !important; letter-spacing: 0 !important; font-size: 12px !important; }
+}
+@media (max-width: 640px) {
+  .annotation-toolbar.qa-sheet-open { display: grid !important; grid-template-columns: 1fr !important; grid-template-areas: none !important; align-content: start; }
+  .annotation-toolbar.qa-sheet-open > * { grid-area: auto !important; }
+  .annotation-toolbar.qa-sheet-open > div[data-tool-group] { padding: 28px 0 12px !important; height: auto !important; }
+  .annotation-toolbar.qa-sheet-open > div[data-tool-group=Color] { padding-top: 12px !important; }
+  .annotation-toolbar.qa-sheet-open > div[data-tool-group=Annotate] { padding-top: 6px !important; }
+}
+
+/* ---------- Scansion marks ---------- */
+.qa-scan-bar { position: relative; z-index: 45; }
+.qa-scan-palette { display: inline-flex; flex-wrap: wrap; gap: 6px; }
+.qa-scan-tile { display: inline-flex; flex-direction: column; align-items: center; gap: 3px; min-width: 54px; padding: 6px 8px !important; border-radius: 10px !important; border: 1px solid #b9cbe6; background: var(--qa-paper); color: #1e3a5f; font-size: 11px; font-weight: 700; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; }
+.qa-scan-tile .qa-glyph { font-size: 22px; color: var(--qa-red); }
+.dark .qa-scan-tile { color: #cfe0f7; border-color: #3b5577; }
+.qa-scan-tile:active { cursor: grabbing; }
+.qa-scan-bar button:disabled { opacity: .45; }
+body.qa-scan-over-palette .qa-scan-bar { outline: 3px dashed var(--qa-red); outline-offset: -3px; }
+body.qa-scan-over-palette .qa-scan-help::after { content: ' — let go to delete'; font-weight: 700; }
+
+.qa-smarks { position: absolute; left: 0; right: 0; bottom: calc(100% - 0.12em); height: 0.6em; font-size: 0.55em; pointer-events: none; z-index: 25; }
+.qa-smark-wrap { position: absolute; bottom: 0; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; }
+.qa-smark { display: grid; place-items: center; padding: 2px; border-radius: 6px; color: var(--qa-red); line-height: 0; background: transparent; border: 0; }
+.dark .qa-smark { color: #f6b0a2; }
+.qa-smark-X { color: #b42318; }
+.qa-smarks.is-editing .qa-smark { pointer-events: auto; cursor: grab; touch-action: none; }
+.qa-smarks.is-editing .qa-smark:hover { background: rgba(184, 134, 47, .18); }
+.qa-smark.is-selected { background: rgba(184, 134, 47, .28) !important; box-shadow: 0 0 0 2px var(--qa-gold); }
+.qa-smark.is-dragging { opacity: .25; }
+.qa-smark-del { position: absolute; bottom: calc(100% + 4px); left: 50%; transform: translateX(-50%); pointer-events: auto; font-size: 14px; line-height: 1; padding: 5px 7px; border-radius: 999px; background: #b42318; color: #fff; box-shadow: 0 4px 10px rgba(0, 0, 0, .25); white-space: nowrap; }
+.qa-scan-ghost { position: fixed; z-index: 4000; pointer-events: none; transform: translate(-50%, -110%); color: var(--qa-red); filter: drop-shadow(0 3px 6px rgba(0, 0, 0, .3)); }
+.qa-scan-ghost svg { display: block; }
+#pdf-export-surface .qa-smark { color: #8f2f2f; }
+#pdf-export-surface .qa-smark-del { display: none; }
+@media (max-width: 640px) {
+  .qa-scan-bar { gap: 6px; padding: 6px 10px; }
+  .qa-scan-bar strong { width: 100%; }
+  .qa-scan-palette { width: 100%; justify-content: space-between; }
+  .qa-scan-tile { flex: 1; min-width: 0; }
+  .qa-scan-help { width: 100%; font-size: 12px; }
+}
+/* Delete button sits beside the selected mark, so the text box edge never hides it. */
+.qa-smark-del { bottom: 50% !important; left: calc(100% + 6px) !important; transform: translateY(50%) !important; font-size: 13px !important; padding: 6px 8px !important; }
+@media (max-width: 640px) { .latin-page { padding-top: 40px !important; } }

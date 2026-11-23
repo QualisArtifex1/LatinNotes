@@ -1,4 +1,4 @@
-// Study tools layered on the annotator: scansion, tap-to-connect (phones),
+// Study tools layered on the annotator: scansion marks, tap-to-connect (phones),
 // a passage word list, a printable worksheet, and "Check my cases".
 import { COLORS, DEFAULT_LEGEND, legendFor } from './enhancements.js?v=20261122-qol-1';
 
@@ -6,158 +6,148 @@ let dictionaryModule = null;
 const dictionary = () => (dictionaryModule ||= import('./dictionary/open-words.js?v=2026-11-22-1'));
 export const lookup = async word => (await dictionary()).lookupLatinWord(word);
 
-// ---------- Latin syllables ----------
-const VOWEL = 'aeiouyāēīōūȳăĕĭŏŭäëïöüÿ';
-const isVowel = ch => !!ch && VOWEL.includes(ch.toLowerCase());
 const plain = ch => ch.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
-const DIPHTHONGS = ['ae', 'au', 'oe'];
-// 'eu' and 'ui' are diphthongs only in a handful of short words.
-const EU_WORDS = ['heu', 'ceu', 'seu', 'neu', 'eheu'], UI_WORDS = ['cui', 'huic', 'cuique', 'huicque'];
-const MUTE = 'pbtdcgf', LIQUID = 'lr';
 export const lettersOnly = text => text.replace(/[^A-Za-zÀ-ÖØ-öø-ÿĀ-ſȲȳ]/g, '');
 
-// Split a Latin word into syllables. Returns [{text, long, short}] where long/short are
-// what the spelling alone can tell (macron or diphthong = long by nature; vowel before vowel = short).
-export function syllabify(raw) {
-  const w = lettersOnly(raw);
-  if (!w) return [];
-  const chars = [...w];
-  const lower = chars.map(plain);
-  // Mark consonantal i/u: qu, ngu+vowel, initial i/u before a vowel, i/u between vowels.
-  const consonant = chars.map(() => false);
-  for (let i = 0; i < chars.length; i++) {
-    const c = lower[i], next = lower[i + 1], prev = lower[i - 1];
-    if (c === 'u' && (prev === 'q' || (prev === 'g' && lower[i - 2] === 'n' && isVowel(next)))) consonant[i] = true;
-    else if ((c === 'i' || c === 'u') && isVowel(next) && (i === 0 || (isVowel(prev) && !consonant[i - 1]))) consonant[i] = true;
-    if (c === 'u' && i > 0 && consonant[i] && i === 0) consonant[i] = true;
-  }
-  // Find vowel nuclei (diphthongs count once).
-  const nuclei = [];
-  for (let i = 0; i < chars.length; i++) {
-    if (!isVowel(chars[i]) || consonant[i]) continue;
-    const pair = lower[i] + (lower[i + 1] || '');
-    const word = lower.join('');
-    const special = (pair === 'eu' && EU_WORDS.includes(word)) || (pair === 'ui' && UI_WORDS.includes(word));
-    if ((DIPHTHONGS.includes(pair) || special) && isVowel(chars[i + 1]) && !consonant[i + 1] && !/[̈]/.test(chars[i + 1].normalize('NFD'))) {
-      nuclei.push({ start: i, end: i + 1, diphthong: true }); i++;
-    } else nuclei.push({ start: i, end: i, diphthong: false });
-  }
-  if (!nuclei.length) return [{ text: w, long: false, short: false }];
-  // Decide where each consonant cluster splits.
-  const cuts = [];
-  for (let n = 0; n < nuclei.length - 1; n++) {
-    const from = nuclei[n].end + 1, to = nuclei[n + 1].start; // consonants are [from, to)
-    // Group the consonants into units (qu, ph, th, ch count as one).
-    const units = [];
-    for (let k = from; k < to; k++) {
-      const two = lower[k] + (lower[k + 1] || '');
-      units.push({ start: k, letter: lower[k] });
-      if (['qu', 'ph', 'th', 'ch'].includes(two) && k + 1 < to) k++;
-    }
-    let cut;
-    if (units.length <= 1) cut = from;                                                   // V-CV
-    else if (units.length === 2 && MUTE.includes(units[0].letter) && LIQUID.includes(units[1].letter)) cut = from; // V-pr
-    else cut = units[1].start;                                                            // VC-CV
-    cuts.push(cut);
-  }
-  const out = [];
-  let start = 0;
-  nuclei.forEach((nucleus, n) => {
-    const end = n < cuts.length ? cuts[n] : chars.length;
-    const text = chars.slice(start, end).join('');
-    const vowelChars = chars.slice(nucleus.start, nucleus.end + 1).join('');
-    const macron = /[āēīōūȳ]/i.test(vowelChars);
-    const nextNucleus = nuclei[n + 1];
-    const vowelBeforeVowel = !nucleus.diphthong && nextNucleus && nextNucleus.start === nucleus.end + 1;
-    out.push({ text, long: macron || nucleus.diphthong, short: vowelBeforeVowel && !macron, coda: chars.slice(nucleus.end + 1, end).map(plain).join('') });
-    start = end;
-  });
-  return out;
-}
+// ---------- Scansion: symbols dragged above words ----------
+// Each word keeps its marks as {id, t, x}: t is the symbol, x is where it sits across the
+// word (0 = left edge, 1 = right edge; a little past either edge reaches the gap between words).
+export const SCAN_MARKS = [
+  { t: 'L', name: 'Long', hint: 'Long syllable' },
+  { t: 'S', name: 'Short', hint: 'Short syllable' },
+  { t: 'F', name: 'Foot', hint: 'Foot division' },
+  { t: 'X', name: 'Elide', hint: 'Cross out an elided syllable' },
+  { t: 'U', name: 'Link', hint: 'Join elided words' },
+];
+const MARK_TYPES = SCAN_MARKS.map(m => m.t);
+const newId = () => (globalThis.crypto?.randomUUID?.() || `m${Date.now().toString(36)}${Math.random().toString(36).slice(2, 8)}`);
+const clampX = x => Math.round(Math.min(1.6, Math.max(-0.6, x)) * 1000) / 1000;
 
-// Suggest marks across the passage: long by nature (macron/diphthong) or position
-// (two consonants or x/z follow, also across word breaks), short before another vowel,
-// and elision (final vowel or -m before a word starting with a vowel or h).
-export function suggestScansion(lines) {
-  return lines.map(row => {
-    const words = row.filter(w => !/^\s+$/.test(w.text) && !w.annotationBracket);
-    const sylls = words.map(w => syllabify(w.text));
-    const firstLetters = words.map(w => plain(lettersOnly(w.text)[0] || ''));
-    const result = new Map();
-    words.forEach((w, wi) => {
-      const s = sylls[wi];
-      if (!s.length) return;
-      const marks = (w.scansion?.marks || []).slice(0, s.length);
-      s.forEach((syl, si) => {
-        if (marks[si]) return;
-        const isLast = si === s.length - 1;
-        const nextOnset = isLast ? (firstLetters[wi + 1] || '') : plain(s[si + 1].text[0] || '');
-        const nextOnset2 = isLast ? plain(lettersOnly(words[wi + 1]?.text || '')[1] || '') : plain(s[si + 1].text[1] || '');
-        const coda = syl.coda || '';
-        const consonantsAfter = coda.replace(/[^bcdfghjklmnpqrstvwxz]/g, '').length + (nextOnset && !isVowel(nextOnset) && nextOnset !== 'h' ? 1 : 0)
-          + (!isLast && nextOnset && !isVowel(nextOnset) && nextOnset2 && !isVowel(nextOnset2) && !(MUTE.includes(nextOnset) && LIQUID.includes(nextOnset2)) ? 1 : 0);
-        const doubleLetter = /[xz]/.test(coda + nextOnset);
-        if (isLast && wi < words.length - 1) {
-          const end = plain(lettersOnly(w.text).slice(-1)), end2 = plain(lettersOnly(w.text).slice(-2));
-          const nextWord = plain(lettersOnly(words[wi + 1]?.text || ''));
-          // Initial i before a vowel (Iūnō, iam) is a consonant, so it blocks elision.
-          const consonantalI = nextWord[0] === 'i' && isVowel(nextWord[1]);
-          const nextStartsVowel = (isVowel(firstLetters[wi + 1]) && !consonantalI) || firstLetters[wi + 1] === 'h';
-          if (nextStartsVowel && (isVowel(end) || (end === 'm' && isVowel(end2[0])))) { marks[si] = 'E'; return; }
-        }
-        if (syl.long || doubleLetter || consonantsAfter >= 2) marks[si] = 'L';
-        else if (syl.short) marks[si] = 'S';
-      });
-      if (marks.some(Boolean)) result.set(w.id, marks);
-    });
-    return row.map(w => result.has(w.id) ? { ...w, scansion: { ...(w.scansion || {}), marks: result.get(w.id) } } : w);
-  });
+export function addScanMark(lines, wordId, t, x, id = newId()) {
+  if (!MARK_TYPES.includes(t)) return lines;
+  return lines.map(row => row.map(w => (w.id === wordId ? { ...w, scanMarks: [...(w.scanMarks || []), { id, t, x: clampX(x) }] } : w)));
 }
-
-export function updateSyllable(word, index, tool) {
-  const s = { marks: [], feet: [], caesura: [], ...(word.scansion || {}) };
-  if (tool === 'foot' || tool === 'caesura') {
-    const key = tool === 'foot' ? 'feet' : 'caesura';
-    const set = new Set(s[key]);
-    set.has(index) ? set.delete(index) : set.add(index);
-    s[key] = [...set].sort((a, b) => a - b);
-  } else {
-    const order = [undefined, 'L', 'S', 'E'];
-    const marks = [...s.marks];
-    marks[index] = order[(order.indexOf(marks[index] || undefined) + 1) % order.length];
-    s.marks = marks;
-  }
-  const empty = !s.marks.some(Boolean) && !s.feet.length && !s.caesura.length;
-  const { scansion, ...rest } = word;
-  return empty ? rest : { ...rest, scansion: s };
+export function removeScanMark(lines, id) {
+  return lines.map(row => row.map(w => {
+    if (!w.scanMarks?.some(m => m.id === id)) return w;
+    const scanMarks = w.scanMarks.filter(m => m.id !== id);
+    const { scanMarks: _, ...rest } = w;
+    return scanMarks.length ? { ...w, scanMarks } : rest;
+  }));
 }
+export function findScanMark(lines, id) {
+  for (const w of lines.flat()) { const m = w.scanMarks?.find(m => m.id === id); if (m) return { word: w, mark: m }; }
+  return null;
+}
+export function moveScanMark(lines, id, toWordId, x) {
+  const found = findScanMark(lines, id);
+  if (!found) return lines;
+  return addScanMark(removeScanMark(lines, id), toWordId, found.mark.t, x, id);
+}
+export function clearScanMarks(lines) {
+  return lines.map(row => row.map(w => { if (!w.scanMarks) return w; const { scanMarks, ...rest } = w; return rest; }));
+}
+export const countScanMarks = lines => lines.flat().reduce((n, w) => n + (w.scanMarks?.length || 0), 0);
 
-const MARK = { L: '¯', S: '˘', E: '' };
-export function ScansionRow({ React, word, editing, onSyllable }) {
+export function ScanGlyph({ React, t }) {
   const h = React.createElement;
-  const sylls = syllabify(word.text);
-  if (!sylls.length) return null;
-  const s = word.scansion || {};
-  return h('span', { className: `qa-scan-row ${editing ? 'is-editing' : ''}` },
-    sylls.map((syl, i) => h(React.Fragment, { key: i },
+  const line = (x1, y1, x2, y2) => h('line', { x1, y1, x2, y2 });
+  const shapes = {
+    L: [20, line(3, 10, 17, 10)],
+    S: [20, h('path', { d: 'M4 5 Q10 17 16 5' })],
+    F: [20, line(10, 1, 10, 19)],
+    X: [20, h(React.Fragment, null, line(4, 4, 16, 16), line(16, 4, 4, 16))],
+    U: [40, h('path', { d: 'M3 6 Q20 21 37 6' })],
+  };
+  const [w, shape] = shapes[t] || shapes.L;
+  return h('svg', { className: `qa-glyph qa-glyph-${t}`, viewBox: `0 0 ${w} 20`, width: `${w / 20}em`, height: '1em', 'aria-hidden': true, fill: 'none', stroke: 'currentColor', strokeWidth: 2.6, strokeLinecap: 'round' }, shape);
+}
+
+// Which word a point is over (or just above), and how far across it.
+export function wordAtPoint(x, y) {
+  let best = null;
+  for (const el of document.querySelectorAll('#editor-container [data-word-wrap]')) {
+    if (/^[\[\]<>┃]$/.test(el.textContent.trim())) continue;
+    const r = el.getBoundingClientRect();
+    if (!r.width) continue;
+    const dx = x < r.left ? r.left - x : x > r.right ? x - r.right : 0;
+    const above = r.top - r.height * 1.3; // dropping a little above the word counts as on it
+    const dy = y < above ? above - y : y > r.bottom ? y - r.bottom : 0;
+    const score = dx + dy * 3;
+    if (!best || score < best.score) best = { score, id: el.dataset.wordWrap, x: (x - r.left) / r.width };
+  }
+  return best && best.score < 140 ? best : null;
+}
+
+// Pointer-based drag (mouse, pen and touch). A ghost copy follows the pointer.
+export function startDrag(event, { t, threshold = 0, onDrop, onTap }) {
+  const source = event.currentTarget;
+  const startX = event.clientX, startY = event.clientY;
+  const size = parseFloat(getComputedStyle(document.querySelector('#editor-container [data-word-id]') || document.body).fontSize) * 0.55;
+  let ghost = null;
+  try { source.setPointerCapture(event.pointerId); } catch {}
+  const move = e => {
+    if (!ghost && Math.hypot(e.clientX - startX, e.clientY - startY) < threshold) return;
+    if (!ghost) {
+      ghost = document.createElement('div');
+      ghost.className = 'qa-scan-ghost';
+      ghost.style.fontSize = `${Math.max(18, size)}px`;
+      ghost.innerHTML = source.querySelector('svg')?.outerHTML || '';
+      document.body.append(ghost);
+      source.classList.add('is-dragging');
+    }
+    ghost.style.left = `${e.clientX}px`; ghost.style.top = `${e.clientY}px`;
+    document.body.classList.toggle('qa-scan-over-palette', !!document.elementFromPoint(e.clientX, e.clientY)?.closest?.('.qa-scan-bar'));
+  };
+  const end = e => {
+    source.removeEventListener('pointermove', move); source.removeEventListener('pointerup', end); source.removeEventListener('pointercancel', end);
+    source.classList.remove('is-dragging'); document.body.classList.remove('qa-scan-over-palette');
+    if (ghost) {
+      ghost.remove();
+      const overPalette = !!document.elementFromPoint(e.clientX, e.clientY)?.closest?.('.qa-scan-bar');
+      if (e.type === 'pointerup') onDrop?.(e.clientX, e.clientY, overPalette);
+    } else if (e.type === 'pointerup') onTap?.();
+  };
+  source.addEventListener('pointermove', move); source.addEventListener('pointerup', end); source.addEventListener('pointercancel', end);
+}
+
+// The marks above one word.
+export function ScanMarksLayer({ React, word, editing, selectedId, onSelect, onMove, onDelete }) {
+  const h = React.createElement;
+  if (!word.scanMarks?.length) return null;
+  return h('div', { className: `qa-smarks ${editing ? 'is-editing' : ''}`, 'aria-hidden': editing ? undefined : true },
+    word.scanMarks.map(m => h('span', { key: m.id, className: `qa-smark-wrap ${m.t === 'U' ? 'is-link' : ''}`, style: { left: `${m.x * 100}%` } },
       h(editing ? 'button' : 'span', {
         type: editing ? 'button' : undefined,
-        className: `qa-syl qa-syl-${s.marks?.[i] || 'none'}`,
-        title: editing ? 'Tap to mark' : undefined,
-        onClick: editing ? e => { e.stopPropagation(); onSyllable(word.id, i); } : undefined,
-      }, h('i', null, MARK[s.marks?.[i]] || ''), syl.text.toLowerCase()),
-      s.caesura?.includes(i) ? h('b', { className: 'qa-caesura' }, '‖') : s.feet?.includes(i) ? h('b', { className: 'qa-foot' }, '|') : null)));
+        className: `qa-smark qa-smark-${m.t} ${selectedId === m.id ? 'is-selected' : ''}`,
+        title: editing ? `${SCAN_MARKS.find(s => s.t === m.t)?.hint} — drag to move, select and press Delete to remove` : undefined,
+        'aria-label': editing ? `${SCAN_MARKS.find(s => s.t === m.t)?.name} mark` : undefined,
+        draggable: false,
+        onDragStart: e => { e.preventDefault(); e.stopPropagation(); },
+        onClick: e => e.stopPropagation(),
+        onPointerDown: editing ? e => {
+          e.preventDefault(); e.stopPropagation(); onSelect(m.id);
+          startDrag(e, { t: m.t, threshold: 6, onDrop: (x, y, overPalette) => (overPalette ? onDelete(m.id) : onMove(m.id, x, y)) });
+        } : undefined,
+      }, h(ScanGlyph, { React, t: m.t })),
+      editing && selectedId === m.id && h('button', {
+        type: 'button', className: 'qa-smark-del', title: 'Delete this mark', 'aria-label': 'Delete this mark',
+        onPointerDown: e => e.stopPropagation(), onClick: e => { e.stopPropagation(); onDelete(m.id); },
+      }, '🗑'))));
 }
 
-export function ScansionBar({ React, tool, onTool, onSuggest, onClear, onDone }) {
+export function ScansionBar({ React, count, selected, onPlace, onTapPlace, onDelete, onClear, onDone }) {
   const h = React.createElement;
-  const t = (id, label, hint) => h('button', { type: 'button', className: tool === id ? 'is-on' : '', 'aria-pressed': tool === id, onClick: () => onTool(id), title: hint }, label);
   return h('div', { className: 'qa-scan-bar', role: 'region', 'aria-label': 'Scansion' },
     h('strong', null, 'Scansion'),
-    h('span', { className: 'qa-scan-tools' }, t('mark', '¯ ˘ Mark syllables', 'Tap a syllable: long ¯ → short ˘ → elided → blank'), t('foot', '| Foot breaks', 'Tap the syllable that ends a foot'), t('caesura', '‖ Caesura', 'Tap the syllable before the caesura')),
-    h('button', { type: 'button', onClick: onSuggest, title: 'Fill in syllables whose length the spelling shows: diphthongs, macrons, position, vowel before vowel, and elisions. Check them — meter is up to you.' }, 'Suggest marks'),
-    h('button', { type: 'button', onClick: onClear }, 'Clear'),
-    h('span', { className: 'qa-scan-help' }, tool === 'mark' ? 'Tap a syllable to cycle: long ¯, short ˘, elided, blank.' : tool === 'foot' ? 'Tap the last syllable of each foot.' : 'Tap the syllable just before the caesura.'),
+    h('div', { className: 'qa-scan-palette', role: 'group', 'aria-label': 'Drag a symbol above a word' },
+      SCAN_MARKS.map(m => h('button', {
+        key: m.t, type: 'button', className: 'qa-scan-tile', title: `${m.hint}: drag it above a word`,
+        onPointerDown: e => { e.preventDefault(); startDrag(e, { t: m.t, onDrop: (x, y, overPalette) => { if (!overPalette) onPlace(m.t, x, y); }, onTap: () => onTapPlace(m.t) }); },
+      }, h(ScanGlyph, { React, t: m.t }), h('span', null, m.name)))),
+    h('span', { className: 'qa-scan-help' }, selected ? 'Mark selected: press Delete, tap 🗑, or drag it back here to remove it.' : 'Drag a symbol above a word. Tap a mark to select it.'),
+    h('button', { type: 'button', disabled: !selected, onClick: onDelete }, 'Delete mark'),
+    h('button', { type: 'button', disabled: !count, onClick: onClear }, `Clear all${count ? ` (${count})` : ''}`),
     h('button', { type: 'button', className: 'qa-btn qa-btn-primary', onClick: onDone }, 'Done'));
 }
 

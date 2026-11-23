@@ -12,7 +12,7 @@ export function validateSnapshot(data) {
  for(const key of ['highlight','marker','interlinearNote'])if(w[key]!==undefined){if(typeof w[key]!=='string')throw Error('Invalid annotation.');clean[key]=w[key];}
  if(clean.highlight&&!['red','green','blue','yellow','purple','orange'].includes(clean.highlight))throw Error('Invalid highlight.');
  for(const key of ['underline','annotationBracket'])if(w[key]!==undefined)clean[key]=!!w[key];
- if(w.scansion&&typeof w.scansion==='object'){const ints=a=>Array.isArray(a)?a.filter(n=>Number.isInteger(n)&&n>=0&&n<30).slice(0,30):[];const marks=Array.isArray(w.scansion.marks)?Array.from(w.scansion.marks.slice(0,30),m=>['L','S','E'].includes(m)?m:null):[];clean.scansion={marks,feet:ints(w.scansion.feet),caesura:ints(w.scansion.caesura)};}
+ if(Array.isArray(w.scanMarks)){const marks=w.scanMarks.filter(m=>m&&typeof m.id==='string'&&['L','S','F','X','U'].includes(m.t)&&Number.isFinite(m.x)).slice(0,40).map(m=>({id:m.id.slice(0,64),t:m.t,x:Math.min(1.6,Math.max(-0.6,m.x))}));if(marks.length)clean.scanMarks=marks;}
  return clean;
  });});
  const lineIds=new Set();const lines=s.lines.map(l=>{if(typeof l.id!=='string'||lineIds.has(l.id)||!ids.has(l.fromWordId)||!ids.has(l.toWordId))throw Error('Invalid connection.');lineIds.add(l.id);return {id:l.id,fromWordId:l.fromWordId,toWordId:l.toWordId};});
