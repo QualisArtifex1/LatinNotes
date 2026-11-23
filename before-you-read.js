@@ -50,18 +50,24 @@ function renderFigures(figures = []) {
   }).join("")}</section>`;
 }
 
+function renderVideos(videos = []) {
+  if (!videos.length) return "";
+  const local = path => "./cultural-notes" + path;
+  return `<section class="lesson-videos" aria-label="Videos">${videos.map((video) => `<figure><video controls playsinline preload="none" poster="${escapeHtml(local(video.poster))}" aria-label="${escapeHtml(video.title)}"><source src="${escapeHtml(local(video.src))}" type="video/mp4" /></video><figcaption><strong>${richText(video.title)}</strong> <span>${richText(video.caption || "")}</span>${video.credit ? `<small>${richText(video.credit)}</small>` : ""}</figcaption></figure>`).join("")}</section>`;
+}
+
 export function findCulturalLesson(words, lessons) {
  const normalize = value => value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z]/g, '');
  const passage = normalize(words.flat().map(word => word.text).join(' '));
  return passage ? lessons.find(lesson => normalize(lesson.text) === passage)?.number : undefined;
 }
 export function renderCulturalEntry(entry) {
- return `<header><p>${escapeHtml(entry.label)} · ${escapeHtml(entry.source)}</p><h2>${escapeHtml(entry.passage)}</h2><p>${escapeHtml(cleanSubtitle(entry.subtitle))}</p></header>${entry.blocks.length ? entry.blocks.map(renderBlock).join('') : '<p>No cultural or literary notes are listed for this lesson.</p>'}${renderFigures(entry.figures)}<footer>Commentary adapted from Geoffrey Steadman, <em>College Pliny and Vergil</em> (2023), used under CC BY-NC-SA 3.0. Vocabulary and grammar notes omitted.</footer>`;
+ return `<header><p>${escapeHtml(entry.label)} · ${escapeHtml(entry.source)}</p><h2>${escapeHtml(entry.passage)}</h2><p>${escapeHtml(cleanSubtitle(entry.subtitle))}</p></header>${renderVideos(entry.videos)}${entry.blocks.length ? entry.blocks.map(renderBlock).join('') : (entry.videos?.length ? '' : '<p>No cultural or literary notes are listed for this lesson.</p>')}${renderFigures(entry.figures)}<footer>Commentary adapted from Geoffrey Steadman, <em>College Pliny and Vergil</em> (2023), used under CC BY-NC-SA 3.0. Vocabulary and grammar notes omitted.</footer>`;
 }
 export function BeforeYouRead({React, words}) {
  const h=React.createElement, [notes,setNotes]=React.useState(null), [error,setError]=React.useState(false), [retry,setRetry]=React.useState(0), ref=React.useRef(null);
  const lesson=findCulturalLesson(words,window.LATIN_LESSONS||[]);
- React.useEffect(()=>{let live=true;setError(false);fetch(new URL('./cultural-notes/notes.json',import.meta.url)).then(r=>{if(!r.ok)throw Error();return r.json()}).then(data=>{if(live)setNotes(data)}).catch(()=>{if(live)setError(true)});return()=>{live=false}},[retry]);
+ React.useEffect(()=>{let live=true;setError(false);fetch(new URL('./cultural-notes/notes.json?v=20261122-video-1',import.meta.url)).then(r=>{if(!r.ok)throw Error();return r.json()}).then(data=>{if(live)setNotes(data)}).catch(()=>{if(live)setError(true)});return()=>{live=false}},[retry]);
  React.useEffect(()=>{if(ref.current)ref.current.open=false},[lesson]);
  React.useEffect(()=>{const dismiss=e=>{if(ref.current&&!ref.current.contains(e.target))ref.current.open=false};const escape=e=>{if(e.key==='Escape'&&!e.target.closest('dialog')&&ref.current?.open){ref.current.open=false;ref.current.querySelector('summary').focus()}};document.addEventListener('pointerdown',dismiss);document.addEventListener('keydown',escape);return()=>{document.removeEventListener('pointerdown',dismiss);document.removeEventListener('keydown',escape)}},[]);
  const entry=notes?.find(note=>note.lesson===lesson);
@@ -70,7 +76,7 @@ export function BeforeYouRead({React, words}) {
 
 export function AuthorIntroduction({React,author}) {
  const h=React.createElement, dialog=React.useRef(null), [selected,setSelected]=React.useState(null), [entry,setEntry]=React.useState(null), [error,setError]=React.useState(false);
- React.useEffect(()=>{if(!selected)return;let live=true;setEntry(null);setError(false);dialog.current.showModal();fetch(new URL('./cultural-notes/notes.json',import.meta.url)).then(r=>{if(!r.ok)throw Error();return r.json()}).then(notes=>{if(live)setEntry(notes.find(n=>selected==='pliny'?n.id==='pliny-introduction':n.lesson===33))}).catch(()=>{if(live)setError(true)});return()=>{live=false}},[selected]);
+ React.useEffect(()=>{if(!selected)return;let live=true;setEntry(null);setError(false);dialog.current.showModal();fetch(new URL('./cultural-notes/notes.json?v=20261122-video-1',import.meta.url)).then(r=>{if(!r.ok)throw Error();return r.json()}).then(notes=>{if(live)setEntry(notes.find(n=>selected==='pliny'?n.id==='pliny-introduction':n.lesson===33))}).catch(()=>{if(live)setError(true)});return()=>{live=false}},[selected]);
  const close=()=>{dialog.current.close();setSelected(null)};
  return h('div',{className:author?'author-intro-link':'meet-authors'},!author&&h('span',null,'Meet the authors'),...(author?[author]:['pliny','vergil']).map(name=>h('button',{key:name,type:'button',onClick:()=>setSelected(name)},author?'Author introduction: '+(name==='pliny'?'Pliny':'Vergil'):'About '+(name==='pliny'?'Pliny':'Vergil'))),h('dialog',{ref:dialog,className:'author-intro-dialog before-you-read-panel','aria-label':'Author introduction',onCancel:close},h('button',{type:'button',className:'before-you-read-close',onClick:close,'aria-label':'Close author introduction'},'×'),entry?h(React.Fragment,null,h('figure',{className:'author-portrait'},h('img',{src:`./cultural-notes/images/${selected}.jpg`,alt:selected==='pliny'?'Sculpture of Pliny the Younger':'Portrait traditionally identified as Vergil'}),h('figcaption',null,selected==='pliny'?'Riccardo Ortelli / Wikimedia Commons, CC BY-SA 4.0':'Roman sculptor, public domain / Wikimedia Commons')),h('article',{dangerouslySetInnerHTML:{__html:renderCulturalEntry(entry)}})):h('p',{role:'status'},error?'Could not load the introduction. Close and try again.':'Loading introduction…')));
 }

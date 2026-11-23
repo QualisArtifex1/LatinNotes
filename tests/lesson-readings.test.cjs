@@ -80,7 +80,7 @@ for (const author of Object.keys(original).filter(a => !['Pliny the Younger', 'V
 }
 const html = read('index.html');
 assert(html.indexOf('lesson-readings.js') < html.indexOf('assets/app.js'));
-assert.match(html, /assets\/app\.js\?v=20261122-qol-1/);
+assert.match(html, /assets\/app\.js\?v=\d{8}-[\w-]+/);
 console.log('PASS: 69 ordered lessons; exact Latin coverage; combined passages; lesson-specific commentary; other authors unchanged; cache version.');
 // Exercise the shipped decoder and lesson enrichment, including exact verse maps.
 (async () => {

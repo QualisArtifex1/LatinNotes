@@ -10,6 +10,7 @@ for(const lesson of context.window.LATIN_LESSONS){
  const entry=notes.find(n=>n.lesson===lesson.number);assert(entry);
  const html=renderCulturalEntry(entry);assert(html.includes(entry.passage.replaceAll('&','&amp;')));
  for(const figure of entry.figures||[])assert(existsSync(new URL('../cultural-notes/images'+figure.src,import.meta.url)));
+ for(const video of entry.videos||[]){assert(existsSync(new URL('../cultural-notes'+video.src,import.meta.url)));assert(existsSync(new URL('../cultural-notes'+video.poster,import.meta.url)));assert(html.includes('<video')&&!html.includes('No cultural or literary notes'));}
 }
 assert.equal(findCulturalLesson([[{text:'Custom Latin passage'}]],context.window.LATIN_LESSONS),undefined);
-console.log('PASS: all 69 lesson mappings, complete content rendering, local figures, and custom passage fallback.');
+console.log('PASS: all 69 lesson mappings, complete content rendering, local figures, lesson videos, and custom passage fallback.');

@@ -216,7 +216,16 @@
     "subtitle": "Eruption of Vesuvius: Pliny the Elder 3",
     "source": "PDF page 3",
     "blocks": [],
-    "figures": []
+    "figures": [],
+    "videos": [
+      {
+        "src": "/videos/pliny-vesuvius.mp4",
+        "poster": "/videos/pliny-vesuvius-poster.jpg",
+        "title": "Pliny and Vesuvius",
+        "caption": "The eruption of Vesuvius, 24 August AD 79: from the strange cloud seen at Misenum to Pliny the Elder's voyage across the bay.",
+        "credit": "Animation by Qualis Artifex"
+      }
+    ]
   },
   {
     "id": "lesson-2",
