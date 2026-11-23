@@ -45,7 +45,7 @@ import {
   WorksheetDialog,
   checkCases,
   CaseCheckBar,
-} from "../study-tools.js?v=20261123-scan-1";
+} from "../study-tools.js?v=20261123-scan-2";
 (function () {
   const _ = document.createElement("link").relList;
   if (_ && _.supports && _.supports("modulepreload")) return;

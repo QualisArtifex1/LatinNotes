@@ -508,3 +508,14 @@ body.qa-scan-over-palette .qa-scan-help::after { content: ' — let go to delete
 /* Delete button sits beside the selected mark, so the text box edge never hides it. */
 .qa-smark-del { bottom: 50% !important; left: calc(100% + 6px) !important; transform: translateY(50%) !important; font-size: 13px !important; padding: 6px 8px !important; }
 @media (max-width: 640px) { .latin-page { padding-top: 40px !important; } }
+
+/* Elide (✕) and link (‿) marks sit in the line of text, not above it. */
+.qa-smarks.qa-smarks-inline { top: 0; bottom: 0; height: auto; font-size: 0.72em; z-index: 26; }
+.qa-smarks-inline .qa-smark-wrap.is-elide { top: 50%; bottom: auto; transform: translate(-50%, -50%); }
+.qa-smarks-inline .qa-smark-wrap.is-link { top: auto; bottom: -0.18em; transform: translateX(-50%); }
+.qa-smarks-inline .qa-smark { padding: 0; }
+.qa-smarks-inline .qa-smark-X .qa-glyph { stroke-width: 2.2; }
+.qa-smarks-inline .qa-smark-X { color: #c0261a; }
+.dark .qa-smarks-inline .qa-smark-X { color: #ff7b6b; }
+.qa-smarks-inline.is-editing .qa-smark:hover, .qa-smarks-inline .qa-smark.is-selected { background: transparent !important; }
+.qa-smarks-inline .qa-smark.is-selected { box-shadow: 0 0 0 2px var(--qa-gold); border-radius: 4px; }

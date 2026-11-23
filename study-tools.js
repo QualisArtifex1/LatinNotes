@@ -71,9 +71,14 @@ export function wordAtPoint(x, y) {
     const r = el.getBoundingClientRect();
     if (!r.width) continue;
     const dx = x < r.left ? r.left - x : x > r.right ? x - r.right : 0;
-    const above = r.top - r.height * 1.3; // dropping a little above the word counts as on it
-    const dy = y < above ? above - y : y > r.bottom ? y - r.bottom : 0;
-    const score = dx + dy * 3;
+    // Inside the word's line: no penalty. Just above it (where long/short/foot marks go): a small
+    // penalty, so a drop at the foot of one line never jumps to the line below.
+    const above = r.top - r.height * 1.3;
+    const dy = y >= r.top && y <= r.bottom + r.height * 0.25 ? 0
+      : y < r.top && y >= above ? 8 + (r.top - y) * 0.2
+      : y < above ? 8 + (above - y) * 3 + r.height * 0.26
+      : (y - r.bottom) * 3;
+    const score = dx + dy;
     if (!best || score < best.score) best = { score, id: el.dataset.wordWrap, x: (x - r.left) / r.width };
   }
   return best && best.score < 140 ? best : null;
@@ -111,29 +116,35 @@ export function startDrag(event, { t, threshold = 0, onDrop, onTap }) {
   source.addEventListener('pointermove', move); source.addEventListener('pointerup', end); source.addEventListener('pointercancel', end);
 }
 
-// The marks above one word.
+// The marks on one word. Long, short and foot sit above the word; elide (✕) and link (‿)
+// sit in the line of text: ✕ over the letters it crosses out, ‿ at the foot of the letters.
+const INLINE = ['X', 'U'];
 export function ScanMarksLayer({ React, word, editing, selectedId, onSelect, onMove, onDelete }) {
   const h = React.createElement;
   if (!word.scanMarks?.length) return null;
-  return h('div', { className: `qa-smarks ${editing ? 'is-editing' : ''}`, 'aria-hidden': editing ? undefined : true },
-    word.scanMarks.map(m => h('span', { key: m.id, className: `qa-smark-wrap ${m.t === 'U' ? 'is-link' : ''}`, style: { left: `${m.x * 100}%` } },
-      h(editing ? 'button' : 'span', {
-        type: editing ? 'button' : undefined,
-        className: `qa-smark qa-smark-${m.t} ${selectedId === m.id ? 'is-selected' : ''}`,
-        title: editing ? `${SCAN_MARKS.find(s => s.t === m.t)?.hint} — drag to move, select and press Delete to remove` : undefined,
-        'aria-label': editing ? `${SCAN_MARKS.find(s => s.t === m.t)?.name} mark` : undefined,
-        draggable: false,
-        onDragStart: e => { e.preventDefault(); e.stopPropagation(); },
-        onClick: e => e.stopPropagation(),
-        onPointerDown: editing ? e => {
-          e.preventDefault(); e.stopPropagation(); onSelect(m.id);
-          startDrag(e, { t: m.t, threshold: 6, onDrop: (x, y, overPalette) => (overPalette ? onDelete(m.id) : onMove(m.id, x, y)) });
-        } : undefined,
-      }, h(ScanGlyph, { React, t: m.t })),
-      editing && selectedId === m.id && h('button', {
-        type: 'button', className: 'qa-smark-del', title: 'Delete this mark', 'aria-label': 'Delete this mark',
-        onPointerDown: e => e.stopPropagation(), onClick: e => { e.stopPropagation(); onDelete(m.id); },
-      }, '🗑'))));
+  const mark = m => h('span', { key: m.id, className: `qa-smark-wrap ${m.t === 'U' ? 'is-link' : ''} ${m.t === 'X' ? 'is-elide' : ''}`, style: { left: `${m.x * 100}%` } },
+    h(editing ? 'button' : 'span', {
+      type: editing ? 'button' : undefined,
+      className: `qa-smark qa-smark-${m.t} ${selectedId === m.id ? 'is-selected' : ''}`,
+      title: editing ? `${SCAN_MARKS.find(s => s.t === m.t)?.hint} — drag to move, select and press Delete to remove` : undefined,
+      'aria-label': editing ? `${SCAN_MARKS.find(s => s.t === m.t)?.name} mark` : undefined,
+      draggable: false,
+      onDragStart: e => { e.preventDefault(); e.stopPropagation(); },
+      onClick: e => e.stopPropagation(),
+      onPointerDown: editing ? e => {
+        e.preventDefault(); e.stopPropagation(); onSelect(m.id);
+        startDrag(e, { t: m.t, threshold: 6, onDrop: (x, y, overPalette) => (overPalette ? onDelete(m.id) : onMove(m.id, x, y)) });
+      } : undefined,
+    }, h(ScanGlyph, { React, t: m.t })),
+    editing && selectedId === m.id && h('button', {
+      type: 'button', className: 'qa-smark-del', title: 'Delete this mark', 'aria-label': 'Delete this mark',
+      onPointerDown: e => e.stopPropagation(), onClick: e => { e.stopPropagation(); onDelete(m.id); },
+    }, '🗑'));
+  const above = word.scanMarks.filter(m => !INLINE.includes(m.t));
+  const inline = word.scanMarks.filter(m => INLINE.includes(m.t));
+  return h(React.Fragment, null,
+    above.length > 0 && h('div', { className: `qa-smarks ${editing ? 'is-editing' : ''}`, 'aria-hidden': editing ? undefined : true }, above.map(mark)),
+    inline.length > 0 && h('div', { className: `qa-smarks qa-smarks-inline ${editing ? 'is-editing' : ''}`, 'aria-hidden': editing ? undefined : true }, inline.map(mark)));
 }
 
 export function ScansionBar({ React, count, selected, onPlace, onTapPlace, onDelete, onClear, onDone }) {
