@@ -9,7 +9,7 @@ import {
   EditorActions,
   ReadingText,
 } from "../editor-history.js";
-import { routeConnections } from "../connection-routing.js";
+import { routeConnections } from "../connection-routing.js?v=20261130-gutter-1";
 import {
   readAutosave,
   writeAutosave,
@@ -14240,6 +14240,7 @@ mittere si velles, vel si componere scires.`,
       b = W.useRef(null),
       [$, R] = W.useState([]),
       [M, F] = W.useState(null),
+      [hoverWord, setHoverWord] = W.useState(null),
       J = W.useCallback(() => {
         if (!le.current) return;
         if (_.length === 0) {
@@ -14343,6 +14344,7 @@ mittere si velles, vel si componere scires.`,
         }
       );
     }, [T, _, J, G, ae, $]);
+    const gutterMemo = W.useRef({ key: null, left: 0, right: 0 });
     const oe = (Y, ee) => {
         Y.dataTransfer.setData("text/plain", ee);
       },
@@ -14363,16 +14365,33 @@ mittere si velles, vel si componere scires.`,
           ? Math.max(ae, 48 + Math.max(...routes.map((c) => c.lane)) * 14)
           : ae;
       },
-      Le = _.find((Y) => Y.id === M),
-      he = Le ? new Set([Le.fromWordId, Le.toWordId]) : new Set();
+      gutterPad = (side) => {
+        // Gutter lane n sits 16 + 12n px in from the page edge (connection-routing.js).
+        const used = $.filter((c) => !c.sameRow && c.side === side);
+        const need = used.length ? 16 + Math.max(...used.map((c) => c.gutterLane)) * 12 + 32 : 0;
+        const memo = gutterMemo.current;
+        if (memo.key !== _) Object.assign(memo, { key: _, left: 0, right: 0 });
+        // Only grow while the same connections are shown, so a narrower column
+        // cannot reroute the lines into needing less room and bounce back.
+        memo[side] = Math.max(memo[side], need);
+        return Math.max(48, memo[side]);
+      },
+      // A connection is "active" while it, or one of its words, is pointed at or
+      // selected. Active lines draw strongly; the rest stay faint.
+      linkActive = (c) =>
+        c.id === M ||
+        [hoverWord, L].some((w) => w && (c.fromWordId === w || c.toWordId === w)),
+      anyLinkActive = $.some(linkActive),
+      he = new Set($.filter(linkActive).flatMap((c) => [c.fromWordId, c.toWordId]));
     return r.jsxs("div", {
       ref: le,
       className: "latin-page relative p-8 md:p-16 min-h-full",
       onClick: () => F(null),
       style: _.length
         ? {
-            paddingLeft: Math.max(48, 32 + _.length * 12),
-            paddingRight: Math.max(48, 32 + _.length * 12),
+            // Each side only reserves the gutter lanes its routed lines use.
+            paddingLeft: gutterPad("left"),
+            paddingRight: gutterPad("right"),
             paddingTop: 48 + Math.max(0, ...$.map((c) => c.lane)) * 14,
           }
         : undefined,
@@ -14459,6 +14478,9 @@ mittere si velles, vel si componere scires.`,
                           onClick: (Me) => {
                             Me.stopPropagation(), f(j.id);
                           },
+                          onMouseEnter: () => setHoverWord(j.id),
+                          onMouseLeave: () =>
+                            setHoverWord((w) => (w === j.id ? null : w)),
                           className: `cursor-pointer transition-all duration-200 px-[2px] flex items-center justify-center h-[1.4em] hover:bg-stone-200/30 dark:hover:bg-stone-600/30 rounded ${_e} ${ft}`,
                           children: r.jsx("span", {
                             ref: (Me) => {
@@ -14485,17 +14507,8 @@ mittere si velles, vel si componere scires.`,
           className:
             "absolute top-0 left-0 w-full h-full pointer-events-none z-10 overflow-visible",
           children: $.map((Y) => {
-            const Ne = Y.id === M;
-            return r.jsxs(
-              "g",
-              {
-                role: "button",
-                tabIndex: 0,
-                "aria-label": "Highlight connected words",
-                "aria-pressed": Ne,
-                style: { opacity: M && !Ne ? 0.18 : 1 },
-                className:
-                  "pointer-events-auto cursor-pointer text-teal-700 dark:text-teal-300",
+            const Ne = linkActive(Y),
+              hover = {
                 onMouseEnter: () => F(Y.id),
                 onMouseLeave: () => F(null),
                 onFocus: () => F(Y.id),
@@ -14511,6 +14524,18 @@ mittere si velles, vel si componere scires.`,
                     F(Y.id);
                   }
                 },
+              };
+            return r.jsxs(
+              "g",
+              {
+                role: "button",
+                tabIndex: 0,
+                "aria-label": "Highlight connected words",
+                "aria-pressed": Ne,
+                style: { opacity: Ne ? 1 : anyLinkActive ? 0.15 : 0.4 },
+                className:
+                  "pointer-events-auto cursor-pointer text-teal-700 dark:text-teal-300",
+                ...hover,
                 children: [
                   r.jsx("path", {
                     d: Y.d,
@@ -14523,7 +14548,7 @@ mittere si velles, vel si componere scires.`,
                     d: Y.d,
                     fill: "none",
                     stroke: "currentColor",
-                    strokeWidth: Ne ? 3.5 : 2,
+                    strokeWidth: Ne ? 3 : 1.75,
                     strokeLinecap: "round",
                     strokeLinejoin: "round",
                     style: { pointerEvents: "none" },

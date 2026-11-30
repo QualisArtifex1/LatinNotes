@@ -29,6 +29,6 @@ export function routeConnections(connections, width) {
       const radius=Math.min(8,Math.abs(b-a)/2);
       d=`M ${c.x1} ${y1} L ${c.x1} ${a+8} Q ${c.x1} ${a} ${c.x1-dir*8} ${a} L ${gx+dir*radius} ${a} Q ${gx} ${a} ${gx} ${a+v*radius} L ${gx} ${b-v*radius} Q ${gx} ${b} ${gx+dir*radius} ${b} L ${c.x2-dir*8} ${b} Q ${c.x2} ${b} ${c.x2} ${b+8} L ${c.x2} ${y2}`;
     }
-    return {...c,y1,y2,d,lane,gutterLane,sameRow};
+    return {...c,y1,y2,d,lane,gutterLane,sameRow,side};
   });
 }

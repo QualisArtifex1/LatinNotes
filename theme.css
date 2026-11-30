@@ -527,3 +527,4 @@ body.qa-scan-over-palette .qa-scan-help::after { content: ' — let go to delete
 #qa-commentary-popover .qa-card-close { border-color: transparent !important; }
 #qa-commentary-popover button:hover:not(:disabled) { background: var(--qa-gold-soft) !important; }
 #qa-commentary-popover .qa-card-missing { color: var(--qa-muted) !important; }
+
