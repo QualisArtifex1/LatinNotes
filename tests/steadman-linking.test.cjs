@@ -31,12 +31,10 @@ for (const lesson of context.window.LATIN_LESSONS) {
 }
 
 // Known exceptions, all checked against the book:
-// - Lesson 39: the app's reading stops at 1.508; Steadman's lesson runs to 1.512.
+
 // - Lesson 47: lūce and custōs begin Lesson 48's Latin.
 // - Lesson 53: (mōvērunt) is a verb Steadman supplies; it is not in the text.
 const expected = [
-  '39:509 cum…videt', '39:509 concursū…magnō', '39:509 accēdere…Anthea…aliōs',
-  '39:511 āter quōs turbō…ōrās', '39:511 (in) aequore', '39:512 (ad) aliās…ōrās',
   '47:185 lūce', '47:185 custōs', '53:354 (mōvērunt)',
 ];
 assert.deepEqual(unlinked, expected);

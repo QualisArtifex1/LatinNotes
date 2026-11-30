@@ -1,0 +1,1514 @@
+{
+ "source": {
+  "title": "AP Latin 2026–2027 Project Passages",
+  "publisher": "College Board",
+  "note": "Commentary from the College Board's Course Project booklet; line numbers refer to the booklet's text."
+ },
+ "passages": [
+  {
+   "number": 1,
+   "title": "Policraticus 5.8.1-2",
+   "latin": [
+    {
+     "line": 1,
+     "text": "Tantae fortitudinis et civilitatis fuit, ut Romani imperii fines,"
+    },
+    {
+     "line": 2,
+     "text": "quod post Augustum defensum magis fuerat, quam nobiliter"
+    },
+    {
+     "line": 3,
+     "text": "ampliatum, longe lateque diffunderet. Gloriam tamen militarem"
+    },
+    {
+     "line": 4,
+     "text": "moderatione superavit, Romae et per provincias omnibus se"
+    },
+    {
+     "line": 5,
+     "text": "aequalem exhibens, amicos salutandi causa frequentans, vel"
+    },
+    {
+     "line": 6,
+     "text": "aegrotantes vel festis diebus, cum eisdem indiscreta vicissim"
+    },
+    {
+     "line": 7,
+     "text": "habens convivia, vehiculis eorum et vestibus indifferenter utens,"
+    },
+    {
+     "line": 8,
+     "text": "publice et privatim ditans omnes, immunitates civitatibus largiens,"
+    },
+    {
+     "line": 9,
+     "text": "relaxans tributa provinciis, nulli gravis, carus omnibus, adeo ut"
+    },
+    {
+     "line": 10,
+     "text": "usque ad nostram aetatem in senatu non aliter principibus"
+    },
+    {
+     "line": 11,
+     "text": "acclametur: “Felicior Augusto, melior sis Traiano!” Sic itaque"
+    },
+    {
+     "line": 12,
+     "text": "memoriae eius delatum est, et opinio bonitatis eius in tantum"
+    },
+    {
+     "line": 13,
+     "text": "praevaluit, ut amicis laudantibus vel assentantibus occasionem"
+    },
+    {
+     "line": 14,
+     "text": "magnificentissimi praestet exempli."
+    }
+   ],
+   "notes": [
+    {
+     "line": "1",
+     "lineStart": 1,
+     "lineEnd": 1,
+     "lemma": "Tantae…civilitatis",
+     "separator": ":",
+     "glossHtml": "genitives used to describe Trajan",
+     "page": 7,
+     "id": "P1-001"
+    },
+    {
+     "line": "1",
+     "lineStart": 1,
+     "lineEnd": 1,
+     "lemma": "fuit",
+     "separator": ":",
+     "glossHtml": "Trajan is the implied subject.",
+     "page": 7,
+     "id": "P1-002"
+    },
+    {
+     "line": "2",
+     "lineStart": 2,
+     "lineEnd": 2,
+     "lemma": "Augustum",
+     "separator": ":",
+     "glossHtml": "Caesar Augustus (ruling 27 BCE–14 CE) was the first Roman emperor, and during his reign he greatly expanded the borders of the Roman Empire.",
+     "page": 7,
+     "id": "P1-003"
+    },
+    {
+     "line": "3",
+     "lineStart": 3,
+     "lineEnd": 3,
+     "lemma": "diffunderet",
+     "separator": ":",
+     "glossHtml": "Trajan is again the subject.",
+     "page": 7,
+     "id": "P1-004"
+    },
+    {
+     "line": "4",
+     "lineStart": 4,
+     "lineEnd": 4,
+     "lemma": "moderatione",
+     "separator": ":",
+     "glossHtml": "In ancient Roman political thought, the virtue “moderation” was more complicated than the English translation suggests. <em>Moderatio</em> was the self-restraint and measured conduct that good leaders were expected to demonstrate. It illustrated a leader’s respect for the limits that justice and fairness placed on their authority.",
+     "page": 7,
+     "id": "P1-005"
+    },
+    {
+     "line": "4",
+     "lineStart": 4,
+     "lineEnd": 4,
+     "lemma": "superavit",
+     "separator": "=",
+     "glossHtml": "“he surpassed”",
+     "page": 7,
+     "id": "P1-006"
+    },
+    {
+     "line": "4-5",
+     "lineStart": 4,
+     "lineEnd": 5,
+     "lemma": "se aequalem exhibens",
+     "separator": ":",
+     "glossHtml": "supply <em>esse</em>",
+     "page": 7,
+     "id": "P1-007"
+    },
+    {
+     "line": "6",
+     "lineStart": 6,
+     "lineEnd": 6,
+     "lemma": "aegrotantes",
+     "separator": ":",
+     "glossHtml": "modifies <em>amicos</em>",
+     "page": 7,
+     "id": "P1-008"
+    },
+    {
+     "line": "7",
+     "lineStart": 7,
+     "lineEnd": 7,
+     "lemma": "vehiculis…utens",
+     "separator": ":",
+     "glossHtml": "i.e., Trajan utilized vehicles and wore clothing similar to that of his friends so that he would not appear to be flaunting his power and wealth while in their presence.",
+     "page": 7,
+     "id": "P1-009"
+    },
+    {
+     "line": "7",
+     "lineStart": 7,
+     "lineEnd": 7,
+     "lemma": "eorum",
+     "separator": ":",
+     "glossHtml": "refers to <em>amicos</em>",
+     "page": 7,
+     "id": "P1-010"
+    },
+    {
+     "line": "8",
+     "lineStart": 8,
+     "lineEnd": 8,
+     "lemma": "immunitates",
+     "separator": ":",
+     "glossHtml": "Provinces in the Roman Empire were compelled to pay taxes, which had become quite burdensome under Trajan’s predecessors. Among his many generosities, Trajan lowered taxes throughout the empire and in many cases, he exempted provinces from paying those taxes altogether (for certain periods of time).",
+     "page": 7,
+     "id": "P1-011"
+    },
+    {
+     "line": "9",
+     "lineStart": 9,
+     "lineEnd": 9,
+     "lemma": "gravis",
+     "separator": ":",
+     "glossHtml": "describes Trajan, “being a burden”",
+     "page": 7,
+     "id": "P1-012"
+    },
+    {
+     "line": "10",
+     "lineStart": 10,
+     "lineEnd": 10,
+     "lemma": "usque ad nostram aetatem in senatu",
+     "separator": ":",
+     "glossHtml": "The western Roman Senate did not exist in the twelfth century CE, so it is important to note that John is quoting Eutropius nearly verbatim here, who says, “<em>ut usque ad nostram aetatem non aliter in senatu principibus acclametur, nisi ‘Felicior Augusto, melior Traiano’</em>” (8.5.3). The saying apparently fell out of use at some point in the fourth century CE.",
+     "page": 7,
+     "id": "P1-013"
+    },
+    {
+     "line": "10",
+     "lineStart": 10,
+     "lineEnd": 10,
+     "lemma": "principibus",
+     "separator": ":",
+     "glossHtml": "refers to the <em>principes</em>, or emperors, who ascended the throne after Trajan",
+     "page": 7,
+     "id": "P1-014"
+    },
+    {
+     "line": "11",
+     "lineStart": 11,
+     "lineEnd": 11,
+     "lemma": "acclametur",
+     "separator": ":",
+     "glossHtml": "The subject is impersonal.",
+     "page": 7,
+     "id": "P1-015"
+    },
+    {
+     "line": "11",
+     "lineStart": 11,
+     "lineEnd": 11,
+     "lemma": "sis",
+     "separator": "=",
+     "glossHtml": "“may you be”",
+     "page": 7,
+     "id": "P1-016"
+    },
+    {
+     "line": "12",
+     "lineStart": 12,
+     "lineEnd": 12,
+     "lemma": "memoriae eius",
+     "separator": "=",
+     "glossHtml": "“on behalf of his memory” (i.e., to honor Trajan)",
+     "page": 7,
+     "id": "P1-017"
+    },
+    {
+     "line": "12",
+     "lineStart": 12,
+     "lineEnd": 12,
+     "lemma": "delatum est",
+     "separator": ":",
+     "glossHtml": "The verb is impersonal, but the implied subject is the saying exclaimed in the senate.",
+     "page": 7,
+     "id": "P1-018"
+    },
+    {
+     "line": "12",
+     "lineStart": 12,
+     "lineEnd": 12,
+     "lemma": "in tantum",
+     "separator": "=",
+     "glossHtml": "“so greatly”",
+     "page": 7,
+     "id": "P1-019"
+    },
+    {
+     "line": "13",
+     "lineStart": 13,
+     "lineEnd": 13,
+     "lemma": "amicis",
+     "separator": ":",
+     "glossHtml": "This is John’s addition to Eutropius’s words: “<em>Adeo in eo gloria bonitatis obtinuit, ut vel assentantibus vel vere laudantibus occasionem magnificentissimi praestet exempli.</em>” John replaces <em>vere</em> with <em>amicis</em> to emphasize the difference between the leaders’ subjects described as <em>laudantibus</em> and those described as <em>assentantibus</em> in the negative sense.",
+     "page": 7,
+     "id": "P1-020"
+    },
+    {
+     "line": "14",
+     "lineStart": 14,
+     "lineEnd": 14,
+     "lemma": "praestet",
+     "separator": "=",
+     "glossHtml": "“it offers”",
+     "page": 7,
+     "id": "P1-021"
+    }
+   ],
+   "pages": [
+    5,
+    6,
+    7
+   ]
+  },
+  {
+   "number": 2,
+   "title": "Epistulae Morales (Letters on Ethics) 3.2-3",
+   "latin": [
+    {
+     "line": 1,
+     "text": "Sed si aliquem amicum existimas cui non tantundem credis"
+    },
+    {
+     "line": 2,
+     "text": "quantum tibi, vehementer erras et non satis nosti vim verae"
+    },
+    {
+     "line": 3,
+     "text": "amicitiae. Tu vero omnia cum amico delibera, sed de ipso prius:"
+    },
+    {
+     "line": 4,
+     "text": "post amicitiam credendum est, ante amicitiam iudicandum. Isti"
+    },
+    {
+     "line": 5,
+     "text": "vero praepostero officia permiscent qui, contra praecepta"
+    },
+    {
+     "line": 6,
+     "text": "Theophrasti, cum amaverunt iudicant, et non amant cum"
+    },
+    {
+     "line": 7,
+     "text": "iudicaverunt. Diu cogita an tibi in amicitiam aliquis recipiendus"
+    },
+    {
+     "line": 8,
+     "text": "sit. Cum placuerit fieri, toto illum pectore admitte; tam audaciter"
+    },
+    {
+     "line": 9,
+     "text": "cum illo loquere quam tecum. Tu quidem ita vive ut nihil tibi"
+    },
+    {
+     "line": 10,
+     "text": "committas nisi quod committere etiam inimico tuo possis; sed quia"
+    },
+    {
+     "line": 11,
+     "text": "interveniunt quaedam quae consuetudo fecit arcana, cum amico"
+    },
+    {
+     "line": 12,
+     "text": "omnes curas, omnes cogitationes tuas misce. Fidelem si"
+    },
+    {
+     "line": 13,
+     "text": "putaveris, facies."
+    }
+   ],
+   "notes": [
+    {
+     "line": "1",
+     "lineStart": 1,
+     "lineEnd": 1,
+     "lemma": "si...amicum",
+     "separator": ":",
+     "glossHtml": "Supply <em>esse</em> as the infinitive verb of an indirect statement introduced by <em>existimas</em>. Take <em>aliquem</em> as the pronoun “someone” rather than as an adjective.",
+     "page": 10,
+     "id": "P2-001"
+    },
+    {
+     "line": "2",
+     "lineStart": 2,
+     "lineEnd": 2,
+     "lemma": "nosti",
+     "separator": "=",
+     "glossHtml": "<em>novisti</em>",
+     "page": 10,
+     "id": "P2-002"
+    },
+    {
+     "line": "2",
+     "lineStart": 2,
+     "lineEnd": 2,
+     "lemma": "vim",
+     "separator": ":",
+     "glossHtml": "has a sense of “meaning” or “essence” as well as “power” or “force”",
+     "page": 10,
+     "id": "P2-003"
+    },
+    {
+     "line": "2-3",
+     "lineStart": 2,
+     "lineEnd": 3,
+     "lemma": "verae amicitiae",
+     "separator": ":",
+     "glossHtml": "Strictly speaking, the Stoics believed true friendship could occur only between two sages (<em>sapientes</em>) (i.e., people who have reached the incredibly rare state of wisdom and virtue, which were the same thing for the Stoics). However, Seneca commonly writes from a view that those who are making progress in Stoic philosophy can nevertheless approximate these relationships and conditions of the sage, even if they are, in truth, still beyond reach.",
+     "page": 10,
+     "id": "P2-004"
+    },
+    {
+     "line": "3",
+     "lineStart": 3,
+     "lineEnd": 3,
+     "lemma": "Tu",
+     "separator": ":",
+     "glossHtml": "an emphatic pronoun referring to the second-person subject of the imperative <em>delibera</em>. These emphatic pronouns occur throughout the passage.",
+     "page": 10,
+     "id": "P2-005"
+    },
+    {
+     "line": "3",
+     "lineStart": 3,
+     "lineEnd": 3,
+     "lemma": "ipso",
+     "separator": ":",
+     "glossHtml": "refers to <em>amico</em>",
+     "page": 10,
+     "id": "P2-006"
+    },
+    {
+     "line": "3",
+     "lineStart": 3,
+     "lineEnd": 3,
+     "lemma": "sed…prius",
+     "separator": ":",
+     "glossHtml": "Resupply <em>delibera</em> but note the slight shift in meaning from “discuss” or “share” to “consult” or “deliberate.”",
+     "page": 10,
+     "id": "P2-007"
+    },
+    {
+     "line": "4",
+     "lineStart": 4,
+     "lineEnd": 4,
+     "lemma": "post amicitiam",
+     "separator": ":",
+     "glossHtml": "i.e., after friendship has been established",
+     "page": 10,
+     "id": "P2-008"
+    },
+    {
+     "line": "4",
+     "lineStart": 4,
+     "lineEnd": 4,
+     "lemma": "credendum est…iudicandum (est)",
+     "separator": ":",
+     "glossHtml": "Impersonal passive periphrastics with an implied dative of agent, <em>tibi</em>; most naturally translated actively, “you must…”",
+     "page": 10,
+     "id": "P2-009"
+    },
+    {
+     "line": "4",
+     "lineStart": 4,
+     "lineEnd": 4,
+     "lemma": "Isti",
+     "separator": ":",
+     "glossHtml": "This pronoun has a negative connotation, “<em>Those</em> people.”",
+     "page": 10,
+     "id": "P2-010"
+    },
+    {
+     "line": "5",
+     "lineStart": 5,
+     "lineEnd": 5,
+     "lemma": "praepostero",
+     "separator": ":",
+     "glossHtml": "“in the wrong order;” an ablative indicating the manner in which something is done. When used with an adjective without a modified noun, the customary <em>cum</em> is often omitted.",
+     "page": 10,
+     "id": "P2-011"
+    },
+    {
+     "line": "5",
+     "lineStart": 5,
+     "lineEnd": 5,
+     "lemma": "officia",
+     "separator": ":",
+     "glossHtml": "Rather than “duty” in the sense of an official responsibility that comes with titles and offices, Seneca here employs the Stoics’ technical use of <em>officium</em> to identify any action that ought to be done (i.e., “the right thing to do”).",
+     "page": 10,
+     "id": "P2-012"
+    },
+    {
+     "line": "6",
+     "lineStart": 6,
+     "lineEnd": 6,
+     "lemma": "Theophrasti",
+     "separator": ":",
+     "glossHtml": "Theophrastus was not a Stoic but rather a Peripatetic philosopher (a member of the school founded by Aristotle) who wrote an influential, but now lost, work on friendship. Seneca commonly and unusually drew explicitly on ideas and philosophers from other philosophical schools to support his own arguments.",
+     "page": 10,
+     "id": "P2-013"
+    },
+    {
+     "line": "6-7",
+     "lineStart": 6,
+     "lineEnd": 7,
+     "lemma": "cum amaverunt…iudicaverunt",
+     "separator": ":",
+     "glossHtml": "Supply <em>amicum</em> as the direct object of <em>amaverunt, iudicant, amant,</em> and <em>iudicaverunt</em>. <em>Amaverunt amicum</em> and <em>amant amicum</em> have the sense of “have made someone a friend” and “make someone a friend,” respectively.",
+     "page": 10,
+     "id": "P2-014"
+    },
+    {
+     "line": "7",
+     "lineStart": 7,
+     "lineEnd": 7,
+     "lemma": "tibi",
+     "separator": ":",
+     "glossHtml": "dative of agent with the passive periphrastic <em>recipiendus sit</em>",
+     "page": 10,
+     "id": "P2-015"
+    },
+    {
+     "line": "8",
+     "lineStart": 8,
+     "lineEnd": 8,
+     "lemma": "cum…fieri",
+     "separator": ":",
+     "glossHtml": "Supply <em>mihi</em> as a dative with the impersonal <em>placuerit</em> (“whenever it is acceptable to you”), and supply <em>amicitiam</em> as the accusative in an indirect statement with <em>fieri</em> and introduced by <em>placuerit</em> (“that this friendship be made”). This extremely concise, and thus pithy, Latin style is common in Seneca.",
+     "page": 11,
+     "id": "P2-016"
+    },
+    {
+     "line": "8-9",
+     "lineStart": 8,
+     "lineEnd": 9,
+     "lemma": "tam…quam",
+     "separator": ":",
+     "glossHtml": "used correlatively, “as…as” (with the first “as” implying a great degree)",
+     "page": 11,
+     "id": "P2-017"
+    },
+    {
+     "line": "9",
+     "lineStart": 9,
+     "lineEnd": 9,
+     "lemma": "loquere",
+     "separator": ":",
+     "glossHtml": "the second-person present passive imperative form of the deponent <em>loquor</em>",
+     "page": 11,
+     "id": "P2-018"
+    },
+    {
+     "line": "9",
+     "lineStart": 9,
+     "lineEnd": 9,
+     "lemma": "tecum",
+     "separator": "=",
+     "glossHtml": "<em>cum te</em>",
+     "page": 11,
+     "id": "P2-019"
+    },
+    {
+     "line": "9",
+     "lineStart": 9,
+     "lineEnd": 9,
+     "lemma": "ita…ut",
+     "separator": ":",
+     "glossHtml": "“in such a way that”",
+     "page": 11,
+     "id": "P2-020"
+    },
+    {
+     "line": "9-10",
+     "lineStart": 9,
+     "lineEnd": 10,
+     "lemma": "Tu…possis",
+     "separator": ":",
+     "glossHtml": "Seneca’s argument is that ideally someone is living such a blameless life that they have no need to keep any secrets. That is, they could tell their enemy (who would presumably gossip about them) everything they think and do and remain blameless in the public eye.",
+     "page": 11,
+     "id": "P2-021"
+    },
+    {
+     "line": "10",
+     "lineStart": 10,
+     "lineEnd": 10,
+     "lemma": "nisi quod…possis",
+     "separator": ":",
+     "glossHtml": "a relative clause, “except that which…”",
+     "page": 11,
+     "id": "P2-022"
+    },
+    {
+     "line": "11",
+     "lineStart": 11,
+     "lineEnd": 11,
+     "lemma": "quaedam",
+     "separator": ":",
+     "glossHtml": "the subject of <em>interveniunt</em>",
+     "page": 11,
+     "id": "P2-023"
+    },
+    {
+     "line": "12",
+     "lineStart": 12,
+     "lineEnd": 12,
+     "lemma": "omnes curas, omnes cogitationes",
+     "separator": ":",
+     "glossHtml": "<em>Curas</em> here is the accusative plural direct object of <em>misce</em>. In typical Senecan style, he omits the expected <em>et</em> (or <em>-que</em>) joining <em>curas</em> and <em>cogitationes</em>.",
+     "page": 11,
+     "id": "P2-024"
+    },
+    {
+     "line": "12-13",
+     "lineStart": 12,
+     "lineEnd": 13,
+     "lemma": "fidelem…putaveris",
+     "separator": "=",
+     "glossHtml": "<em>si putaveris amicum esse fidelem</em>",
+     "page": 11,
+     "id": "P2-025"
+    }
+   ],
+   "pages": [
+    8,
+    9,
+    10,
+    11
+   ]
+  },
+  {
+   "number": 3,
+   "title": "De Rerum Natura (On the Nature of Things) 3.995-1005, 1008-1011, 1013-1015, 1018-1019, 1023",
+   "latin": [
+    {
+     "line": 1,
+     "text": "Sisyphus in vita quoque nobis ante oculos est,"
+    },
+    {
+     "line": 2,
+     "text": "qui petere a populo fasces saevasque secures"
+    },
+    {
+     "line": 3,
+     "text": "imbibit et semper victus tristisque recedit."
+    },
+    {
+     "line": 4,
+     "text": "Nam petere imperium, quod inanest nec datur umquam,"
+    },
+    {
+     "line": 5,
+     "text": "atque in eo semper durum sufferre laborem,"
+    },
+    {
+     "line": 6,
+     "text": "hoc est adverso nixantem trudere monte"
+    },
+    {
+     "line": 7,
+     "text": "saxum, quod tamen e summo iam vertice rursum"
+    },
+    {
+     "line": 8,
+     "text": "volvitur et plani raptim petit aequora campi."
+    },
+    {
+     "line": 9,
+     "text": "Deinde animi ingratam naturam pascere semper"
+    },
+    {
+     "line": 10,
+     "text": "atque explere bonis rebus satiareque numquam,"
+    },
+    {
+     "line": 11,
+     "text": "quod faciunt nobis annorum tempora,…"
+    },
+    {
+     "line": 12,
+     "text": "hoc, ut opinor, id est, aevo florente puellas"
+    },
+    {
+     "line": 13,
+     "text": "quod memorant laticem pertusum congerere in vas,"
+    },
+    {
+     "line": 14,
+     "text": "quod tamen expleri nulla ratione potestur."
+    },
+    {
+     "line": 15,
+     "text": "Cerberus et Furiae iam vero et lucis egestas,"
+    },
+    {
+     "line": 16,
+     "text": "qui neque sunt usquam nec possunt esse profecto."
+    },
+    {
+     "line": 17,
+     "text": "Sed metus in vita poenarum pro male factis"
+    },
+    {
+     "line": 18,
+     "text": "est insignibus insignis scelerisque luela."
+    },
+    {
+     "line": 19,
+     "text": "Quae tamen etsi absunt, at mens sibi conscia facti"
+    },
+    {
+     "line": 20,
+     "text": "praemetuens adhibet stimulos torretque flagellis."
+    },
+    {
+     "line": 21,
+     "text": "Hic Acherusia fit stultorum denique vita."
+    }
+   ],
+   "notes": [
+    {
+     "line": "1",
+     "lineStart": 1,
+     "lineEnd": 1,
+     "lemma": "Sisyphus",
+     "separator": ":",
+     "glossHtml": "Sisyphus was a mythical king of Corinth, renowned for his cleverness. As a punishment for his various misdeeds (such as trapping the god of death in chains meant for Sisyphus himself), he was made to endlessly roll a boulder up a steep hill (which kept rolling back down) in the underworld.",
+     "page": 15,
+     "id": "P3-001"
+    },
+    {
+     "line": "1",
+     "lineStart": 1,
+     "lineEnd": 1,
+     "lemma": "quoque",
+     "separator": ":",
+     "glossHtml": "Immediately preceding these lines, Lucretius uses the myths of Tantalus and Tityos to represent other human failings.",
+     "page": 15,
+     "id": "P3-002"
+    },
+    {
+     "line": "1",
+     "lineStart": 1,
+     "lineEnd": 1,
+     "lemma": "nobis",
+     "separator": ":",
+     "glossHtml": "a dative of possession with <em>oculos</em>",
+     "page": 15,
+     "id": "P3-003"
+    },
+    {
+     "line": "2",
+     "lineStart": 2,
+     "lineEnd": 2,
+     "lemma": "fasces…secures",
+     "separator": ":",
+     "glossHtml": "The <em>fasces</em> were wooden rods sometimes bundled around an axe (<em>securis</em>) carried by the attendants of high-ranking Roman government officials. The <em>fasces</em> represented the authority (<em>imperium</em>) of the official, particularly the official’s ability to inflict corporal and capital punishments.",
+     "page": 15,
+     "id": "P3-004"
+    },
+    {
+     "line": "3",
+     "lineStart": 3,
+     "lineEnd": 3,
+     "lemma": "imbibit",
+     "separator": ":",
+     "glossHtml": "literally “drinks in deeply,” with the sense of forming a strong desire",
+     "page": 15,
+     "id": "P3-005"
+    },
+    {
+     "line": "4",
+     "lineStart": 4,
+     "lineEnd": 4,
+     "lemma": "inanest",
+     "separator": "=",
+     "glossHtml": "<em>inane est</em>; a poetic elision of <em>inane est</em>. Here, <em>inane</em>, lit. “empty,” includes the sense of “worthless,” “insatiable,” and “deceptive.” As an Epicurean, Lucretius held the belief that many of our desires are “empty” because they deceive us in thinking that something is pleasurable, when in fact those desires invite pain and are never able to be satisfied.",
+     "page": 15,
+     "id": "P3-006"
+    },
+    {
+     "line": "4",
+     "lineStart": 4,
+     "lineEnd": 4,
+     "lemma": "nec datur umquam",
+     "separator": ":",
+     "glossHtml": "According to the Epicureans, someone may gain political power, but the kind of power they actually seek—one that ensures safety and a peaceful life—can only come from wisdom and virtue.",
+     "page": 15,
+     "id": "P3-007"
+    },
+    {
+     "line": "4-5",
+     "lineStart": 4,
+     "lineEnd": 5,
+     "lemma": "petere…sufferre",
+     "separator": ":",
+     "glossHtml": "in apposition with <em>hoc</em> (line 6), which is the subject of <em>est</em> (line 6)",
+     "page": 15,
+     "id": "P3-008"
+    },
+    {
+     "line": "5",
+     "lineStart": 5,
+     "lineEnd": 5,
+     "lemma": "eo",
+     "separator": ":",
+     "glossHtml": "refers to <em>petere imperium</em>",
+     "page": 15,
+     "id": "P3-009"
+    },
+    {
+     "line": "6",
+     "lineStart": 6,
+     "lineEnd": 6,
+     "lemma": "hoc…est",
+     "separator": ":",
+     "glossHtml": "<em>hoc</em> refers to <em>petere</em> and <em>sufferre</em>, “this is (what it is) to…”",
+     "page": 15,
+     "id": "P3-010"
+    },
+    {
+     "line": "6",
+     "lineStart": 6,
+     "lineEnd": 6,
+     "lemma": "adverso",
+     "separator": ":",
+     "glossHtml": "modifies <em>monte</em>, literally “on a facing mountain,” more naturally “up a mountain”",
+     "page": 15,
+     "id": "P3-011"
+    },
+    {
+     "line": "8",
+     "lineStart": 8,
+     "lineEnd": 8,
+     "lemma": "plani…petit aequora campi",
+     "separator": ":",
+     "glossHtml": "<em>aequora</em> here refers to a flat plain of land. This language could also describe a candidate seeking election, because <em>peto</em> is the technical term used for running for public office, and voting occurred in the Campus Martius (“The Field of Mars”) in Rome.",
+     "page": 15,
+     "id": "P3-012"
+    },
+    {
+     "line": "9-10",
+     "lineStart": 9,
+     "lineEnd": 10,
+     "lemma": "pascere…explere…satiare",
+     "separator": ":",
+     "glossHtml": "these infinitives act as nouns (e.g., “to feed an ungrateful mind”)",
+     "page": 15,
+     "id": "P3-013"
+    },
+    {
+     "line": "10",
+     "lineStart": 10,
+     "lineEnd": 10,
+     "lemma": "numquam",
+     "separator": ":",
+     "glossHtml": "the adverb modifies <em>explere</em> and <em>satiare</em>",
+     "page": 15,
+     "id": "P3-014"
+    },
+    {
+     "line": "11",
+     "lineStart": 11,
+     "lineEnd": 11,
+     "lemma": "quod",
+     "separator": ":",
+     "glossHtml": "“things which” and the “things” mentioned here are the actions identified in lines 9-10 (<em>ingratam naturam pascere</em>, [<em>ingratam naturam</em>] <em>explere</em>, [<em>ingratam naturam</em>] <em>satiare</em>)",
+     "page": 16,
+     "id": "P3-015"
+    },
+    {
+     "line": "11",
+     "lineStart": 11,
+     "lineEnd": 11,
+     "lemma": "faciunt",
+     "separator": ":",
+     "glossHtml": "The sense is that the seasons (i.e., nature) “can do” this for us, but we do not allow it to because of our insatiable desires.",
+     "page": 16,
+     "id": "P3-016"
+    },
+    {
+     "line": "11",
+     "lineStart": 11,
+     "lineEnd": 11,
+     "lemma": "annorum tempora",
+     "separator": ":",
+     "glossHtml": "i.e., the seasons of nature (and, taken more broadly, nature as a whole), referenced here for their capacity to produce food for humans. Epicureans argued that we should limit our desires to “simple” pleasures—namely, those that can actually be satisfied. The pleasures of simple foods that are easy to obtain and thus able to easily be enjoyed and satisfy our hunger were high on this list.",
+     "page": 16,
+     "id": "P3-017"
+    },
+    {
+     "line": "11",
+     "lineStart": 11,
+     "lineEnd": 11,
+     "lemma": "quod…tempora",
+     "separator": ":",
+     "glossHtml": "The last word of this line and the next two lines have been omitted.",
+     "page": 16,
+     "id": "P3-018"
+    },
+    {
+     "line": "12-13",
+     "lineStart": 12,
+     "lineEnd": 13,
+     "lemma": "hoc",
+     "separator": ":",
+     "glossHtml": "refers to the same three actions Lucretius mentions in lines 9-10 (<em>pascere</em>, <em>explere</em>, and <em>satiare</em>)",
+     "page": 16,
+     "id": "P3-019"
+    },
+    {
+     "line": "12-13",
+     "lineStart": 12,
+     "lineEnd": 13,
+     "lemma": "hoc…id est…quod memorant",
+     "separator": "=",
+     "glossHtml": "“this is the point when they say that…”",
+     "page": 16,
+     "id": "P3-020"
+    },
+    {
+     "line": "12",
+     "lineStart": 12,
+     "lineEnd": 12,
+     "lemma": "aevo florente",
+     "separator": ":",
+     "glossHtml": "i.e. in their teenage years",
+     "page": 16,
+     "id": "P3-021"
+    },
+    {
+     "line": "12",
+     "lineStart": 12,
+     "lineEnd": 12,
+     "lemma": "puellas",
+     "separator": ":",
+     "glossHtml": "the accusative subject of <em>congerere</em> in an indirect statement introduced by <em>memorant</em>. These girls are the Danaids, the 50 mythical daughters of King Danaus, who were forced to marry at the command of their uncle. In response, Danaus ordered his daughters to kill their husbands, and all but one did. As punishment, the Danaids were forced in the underworld to carry jugs of water that leaked, ensuring that their task could never be completed.",
+     "page": 16,
+     "id": "P3-022"
+    },
+    {
+     "line": "14",
+     "lineStart": 14,
+     "lineEnd": 14,
+     "lemma": "potestur",
+     "separator": ":",
+     "glossHtml": "This rare passive form of <em>posse</em> is used when the infinitive completing the thought is also passive (in this case, <em>expleri</em>). The distinction between this form and <em>potest</em> cannot be captured in English.",
+     "page": 16,
+     "id": "P3-023"
+    },
+    {
+     "line": "15",
+     "lineStart": 15,
+     "lineEnd": 15,
+     "lemma": "Cerberus",
+     "separator": ":",
+     "glossHtml": "the mythical three-headed dog that guards the entrance to the underworld",
+     "page": 16,
+     "id": "P3-024"
+    },
+    {
+     "line": "15",
+     "lineStart": 15,
+     "lineEnd": 15,
+     "lemma": "Furiae",
+     "separator": ":",
+     "glossHtml": "the Furies, who are the goddesses of vengeance in ancient Roman mythology. They were often depicted as enacting the punishments of the underworld.",
+     "page": 16,
+     "id": "P3-025"
+    },
+    {
+     "line": "15-16",
+     "lineStart": 15,
+     "lineEnd": 16,
+     "lemma": "Cerberus…profecto",
+     "separator": ":",
+     "glossHtml": "These lines lack a main verb, although the sense is an implied “And now consider…”.",
+     "page": 16,
+     "id": "P3-026"
+    },
+    {
+     "line": "16",
+     "lineStart": 16,
+     "lineEnd": 16,
+     "lemma": "qui…profecto",
+     "separator": ":",
+     "glossHtml": "Here <em>sunt</em> and <em>esse</em> have the sense of “exist.” The punishments of the afterlife cannot (<em>possunt</em>) exist because, according to the Epicurean worldview, the underworld cannot exist (since humans cease to exist in any form upon death).",
+     "page": 16,
+     "id": "P3-027"
+    },
+    {
+     "line": "17",
+     "lineStart": 17,
+     "lineEnd": 17,
+     "lemma": "pro male factis insignibus",
+     "separator": ":",
+     "glossHtml": "“in proportion to the remarkable misdeeds”",
+     "page": 16,
+     "id": "P3-028"
+    },
+    {
+     "line": "18",
+     "lineStart": 18,
+     "lineEnd": 18,
+     "lemma": "est",
+     "separator": ":",
+     "glossHtml": "best taken impersonally, “there is”",
+     "page": 17,
+     "id": "P3-029"
+    },
+    {
+     "line": "18",
+     "lineStart": 18,
+     "lineEnd": 18,
+     "lemma": "insignis",
+     "separator": ":",
+     "glossHtml": "modifies <em>metus</em>; both the fear and the deeds are remarkable in a bad sense. The fear is remarkable because it is vivid in one’s mind. The sense of <em>pro male factis insignibus insignis</em> seems to be that the seriousness of the fear is proportional to the seriousness of the misdeed. Moreover, given that <em>insignis</em> at its most basic level means “noticeable,” the fear increases as the likelihood that the crime may be discovered increases.",
+     "page": 17,
+     "id": "P3-030"
+    },
+    {
+     "line": "18",
+     "lineStart": 18,
+     "lineEnd": 18,
+     "lemma": "sceleris",
+     "separator": ":",
+     "glossHtml": "genitive singular with <em>luela</em>",
+     "page": 17,
+     "id": "P3-031"
+    },
+    {
+     "line": "19",
+     "lineStart": 19,
+     "lineEnd": 19,
+     "lemma": "Quae",
+     "separator": ":",
+     "glossHtml": "refers to <em>luela</em>",
+     "page": 17,
+     "id": "P3-032"
+    },
+    {
+     "line": "19",
+     "lineStart": 19,
+     "lineEnd": 19,
+     "lemma": "Quae…absunt",
+     "separator": ":",
+     "glossHtml": "i.e., even if one avoids being punished",
+     "page": 17,
+     "id": "P3-033"
+    },
+    {
+     "line": "15-20",
+     "lineStart": 15,
+     "lineEnd": 20,
+     "lemma": "Cerberus…flagellis",
+     "separator": ":",
+     "glossHtml": "Lucretius’s overarching point is that we have erroneously projected our fear of punishment while alive into some invented place of torment in a supposed afterlife.",
+     "page": 17,
+     "id": "P3-034"
+    },
+    {
+     "line": "19-20",
+     "lineStart": 19,
+     "lineEnd": 20,
+     "lemma": "Quae…flagellis",
+     "separator": ":",
+     "glossHtml": "Epicureans believed that a normal human mind would naturally feel guilty for its misdeeds. Equally, the Epicureans believed that the normal human mind could never fully believe it had avoided punishment, and so the fear of retribution would always remain to some degree. Lucretius’s argument is not that people should stop feeling guilty for misdeeds but rather that misdeeds inevitably cause pain, regardless of actual punishment.",
+     "page": 17,
+     "id": "P3-035"
+    },
+    {
+     "line": "20",
+     "lineStart": 20,
+     "lineEnd": 20,
+     "lemma": "stimulos…flagellis",
+     "separator": ":",
+     "glossHtml": "While metaphorical, goads and whips were common implements of Roman punishment and torture (particularly of enslaved people).",
+     "page": 17,
+     "id": "P3-036"
+    },
+    {
+     "line": "21",
+     "lineStart": 21,
+     "lineEnd": 21,
+     "lemma": "Hic",
+     "separator": ":",
+     "glossHtml": "“Here,” i.e., alive and on earth",
+     "page": 17,
+     "id": "P3-037"
+    },
+    {
+     "line": "21",
+     "lineStart": 21,
+     "lineEnd": 21,
+     "lemma": "Acherusia",
+     "separator": ":",
+     "glossHtml": "a specific section of the underworld, used here to stand in for the part of the underworld where punishments occur",
+     "page": 17,
+     "id": "P3-038"
+    },
+    {
+     "line": "21",
+     "lineStart": 21,
+     "lineEnd": 21,
+     "lemma": "stultorum",
+     "separator": ":",
+     "glossHtml": "namely, anyone who has not understood and put into action the (purported) truths of Epicureanism",
+     "page": 17,
+     "id": "P3-039"
+    }
+   ],
+   "pages": [
+    12,
+    13,
+    14,
+    15,
+    16,
+    17
+   ]
+  },
+  {
+   "number": 4,
+   "title": "Regensburg Poem 46",
+   "latin": [
+    {
+     "line": 1,
+     "text": "Est tibi vana fides, non est dilectio perpes;"
+    },
+    {
+     "line": 2,
+     "text": "qui “fortis” nomen tibi iunxit, perdidit omen."
+    },
+    {
+     "line": 3,
+     "text": "Quid prodest nomen, si non retinebis honorem?"
+    },
+    {
+     "line": 4,
+     "text": "Nomine fulgebunt tali qui fortia quaerunt."
+    },
+    {
+     "line": 5,
+     "text": "Tu “mollis” potius sis amodo iure vocatus."
+    },
+    {
+     "line": 6,
+     "text": "Nunc breviter dicam cur sic enigmata solvam."
+    },
+    {
+     "line": 7,
+     "text": "Cum tibi versiculos misi ratione politos,"
+    },
+    {
+     "line": 8,
+     "text": "non mihi responsum curasti reddere dignum,"
+    },
+    {
+     "line": 9,
+     "text": "sed mihi rescribi vetuit “turbatio regni.”"
+    },
+    {
+     "line": 10,
+     "text": "Istud nempe tuae vitium successio culpae."
+    },
+    {
+     "line": 11,
+     "text": "Tu solus pesti potuisses huic medicari,"
+    },
+    {
+     "line": 12,
+     "text": "nec lorica tuum pectus protexit ineptum;"
+    },
+    {
+     "line": 13,
+     "text": "ensis namque tuus multa ferrugine tectus"
+    },
+    {
+     "line": 14,
+     "text": "etsi percussit hostem, sine vulnere mansit."
+    },
+    {
+     "line": 15,
+     "text": "At miror clipeum tua quae ferret manus aptum."
+    },
+    {
+     "line": 16,
+     "text": "Dextra, reor, timido nam convenit hoc bene viro."
+    },
+    {
+     "line": 17,
+     "text": "Sed forsan dicis; “Deerat mihi nuntius omnis.”"
+    },
+    {
+     "line": 18,
+     "text": "Quae tibi porrexit mea scripta, tua mihi ferret,"
+    },
+    {
+     "line": 19,
+     "text": "mittere si velles, vel si componere scires."
+    }
+   ],
+   "notes": [
+    {
+     "line": "1",
+     "lineStart": 1,
+     "lineEnd": 1,
+     "lemma": "dilectio",
+     "separator": ":",
+     "glossHtml": "derived from the verb <em>diligo</em>, meaning “to value highly.” This sort of love is not romantic love (<em>amor</em> or <em>cupiditas</em>) but rather a strong, deliberate—i.e., consciously chosen and developed—affection. In fact, <em>dilectio</em> was commonly used in Medieval Christian texts to identify the love one is supposed to have toward God.",
+     "page": 20,
+     "id": "P4-001"
+    },
+    {
+     "line": "2",
+     "lineStart": 2,
+     "lineEnd": 2,
+     "lemma": "qui",
+     "separator": "=",
+     "glossHtml": "<em>quisquis</em>",
+     "page": 20,
+     "id": "P4-002"
+    },
+    {
+     "line": "2",
+     "lineStart": 2,
+     "lineEnd": 2,
+     "lemma": "perdidit omen",
+     "separator": ":",
+     "glossHtml": "Here, <em>omen</em> seems to refer to the power of an omen to point to something in the future. By extension, it suggests the power of a name to indicate a truth about the thing it names.",
+     "page": 20,
+     "id": "P4-003"
+    },
+    {
+     "line": "3",
+     "lineStart": 3,
+     "lineEnd": 3,
+     "lemma": "honorem",
+     "separator": ":",
+     "glossHtml": "Similar to <em>omen</em>, <em>honorem</em> refers to the word’s integrity, insofar as it accurately identifies what it is meant to name.",
+     "page": 20,
+     "id": "P4-004"
+    },
+    {
+     "line": "4",
+     "lineStart": 4,
+     "lineEnd": 4,
+     "lemma": "qui",
+     "separator": ":",
+     "glossHtml": "refers to the implied subject of <em>fulgebunt</em>, “those who”",
+     "page": 20,
+     "id": "P4-005"
+    },
+    {
+     "line": "4",
+     "lineStart": 4,
+     "lineEnd": 4,
+     "lemma": "fortia",
+     "separator": ":",
+     "glossHtml": "<em>fortis</em> used substantively, “brave deeds” or “bravery”",
+     "page": 20,
+     "id": "P4-006"
+    },
+    {
+     "line": "5",
+     "lineStart": 5,
+     "lineEnd": 5,
+     "lemma": "sis",
+     "separator": ":",
+     "glossHtml": "a subjunctive indicating possibility (has the sense of a command), “should be”",
+     "page": 20,
+     "id": "P4-007"
+    },
+    {
+     "line": "6",
+     "lineStart": 6,
+     "lineEnd": 6,
+     "lemma": "cur",
+     "separator": ":",
+     "glossHtml": "i.e., why she is calling him “weak”",
+     "page": 20,
+     "id": "P4-008"
+    },
+    {
+     "line": "6",
+     "lineStart": 6,
+     "lineEnd": 6,
+     "lemma": "enigma",
+     "separator": ":",
+     "glossHtml": "In the Medieval context, this word meant more than just a commonplace riddle. Rather, it commonly referred to text (such as Biblical text) that was difficult to interpret, but once interpreted, it would reveal some deeper truth.",
+     "page": 20,
+     "id": "P4-009"
+    },
+    {
+     "line": "8",
+     "lineStart": 8,
+     "lineEnd": 8,
+     "lemma": "curasti",
+     "separator": "=",
+     "glossHtml": "<em>curavisti</em>",
+     "page": 20,
+     "id": "P4-010"
+    },
+    {
+     "line": "9",
+     "lineStart": 9,
+     "lineEnd": 9,
+     "lemma": "mihi",
+     "separator": ":",
+     "glossHtml": "Classical Latin would expect the accusative as the personal object of <em>vetuit</em>, but the dative, indicating to whose advantage or disadvantage something is happening, is logical enough. Still, an English translation basically demands that it be taken as the personal object “forbids me.”",
+     "page": 20,
+     "id": "P4-011"
+    },
+    {
+     "line": "9",
+     "lineStart": 9,
+     "lineEnd": 9,
+     "lemma": "rescribi",
+     "separator": ":",
+     "glossHtml": "the present passive infinitive, “to be written back to”",
+     "page": 20,
+     "id": "P4-012"
+    },
+    {
+     "line": "9",
+     "lineStart": 9,
+     "lineEnd": 9,
+     "lemma": "turbatio regni",
+     "separator": ":",
+     "glossHtml": "the subject of <em>vetuit</em>. This refers to a real political crisis of the time: the son of Henry IV, the current emperor (of the Holy Roman Empire), attempted to overthrow his father and almost succeeded. However, he was ultimately defeated, only for the father to die soon after (Paravicini, <em>Carmina Ratisponensia</em> 13).",
+     "page": 20,
+     "id": "P4-013"
+    },
+    {
+     "line": "9-10",
+     "lineStart": 9,
+     "lineEnd": 10,
+     "lemma": "",
+     "separator": ":",
+     "glossHtml": "Some editions swap these two lines.",
+     "page": 20,
+     "id": "P4-014"
+    },
+    {
+     "line": "10",
+     "lineStart": 10,
+     "lineEnd": 10,
+     "lemma": "Istud…culpae",
+     "separator": ":",
+     "glossHtml": "Supply <em>est</em>.",
+     "page": 20,
+     "id": "P4-015"
+    },
+    {
+     "line": "10",
+     "lineStart": 10,
+     "lineEnd": 10,
+     "lemma": "vitium",
+     "separator": ":",
+     "glossHtml": "a vicious act or state of affairs (rather than a vice as a character trait). Logically, this refers to the addressee’s failure to write back, but given the immediately preceding <em>turbatio regni</em> and the following lines about combat, the poet leaves open that she is implicating the addressee in the political turmoil.",
+     "page": 20,
+     "id": "P4-016"
+    },
+    {
+     "line": "11",
+     "lineStart": 11,
+     "lineEnd": 11,
+     "lemma": "pesti",
+     "separator": ":",
+     "glossHtml": "It is ambiguous (no doubt intentionally) what metaphorical “plague” this refers to: the failure to return the poet’s letter or the political unrest.",
+     "page": 21,
+     "id": "P4-017"
+    },
+    {
+     "line": "11",
+     "lineStart": 11,
+     "lineEnd": 11,
+     "lemma": "potuisses",
+     "separator": ":",
+     "glossHtml": "a pluperfect subjunctive indicating a potential past action that did not, in fact, occur, “you could have (but did not)”",
+     "page": 21,
+     "id": "P4-018"
+    },
+    {
+     "line": "12",
+     "lineStart": 12,
+     "lineEnd": 12,
+     "lemma": "nec",
+     "separator": ":",
+     "glossHtml": "has the sense of “but” here",
+     "page": 21,
+     "id": "P4-019"
+    },
+    {
+     "line": "13–14",
+     "lineStart": 13,
+     "lineEnd": 14,
+     "lemma": "ensis…etsi",
+     "separator": ":",
+     "glossHtml": "<em>etsi</em> deferred for rhetorical effect. The logical order would be <em>namque etsi ensis…percussit hostem</em>.",
+     "page": 21,
+     "id": "P4-020"
+    },
+    {
+     "line": "14",
+     "lineStart": 14,
+     "lineEnd": 14,
+     "lemma": "mansit",
+     "separator": ":",
+     "glossHtml": "Supply <em>hostis</em> as the subject. Note the sharp certainty implied by the indicatives <em>percussit</em> and <em>mansit</em>: if he tried to use his sword, it definitely did not wound his enemy.",
+     "page": 21,
+     "id": "P4-021"
+    },
+    {
+     "line": "15",
+     "lineStart": 15,
+     "lineEnd": 15,
+     "lemma": "clipeum…aptum",
+     "separator": ":",
+     "glossHtml": "an indirect question. The “question” verb is <em>miror</em>, the interrogative <em>quae</em> introduces the question, and <em>ferret</em> is the subjunctive verb.",
+     "page": 21,
+     "id": "P4-022"
+    },
+    {
+     "line": "15",
+     "lineStart": 15,
+     "lineEnd": 15,
+     "lemma": "tua",
+     "separator": ":",
+     "glossHtml": "modifies <em>manus</em>",
+     "page": 21,
+     "id": "P4-023"
+    },
+    {
+     "line": "16",
+     "lineStart": 16,
+     "lineEnd": 16,
+     "lemma": "Dextra",
+     "separator": ":",
+     "glossHtml": "provides the answer to the indirect question of <em>miror</em>, which the following clause introduced by <em>nam</em> explains, “It is the right hand, I think, for this…”",
+     "page": 21,
+     "id": "P4-024"
+    },
+    {
+     "line": "16",
+     "lineStart": 16,
+     "lineEnd": 16,
+     "lemma": "hoc",
+     "separator": ":",
+     "glossHtml": "the subject of <em>convenit</em>; refers to the addressee using his right hand to hold his shield",
+     "page": 21,
+     "id": "P4-025"
+    },
+    {
+     "line": "16",
+     "lineStart": 16,
+     "lineEnd": 16,
+     "lemma": "viro",
+     "separator": ":",
+     "glossHtml": "dative with <em>convenit</em>, “is fitting for a [cowardly] man” or “fits a [cowardly] man”",
+     "page": 21,
+     "id": "P4-026"
+    },
+    {
+     "line": "16",
+     "lineStart": 16,
+     "lineEnd": 16,
+     "lemma": "Dextra…viro",
+     "separator": ":",
+     "glossHtml": "Assuming right-handedness, a soldier would hold his sword in his right hand to maximize his ability to attack while using his left, nondominant hand to hold his shield and protect himself. By holding the shield in his right hand, the addressee would be prioritizing his own safety and survival.",
+     "page": 21,
+     "id": "P4-027"
+    },
+    {
+     "line": "17",
+     "lineStart": 17,
+     "lineEnd": 17,
+     "lemma": "mihi",
+     "separator": ":",
+     "glossHtml": "a dative indicating separation with <em>deerat</em>, literally “was lacking for/from me,” more naturally “I lacked…”",
+     "page": 21,
+     "id": "P4-028"
+    },
+    {
+     "line": "18",
+     "lineStart": 18,
+     "lineEnd": 18,
+     "lemma": "Quae",
+     "separator": ":",
+     "glossHtml": "refers to the implied female subject of <em>ferret</em>, “that woman who…”",
+     "page": 21,
+     "id": "P4-029"
+    },
+    {
+     "line": "18",
+     "lineStart": 18,
+     "lineEnd": 18,
+     "lemma": "ferret",
+     "separator": ":",
+     "glossHtml": "subjunctive indicating unfulfilled possibility, “could have brought.” Classical Latin would expect the pluperfect subjunctive to indicate unrealized action in the past.",
+     "page": 21,
+     "id": "P4-030"
+    },
+    {
+     "line": "18",
+     "lineStart": 18,
+     "lineEnd": 18,
+     "lemma": "tua",
+     "separator": ":",
+     "glossHtml": "Supply <em>scripta</em>, which here means “poems.”",
+     "page": 21,
+     "id": "P4-031"
+    },
+    {
+     "line": "19",
+     "lineStart": 19,
+     "lineEnd": 19,
+     "lemma": "mittere…componere",
+     "separator": ":",
+     "glossHtml": "Supply <em>scripta</em> as the object of each verb.",
+     "page": 21,
+     "id": "P4-032"
+    },
+    {
+     "line": "19",
+     "lineStart": 19,
+     "lineEnd": 19,
+     "lemma": "velles…scires",
+     "separator": ":",
+     "glossHtml": "subjunctives indicating unfulfilled possibility, “if you wanted to” and “if you knew”",
+     "page": 21,
+     "id": "P4-033"
+    }
+   ],
+   "pages": [
+    18,
+    19,
+    20,
+    21
+   ]
+  }
+ ]
+}

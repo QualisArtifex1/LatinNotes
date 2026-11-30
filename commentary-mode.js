@@ -75,8 +75,11 @@
   function inferCurrentReading() {
     const words = getWordSpans();
     if (!words.length) return "";
-    const passage = normalize(words.map((span) => span.textContent).join(" "));
-    const matches = (key) => DATA[key] && signatureForReading(key, DATA[key]) === passage;
+    // Printed line numbers in a reading ("10", "15") are not words on screen,
+    // so digits are left out on both sides of the comparison.
+    const letters = (value) => value.replace(/[0-9]+/g, "");
+    const passage = letters(normalize(words.map((span) => span.textContent).join(" ")));
+    const matches = (key) => DATA[key] && letters(signatureForReading(key, DATA[key])) === passage;
     const key = matches(STATE.currentKey) ? STATE.currentKey
       : Object.keys(DATA).find(matches) || "";
     if (key !== STATE.currentKey) {

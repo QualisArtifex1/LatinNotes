@@ -17,10 +17,12 @@ separate ranges into one reading. The existing prose and verse text, spelling,
 punctuation and macrons are preserved; only whitespace at selection boundaries
 is trimmed. Verse 7.45 retains its original wrap across two physical lines.
 
-Lesson 39 retains the existing required text, Aeneid 1.503–508. Steadman's printed
-lesson continues through 1.512, but those four additional lines were not in the
-preloaded reading and are not added here. Commentary for lines 509–512 is therefore
-excluded from the new lesson entry. No texts or lesson numbers are invented.
+Lesson 39 covers Aeneid 1.503–512, as in Steadman's printed lesson. Lines 503–508
+come from the preloaded reading; lines 509–512 were added from Steadman's text with
+macrons removed to match the rest of the app (line 511 reads *Teucrorumque*, correcting
+the PDF's misprint *Teucōrumque*). They are stored as a second source,
+"Aeneid, 1.509-512 (added from Steadman's Lesson 39)", so the check against the
+original preloaded text still passes.
 
 `commentary-data.js` adds lesson-specific commentary after decoding the existing
 data. Legacy passage entries remain available for saved annotations. The dropdown

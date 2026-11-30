@@ -55,3 +55,20 @@ The extractor reads the PDF's formatting: bold starts a headword, italics mark
 translations, a leading number sets the line, the ruled line under the Latin
 ends the text, and drawn boxes end the commentary on a page. Text typed onto
 the PDF by a reader (Arial annotations) is ignored.
+
+# AP Course Project passages, 2026–2027
+
+`project-passages-2026-27.json` holds the commentary for the four Course
+Project passages from the College Board booklet *AP Latin 2026–2027 Project
+Passages*: Policraticus 5.8.1-2, Seneca's Epistulae Morales 3.2-3, Lucretius'
+De Rerum Natura 3.995–1023 (selections), and Regensburg Poem 46. Each passage
+keeps the booklet's Latin and line numbers (1, 2, 3 … as printed in the
+booklet), and each note is one italic headword with its note, split at the
+booklet's ":" or "=" (kept as `separator`). A note with no headword, such as
+"9-10 Some editions swap these two lines.", is shown for its lines.
+
+```bash
+python3 scripts/extract-project-commentary.py "PATH/TO/Project Passages 26-27.pdf"
+node scripts/build-steadman-commentary.mjs   # writes steadman-commentary.js and project-commentary.js
+node tests/project-commentary.test.cjs
+```

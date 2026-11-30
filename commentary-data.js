@@ -93,6 +93,28 @@
         };
       });
     }
+    // AP Course Project passages, re-extracted from the College Board booklet: same
+    // one-note-per-headword shape, with the booklet's Latin and line numbers.
+    const project = window.LATIN_PROJECT_COMMENTARY?.passages || {};
+    for (const [key, source] of Object.entries(project)) {
+      const entry = data[key];
+      if (!entry) continue;
+      entry.bookLatin = source.latin;
+      entry.bookPages = source.pages;
+      entry.lineNumbers = undefined;
+      entry.notes = source.notes.map(([id, line, lineStart, lineEnd, lemma, separator, glossHtml, page]) => {
+        const head = escapeHtml(lemma);
+        const join = separator === "=" ? " = " : ": ";
+        return {
+          id, line, lineStart, lineEnd, lemma, page, glossHtml,
+          lemmaHtml: head,
+          reading: key,
+          commentHtml: lemma ? `<strong>${head}</strong>${glossHtml ? join + glossHtml : ""}` : glossHtml,
+          anchorPhrases: lemma ? [lemma] : [],
+          terms: lemma ? [lemma] : [],
+        };
+      });
+    }
     // This source note falls just before Lesson 48's stored commentary range,
     // but its bold words "luce" and "custos" begin that lesson's actual Latin.
     // (Only needed for the older bundle; Steadman's own data places it already.)

@@ -1950,7 +1950,7 @@ window.LATIN_LESSONS = [
     "number": 39,
     "author": "Vergil",
     "label": "Lesson 39 (Aeneid 1.496-508)",
-    "text": "talis erat Dido, talem se laeta ferebat\nper medios, instans operi regnisque futuris.\nTum foribus divae, media testudine templi,\nsaepta armis, solioque alte subnixa resedit.\nIura dabat legesque viris, operumque laborem\npartibus aequabat iustis, aut sorte trahebat:",
+    "text": "talis erat Dido, talem se laeta ferebat\nper medios, instans operi regnisque futuris.\nTum foribus divae, media testudine templi,\nsaepta armis, solioque alte subnixa resedit.\nIura dabat legesque viris, operumque laborem\npartibus aequabat iustis, aut sorte trahebat:\ncum subito Aeneas concursu accedere magno\nAnthea Sergestumque videt fortemque Cloanthum\nTeucrorumque alios, ater quos aequore turbo\ndispulerat penitusque alias avexerat oras.",
     "sources": [
       {
         "key": "Aeneid, 1.496-508",
@@ -1961,6 +1961,15 @@ window.LATIN_LESSONS = [
           506,
           507,
           508
+        ]
+      },
+      {
+        "key": "Aeneid, 1.509-512 (added from Steadman's Lesson 39)",
+        "lines": [
+          509,
+          510,
+          511,
+          512
         ]
       }
     ],
