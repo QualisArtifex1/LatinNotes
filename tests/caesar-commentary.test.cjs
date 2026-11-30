@@ -56,7 +56,7 @@ for (let chapter=1;chapter<=7;chapter++) {
 assert.equal(noteCount,108);assert.equal(anchored,101);
 const html=read('index.html');
 assert(html.indexOf('caesar-commentary.js')<html.indexOf('commentary-data.js?v='));
-assert.match(html,/commentary-matching\.js\?v=20261117-caesar-1/);
+assert.match(html,/commentary-matching\.js\?v=20261130-steadman-1/);
 // Exercise the actual shipped decoder, not just the standalone imported data.
 (async()=>{
   const sandbox={window:{LATIN_CAESAR_COMMENTARY:entries},document:{createElement:()=>({innerHTML:'',get textContent(){return this.innerHTML.replace(/<[^>]*>/g,'');}})},DecompressionStream,Blob,Response,Uint8Array,atob};

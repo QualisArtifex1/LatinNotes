@@ -519,3 +519,11 @@ body.qa-scan-over-palette .qa-scan-help::after { content: ' — let go to delete
 .dark .qa-smarks-inline .qa-smark-X { color: #ff7b6b; }
 .qa-smarks-inline.is-editing .qa-smark:hover, .qa-smarks-inline .qa-smark.is-selected { background: transparent !important; }
 .qa-smarks-inline .qa-smark.is-selected { box-shadow: 0 0 0 2px var(--qa-gold); border-radius: 4px; }
+/* Commentary card in the Qualis Artifex palette */
+#qa-commentary-popover { background: var(--qa-paper) !important; color: var(--qa-ink) !important; border-color: var(--qa-line) !important; }
+#qa-commentary-popover .qa-card-head { color: var(--qa-red) !important; border-color: var(--qa-line) !important; }
+.dark #qa-commentary-popover .qa-card-head { color: var(--qa-gold) !important; }
+#qa-commentary-popover button { border-color: var(--qa-line) !important; }
+#qa-commentary-popover .qa-card-close { border-color: transparent !important; }
+#qa-commentary-popover button:hover:not(:disabled) { background: var(--qa-gold-soft) !important; }
+#qa-commentary-popover .qa-card-missing { color: var(--qa-muted) !important; }

@@ -372,14 +372,14 @@
   }
 
   function hasReliableLineMap(entry) {
-    return Array.isArray(entry?.lineNumbers) || Boolean(inferredStartLine(entry));
+    return Boolean(entry?.bookLatin) || Array.isArray(entry?.lineNumbers) || Boolean(inferredStartLine(entry));
   }
 
   function wordEntries(entry) {
     const editor = getEditor();
     const lineIndexes = new Map();
     let nextLineIndex = 0;
-    return getWordSpans().map((span, order) => {
+    const words = getWordSpans().map((span, order) => {
       const lineElement = span.parentElement?.parentElement?.parentElement;
       if (lineElement && editor?.contains(lineElement) && !lineIndexes.has(lineElement)) {
         lineIndexes.set(lineElement, nextLineIndex);
@@ -394,6 +394,10 @@
         key: window.LatinCommentaryMatching.normalize(span.textContent || ""),
       };
     });
+    if (entry?.bookLatin && words.length) {
+      window.LatinCommentaryMatching.bookLines(words, entry.bookLatin).forEach((line, i) => { words[i].lineNumber = line; });
+    }
+    return words;
   }
 
   function clearHighlights() {
@@ -423,10 +427,7 @@
       word.span.setAttribute("role", "button");
       word.span.setAttribute("aria-label", `${word.span.textContent}: show commentary`);
     });
-    const endpoints = new Map();
-    (entry.notes||[]).forEach((note,n)=>{let last=-1;result.assignments.forEach((ids,i)=>{if(ids.has(note.id))last=i;});if(last>=0){if(!endpoints.has(last))endpoints.set(last,[]);endpoints.get(last).push(n+1);}});
-    endpoints.forEach((numbers,i)=>words[i].span.dataset.commentaryMarker=numbers.join(","));
-    ensureCommentaryPanel(entry);
+    STATE.entry = entry;
   }
 
   function updateMode() {
@@ -462,38 +463,111 @@
     return map;
   }
 
-  function selectNotes(ids, scroll=true) {
-    const panel=document.getElementById("qa-commentary-panel");
-    if(!panel)return;
-    panel.querySelector("details").open=true;
-    panel.querySelectorAll("article").forEach(article=>article.classList.toggle("qa-note-selected",ids.includes(article.dataset.noteId)));
-    (STATE.words||[]).forEach((word,i)=>word.span.classList.toggle("qa-commentary-selected",ids.some(id=>STATE.assignments[i]?.has(id))));
-    if(scroll){const card=[...panel.querySelectorAll("article")].find(a=>ids.includes(a.dataset.noteId));if(card){const body=panel.querySelector(".qa-panel-body");body.scrollTop+=card.getBoundingClientRect().top-body.getBoundingClientRect().top;}}
+  // ---------- Commentary card: one note at a time, opened at the word ----------
+
+  function wordsForNote(noteId) {
+    return (STATE.words || []).filter((word, i) => STATE.assignments?.[i]?.has(noteId));
   }
-  function ensureCommentaryPanel(entry) {
-    const editor=getEditor();
-    if(!editor||!getWordSpans().length){closePopover();return;}
-    let panel=document.getElementById("qa-commentary-panel");
-    if(panel?.dataset.key===entry.key)return;
-    closePopover();
-    panel=document.createElement("section");panel.id="qa-commentary-panel";panel.dataset.key=entry.key;
-    panel.innerHTML=`<details open><summary>Commentary <span>${entry.notes.length} source notes</span></summary><div class="qa-panel-body" tabindex="0" aria-label="Commentary notes">${entry.notes.map((note,i)=>`<article data-note-id="${escapeHtml(note.id)}"><button type="button" class="qa-note-link"><span class="qa-note-number">${i+1}</span> ${escapeHtml(note.label || `Line ${note.line}`)}</button><div>${note.commentHtml}</div>${(STATE.audit||[]).some(a=>a.noteId===note.id&&a.status==="unmatched")?'<p class="qa-unmatched-note">This reference is outside the Latin shown in this lesson.</p>':""}</article>`).join("")}${entry.sourceCitation ? `<p class="qa-commentary-source">${escapeHtml(entry.sourceCitation)}<br>${escapeHtml(entry.sourceUrl)}<br>Reuse terms: ${escapeHtml(entry.sourceTermsUrl)}</p>` : ""}</div></details>`;
-    editor.insertAdjacentElement("afterend",panel);
-    panel.querySelectorAll("article").forEach(article=>article.querySelector("button").addEventListener("click",()=>{
-      selectNotes([article.dataset.noteId],false);
-      const word=(STATE.words||[]).find((w,i)=>STATE.assignments[i]?.has(article.dataset.noteId));
-      if(word){const rect=word.span.getBoundingClientRect(),box=editor.getBoundingClientRect();editor.scrollTop+=rect.top-box.top-30;}
-    }));
+
+  function markSelected(noteId) {
+    document.querySelectorAll(".qa-commentary-selected").forEach((span) => span.classList.remove("qa-commentary-selected"));
+    for (const word of wordsForNote(noteId)) word.span.classList.add("qa-commentary-selected");
   }
+
+  // The notes a student can step through from a word: every note printed for the
+  // word's line, plus any other note linked to the word, in the book's order.
+  function cardNotes(entry, span) {
+    const index = (STATE.words || []).findIndex((word) => word.span === span);
+    const linked = new Set(index >= 0 ? STATE.assignments[index] : []);
+    const line = index >= 0 ? STATE.words[index].lineNumber : null;
+    const notes = (entry.notes || []).filter((note) => linked.has(note.id)
+      || (line != null && note.lineStart != null && note.lineStart <= line && line <= note.lineEnd));
+    // Open on the most specific linked note (the one tied to the fewest words).
+    const size = (note) => wordsForNote(note.id).length || Infinity;
+    const first = notes.filter((note) => linked.has(note.id)).sort((a, b) => size(a) - size(b))[0];
+    return { notes, start: Math.max(0, notes.indexOf(first)), line };
+  }
+
+  function renderCard() {
+    const card = document.getElementById("qa-commentary-popover");
+    const { notes, index, line } = STATE.card || {};
+    if (!card || !notes?.length) return;
+    const note = notes[index];
+    const label = note.line ? `Line ${note.line}` : (line != null ? `Line ${line}` : "Commentary");
+    card.querySelector(".qa-card-label").textContent = notes.length > 1 ? `${label} · ${index + 1} of ${notes.length}` : label;
+    card.querySelector(".qa-card-body").innerHTML = note.commentHtml;
+    card.querySelector(".qa-card-prev").disabled = index === 0;
+    card.querySelector(".qa-card-next").disabled = index === notes.length - 1;
+    card.querySelector(".qa-card-nav").hidden = notes.length < 2;
+    const anchored = wordsForNote(note.id);
+    card.querySelector(".qa-card-missing").hidden = anchored.length > 0;
+    markSelected(note.id);
+    if (anchored.length) STATE.card.anchor = anchored[0].span;
+    positionCard();
+  }
+
+  function positionCard() {
+    const card = document.getElementById("qa-commentary-popover");
+    const anchor = STATE.card?.anchor;
+    if (!card || !anchor?.isConnected) return;
+    const rect = anchor.getBoundingClientRect();
+    const margin = 12;
+    const width = card.offsetWidth, height = card.offsetHeight;
+    let left = Math.min(Math.max(margin, rect.left), window.innerWidth - width - margin);
+    let top = rect.bottom + 10;
+    if (top + height > window.innerHeight - margin && rect.top - height - 10 > margin) top = rect.top - height - 10;
+    top = Math.min(Math.max(margin, top), window.innerHeight - height - margin);
+    card.style.left = `${Math.round(left)}px`;
+    card.style.top = `${Math.round(top)}px`;
+  }
+
+  function stepCard(delta) {
+    if (!STATE.card) return;
+    const next = STATE.card.index + delta;
+    if (next < 0 || next >= STATE.card.notes.length) return;
+    STATE.card.index = next;
+    renderCard();
+  }
+
   function showPopover(target) {
-    const entry=commentaryForCurrentReading();if(!entry)return;
-    ensureCommentaryPanel(entry);
-    selectNotes(JSON.parse(target.dataset.commentaryNotes||"[]"));
+    const entry = commentaryForCurrentReading();
+    if (!entry) return;
+    const { notes, start, line } = cardNotes(entry, target);
+    if (!notes.length) return;
+    let card = document.getElementById("qa-commentary-popover");
+    if (!card) {
+      card = document.createElement("aside");
+      card.id = "qa-commentary-popover";
+      card.setAttribute("role", "dialog");
+      card.setAttribute("aria-label", "Commentary note");
+      card.innerHTML = `
+        <div class="qa-card-head">
+          <span class="qa-card-label"></span>
+          <span class="qa-card-nav">
+            <button type="button" class="qa-card-prev" aria-label="Previous note on this line">‹</button>
+            <button type="button" class="qa-card-next" aria-label="Next note on this line">›</button>
+          </span>
+          <button type="button" class="qa-card-close" aria-label="Close note">×</button>
+        </div>
+        <div class="qa-card-body"></div>
+        <p class="qa-card-missing" hidden>This note's words are not in the Latin shown here.</p>`;
+      card.querySelector(".qa-card-prev").addEventListener("click", () => stepCard(-1));
+      card.querySelector(".qa-card-next").addEventListener("click", () => stepCard(1));
+      card.querySelector(".qa-card-close").addEventListener("click", closePopover);
+      document.body.append(card);
+    }
+    STATE.card = { notes, index: start, line, anchor: target, opener: target };
+    renderCard();
   }
+
   function closePopover() {
-    document.getElementById("qa-commentary-popover")?.remove();
+    const card = document.getElementById("qa-commentary-popover");
+    const opener = STATE.card?.opener;
+    card?.remove();
+    STATE.card = null;
     document.getElementById("qa-commentary-panel")?.remove();
     document.querySelectorAll(".qa-commentary-selected").forEach(word=>word.classList.remove("qa-commentary-selected"));
+    if (card && opener?.isConnected && card.contains(document.activeElement)) opener.focus();
   }
 
   function showReadingNotesPopup() {
@@ -531,6 +605,23 @@
       .replace(/</g, "&lt;")
       .replace(/>/g, "&gt;")
       .replace(/"/g, "&quot;");
+  }
+
+  function installCardDismiss() {
+    document.addEventListener("keydown", (event) => {
+      if (!STATE.card) return;
+      if (event.key === "Escape") { event.preventDefault(); closePopover(); }
+      else if (event.key === "ArrowLeft" && !event.target.closest?.("input,textarea,select,[contenteditable=true]")) { event.preventDefault(); stepCard(-1); }
+      else if (event.key === "ArrowRight" && !event.target.closest?.("input,textarea,select,[contenteditable=true]")) { event.preventDefault(); stepCard(1); }
+    }, true);
+    document.addEventListener("pointerdown", (event) => {
+      if (!STATE.card) return;
+      if (event.target.closest?.("#qa-commentary-popover, .qa-commentary-word")) return;
+      closePopover();
+    }, true);
+    const follow = () => { if (STATE.card) requestAnimationFrame(positionCard); };
+    window.addEventListener("scroll", follow, true);
+    window.addEventListener("resize", follow);
   }
 
   function installClickHandler() {
@@ -912,6 +1003,7 @@
     installStyles();
     captureSelectedReading();
     installClickHandler();
+    installCardDismiss();
     installReadingPickerDismiss();
     watchApp();
     if (window.LATIN_COMMENTARY_PROMISE) {

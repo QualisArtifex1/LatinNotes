@@ -7,6 +7,10 @@
     return element.textContent || "";
   }
 
+  function escapeHtml(value) {
+    return String(value).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  }
+
   function termsFromHtml(html) {
     const terms = [];
     const seen = new Set();
@@ -66,11 +70,35 @@
         notes,
       };
     }
+    // Steadman's notes re-extracted from the PDF (steadman-commentary.js) replace the
+    // older bundle for every numbered lesson: one note per headword, with the book's
+    // own Latin and line numbers so each headword can be linked to its exact words.
+    const book = window.LATIN_STEADMAN_COMMENTARY?.lessons || {};
+    for (const lesson of window.LATIN_LESSONS || []) {
+      const source = book[lesson.number];
+      const entry = data[lesson.label];
+      if (!source || !entry) continue;
+      entry.bookLatin = source.latin;
+      entry.bookPages = source.pages;
+      entry.lineNumbers = undefined;
+      entry.notes = source.notes.map(([id, line, lineStart, lineEnd, lemma, lemmaHtml, glossHtml, page]) => {
+        const head = lemmaHtml || escapeHtml(lemma);
+        return {
+          id, line, lineStart, lineEnd, lemma, page, glossHtml,
+          lemmaHtml: head,
+          reading: lesson.label,
+          commentHtml: `<strong>${head}</strong>${glossHtml ? `: ${glossHtml}` : ""}`,
+          anchorPhrases: [lemma],
+          terms: [lemma],
+        };
+      });
+    }
     // This source note falls just before Lesson 48's stored commentary range,
     // but its bold words "luce" and "custos" begin that lesson's actual Latin.
+    // (Only needed for the older bundle; Steadman's own data places it already.)
     const continuation = data["Aeneid, 4.165-197"]?.notes[20];
     const nextLesson = data["Lesson 48 (Aeneid 4.165-197)"];
-    if (continuation && nextLesson) nextLesson.notes.unshift({ ...continuation,
+    if (continuation && nextLesson && !nextLesson.bookLatin) nextLesson.notes.unshift({ ...continuation,
       id: nextLesson.key + ":continuation-185", reading: nextLesson.title });
     return data;
   }

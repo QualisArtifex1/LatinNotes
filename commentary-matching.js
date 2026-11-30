@@ -39,5 +39,18 @@
  }
  return {assignments,audit};
  }
- const api={normalize,phrases,tokens,matches,attach};root.LatinCommentaryMatching=api;if(typeof module!=='undefined')module.exports=api;
+ // Give each word the line number it has in Steadman's book by lining the passage up
+ // word for word with the book's Latin ([line, text] pairs). Macrons, j/i and case are
+ // ignored; a word spelled differently takes the line of its neighbours.
+ function bookLines(words,bookLatin){
+ const book=[];for(const [line,text] of bookLatin)for(const w of String(text).split(/\s+/)){const key=normalize(w);if(key)book.push({key,line});}
+ const n=words.length,m=book.length,width=m+1,table=new Uint16Array((n+1)*width);
+ for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)table[i*width+j]=words[i].key&&words[i].key===book[j].key?table[(i+1)*width+j+1]+1:Math.max(table[(i+1)*width+j],table[i*width+j+1]);
+ const lines=new Array(n).fill(null);
+ for(let i=0,j=0;i<n&&j<m;){if(words[i].key&&words[i].key===book[j].key){lines[i]=book[j].line;i++;j++;}else if(table[(i+1)*width+j]>=table[i*width+j+1])i++;else j++;}
+ let prev=null;for(let i=0;i<n;i++){if(lines[i]==null)lines[i]=prev;else prev=lines[i];}
+ let next=null;for(let i=n-1;i>=0;i--){if(lines[i]==null)lines[i]=next;else next=lines[i];}
+ return lines;
+ }
+ const api={normalize,phrases,tokens,matches,attach,bookLines};root.LatinCommentaryMatching=api;if(typeof module!=='undefined')module.exports=api;
 })(typeof window==='undefined'?globalThis:window);
