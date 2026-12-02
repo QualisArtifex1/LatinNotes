@@ -230,8 +230,8 @@ const SHORTCUTS = [
   ['Click a word', 'Select it'], ['Drag word → word', 'Connect two words'],
   ['R O Y G B P', 'Highlight red / orange / yellow / green / blue / purple (default: nominative / dative / vocative / genitive / accusative / ablative)'],
   ['U', 'Underline'], ['1 – 5', 'Add marker ① – ⑤'], ['Shift + A  Shift + B  Shift + C', 'Add marker Ⓐ Ⓑ Ⓒ'], ['\\', 'Bold divider line after the word'], ['[  ]', 'Square brackets'], ['<  >', 'Caret brackets'],
-  ['T', 'Hide / show the toolbar'], ['C', 'Turn commentary on / off'], ['L', 'Quick dictionary look-up'], ['N', 'Add interlinear note'], ['X', 'Clear marks on word'],
-  ['Space', 'Skip to next word'], ['Esc', 'Close popups'],
+  ['T', 'Hide / show the toolbar'], ['C', 'Turn commentary on / off'], ['V  L', 'Quick dictionary look-up'], ['N', 'Add interlinear note'], ['Backspace  X', 'Clear marks on word'],
+  ['Space', 'Skip to next word'], ['← → ↑ ↓', 'Move to the previous / next word, or the word above / below'], ['Esc', 'Close popups'],
   ['Ctrl/Cmd + Z', 'Undo'], ['Ctrl/Cmd + Shift + Z', 'Redo'], ['Alt/Option + Shift + R', 'Reading view'], ['?', 'Show this list'],
 ];
 export function showShortcuts() {

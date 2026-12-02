@@ -3,7 +3,7 @@ import { exportAnnotatedPdf } from "../pdf-export.js?v=20261122-qol-1";
 import { AuthorIntroduction } from "../before-you-read.js?v=20261122-video-1";
 import { SnapshotPanel } from "../snapshot.js?v=20261123-scan-1";
 import { NotesDrawer } from "../notes-drawer.js";
-import { CompactHeader } from "../compact-header.js?v=20261122-qol-1";
+import { CompactHeader } from "../compact-header.js?v=20261202-keys-2";
 import {
   useEditorHistory,
   EditorActions,
@@ -29,7 +29,7 @@ import {
   installGlobalEnhancements,
   flashMessage,
   HOME_URL,
-} from "../enhancements.js?v=20261122-qol-1";
+} from "../enhancements.js?v=20261202-keys-2";
 installGlobalEnhancements();
 import {
   ScansionBar,
@@ -45,7 +45,8 @@ import {
   WorksheetDialog,
   checkCases,
   CaseCheckBar,
-} from "../study-tools.js?v=20261123-scan-2";
+} from "../study-tools.js?v=20261202-keys-2";
+const ARROWS = { ArrowLeft: "left", ArrowRight: "right", ArrowUp: "up", ArrowDown: "down" };
 (function () {
   const _ = document.createElement("link").relList;
   if (_ && _.supports && _.supports("modulepreload")) return;
@@ -13948,7 +13949,7 @@ mittere si velles, vel si componere scires.`,
               disabled: !F,
               className:
                 "p-2 rounded-lg hover:bg-teal-100 dark:hover:bg-teal-900/30 transition-colors text-teal-700 dark:text-teal-400 disabled:opacity-30",
-              title: "Look Up Selected Word [L]",
+              title: "Look Up Selected Word [V or L]",
               children: [r.jsx(Dc, {}), r.jsx("span", { className: "qa-tool-label", children: "Look up" })],
             }),
             r.jsxs("button", {
@@ -13971,7 +13972,7 @@ mittere si velles, vel si componere scires.`,
               disabled: !M,
               className:
                 "p-2 rounded-lg hover:bg-red-100 dark:hover:bg-red-900/30 text-red-600 transition-colors disabled:opacity-30",
-              title: "Clear marks on this word [X]",
+              title: "Clear marks on this word [Backspace or X]",
               children: [r.jsx(Oc, {}), r.jsx("span", { className: "qa-tool-label", children: "Clear" })],
             }),
           ],
@@ -14863,10 +14864,15 @@ mittere si velles, vel si componere scires.`,
             X.target.closest?.(
               "input,textarea,select,[contenteditable=true]",
             ) ||
-            !b ||
+            (!b && !ARROWS[X.key]) ||
             _ !== "annotating"
           )
             return;
+          if (ARROWS[X.key] && !X.shiftKey) {
+            X.preventDefault();
+            moveSelection(ARROWS[X.key]);
+            return;
+          }
           if (X.shiftKey && /^[abc]$/i.test(X.key)) {
             X.preventDefault();
             Rt({ a: "Ⓐ", b: "Ⓑ", c: "Ⓒ" }[X.key.toLowerCase()]);
@@ -14908,9 +14914,9 @@ mittere si velles, vel si componere scires.`,
                               ? Ra("square", "start")
                               : w === "]" || w === "}"
                                 ? Ra("square", "end")
-                                : w === "x"
-                                  ? Vi()
-                                  : w === "l"
+                                : w === "x" || X.key === "Backspace"
+                                  ? (X.preventDefault(), Vi())
+                                  : w === "l" || w === "v"
                                   ? it()
 
                                   : w === "n"
@@ -15003,6 +15009,41 @@ mittere si velles, vel si componere scires.`,
       },
       Rt = (z) => {
         Ua((X) => ({ ...X, marker: X.marker === z ? void 0 : z })), na();
+      },
+      // Arrow keys: left/right step through the words in order; up/down jump to
+      // the word on the next row that sits closest to the current one.
+      moveSelection = (dir) => {
+        const words = G.flat().filter((w) => w.text.trim().length > 0),
+          el = (id) => document.querySelector(`[data-word-id="${id}"]`),
+          pick = (id) => {
+            $(id);
+            requestAnimationFrame(() => el(id)?.scrollIntoView({ block: "nearest" }));
+          };
+        if (!words.length) return;
+        const at = words.findIndex((w) => w.id === b);
+        if (at === -1) return pick(words[0].id);
+        if (dir === "left" || dir === "right") {
+          const next = words[at + (dir === "right" ? 1 : -1)];
+          return next && pick(next.id);
+        }
+        const cur = el(b)?.getBoundingClientRect();
+        if (!cur) return;
+        const cx = cur.left + cur.width / 2,
+          rows = words
+            .map((w) => ({ w, r: el(w.id)?.getBoundingClientRect() }))
+            .filter(({ r }) =>
+              r && (dir === "down" ? r.top > cur.bottom - 2 : r.bottom < cur.top + 2),
+            );
+        if (!rows.length) return;
+        const rowTop = dir === "down"
+          ? Math.min(...rows.map(({ r }) => r.top))
+          : Math.max(...rows.map(({ r }) => r.top));
+        const best = rows
+          .filter(({ r }) => Math.abs(r.top - rowTop) < 6)
+          .sort((p, q) =>
+            Math.abs(p.r.left + p.r.width / 2 - cx) - Math.abs(q.r.left + q.r.width / 2 - cx),
+          )[0];
+        best && pick(best.w.id);
       },
       na = () => {
         if (!b) return;
