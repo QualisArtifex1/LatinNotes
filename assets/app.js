@@ -3,13 +3,13 @@ import { exportAnnotatedPdf } from "../pdf-export.js?v=20261122-qol-1";
 import { AuthorIntroduction } from "../before-you-read.js?v=20261122-video-1";
 import { SnapshotPanel } from "../snapshot.js?v=20261123-scan-1";
 import { NotesDrawer } from "../notes-drawer.js";
-import { CompactHeader } from "../compact-header.js?v=20261202-keys-2";
+import { CompactHeader } from "../compact-header.js?v=20261202-steady-7";
 import {
   useEditorHistory,
   EditorActions,
   ReadingText,
 } from "../editor-history.js";
-import { routeConnections } from "../connection-routing.js?v=20261130-gutter-1";
+import { routeConnections } from "../connection-routing.js?v=20261202-steady-7";
 import {
   readAutosave,
   writeAutosave,
@@ -29,7 +29,7 @@ import {
   installGlobalEnhancements,
   flashMessage,
   HOME_URL,
-} from "../enhancements.js?v=20261202-keys-2";
+} from "../enhancements.js?v=20261202-steady-7";
 installGlobalEnhancements();
 import {
   ScansionBar,
@@ -45,7 +45,7 @@ import {
   WorksheetDialog,
   checkCases,
   CaseCheckBar,
-} from "../study-tools.js?v=20261202-keys-2";
+} from "../study-tools.js?v=20261202-steady-7";
 const ARROWS = { ArrowLeft: "left", ArrowRight: "right", ArrowUp: "up", ArrowDown: "down" };
 (function () {
   const _ = document.createElement("link").relList;
@@ -14308,7 +14308,7 @@ mittere si velles, vel si componere scires.`,
               .map((v) => v.top),
           );
         });
-        const routed = routeConnections(ee, Y.width);
+        const routed = routeConnections(ee, Y.width, ae + 12);
         R((j) =>
           j.length === routed.length &&
           j.every((K, be) => {
@@ -14345,7 +14345,6 @@ mittere si velles, vel si componere scires.`,
         }
       );
     }, [T, _, J, G, ae, $]);
-    const gutterMemo = W.useRef({ key: null, left: 0, right: 0 });
     const oe = (Y, ee) => {
         Y.dataTransfer.setData("text/plain", ee);
       },
@@ -14357,26 +14356,9 @@ mittere si velles, vel si componere scires.`,
         const j = Y.dataTransfer.getData("text/plain");
         H(j, ee);
       },
-      rowSpace = (words) => {
-        const ids = new Set((words || []).map((w) => w.id));
-        const routes = $.filter(
-          (c) => ids.has(c.fromWordId) || ids.has(c.toWordId),
-        );
-        return routes.length
-          ? Math.max(ae, 48 + Math.max(...routes.map((c) => c.lane)) * 14)
-          : ae;
-      },
-      gutterPad = (side) => {
-        // Gutter lane n sits 16 + 12n px in from the page edge (connection-routing.js).
-        const used = $.filter((c) => !c.sameRow && c.side === side);
-        const need = used.length ? 16 + Math.max(...used.map((c) => c.gutterLane)) * 12 + 32 : 0;
-        const memo = gutterMemo.current;
-        if (memo.key !== _) Object.assign(memo, { key: _, left: 0, right: 0 });
-        // Only grow while the same connections are shown, so a narrower column
-        // cannot reroute the lines into needing less room and bounce back.
-        memo[side] = Math.max(memo[side], need);
-        return Math.max(48, memo[side]);
-      },
+      // Marking never moves the text: rows keep the chosen line spacing and the
+      // page keeps its margins; connection lines fit into the space already there.
+      rowSpace = () => ae,
       // A connection is "active" while it, or one of its words, is pointed at or
       // selected. Active lines draw strongly; the rest stay faint.
       linkActive = (c) =>
@@ -14388,14 +14370,7 @@ mittere si velles, vel si componere scires.`,
       ref: le,
       className: "latin-page relative p-8 md:p-16 min-h-full",
       onClick: () => F(null),
-      style: _.length
-        ? {
-            // Each side only reserves the gutter lanes its routed lines use.
-            paddingLeft: gutterPad("left"),
-            paddingRight: gutterPad("right"),
-            paddingTop: 48 + Math.max(0, ...$.map((c) => c.lane)) * 14,
-          }
-        : undefined,
+      style: undefined,
       children: [
         r.jsx("div", {
           className: "font-serif",
@@ -14415,7 +14390,9 @@ mittere si velles, vel si componere scires.`,
                       "span",
                       {
                         className:
-                          "whitespace-pre text-stone-100 dark:text-stone-700 select-none px-0.5",
+                          "whitespace-pre text-stone-100 dark:text-stone-700 select-none",
+                        // Room for a closing and an opening bracket side by side.
+                        style: { padding: "0 0.12em" },
                         children: j.text,
                       },
                       j.id,
@@ -14432,10 +14409,12 @@ mittere si velles, vel si componere scires.`,
                     ft = he.has(j.id)
                       ? "ring-2 ring-teal-600 bg-teal-100/60 dark:bg-teal-900/60"
                       : "",
+                    // Brackets take no width (drawn in the gap beside the word), so
+                    // adding one never pushes the following words along.
                     $e = E
                       ? j.text === "┃"
                         ? "qa-divider"
-                        : "text-amber-700/80 dark:text-amber-500/80 font-sans font-normal text-2xl md:text-3xl"
+                        : `qa-bracket ${/[\[<]/.test(j.text) ? "qa-bracket-open" : "qa-bracket-close"}`
                       : "";
                   return r.jsxs(
                     "div",
@@ -14490,6 +14469,7 @@ mittere si velles, vel si componere scires.`,
                                 : O.current.delete(j.id);
                             },
                             "data-word-id": j.id,
+                            "data-glyph": E && j.text !== "┃" ? ({ "<": "‹", ">": "›" }[j.text] || j.text) : void 0,
                             className: `relative z-10 ${K} ${be} ${$e} ${CR && CR[j.id] && CR[j.id].color === j.highlight ? `qa-wcase qa-wcase-${CR[j.id].status}` : ""} rounded-sm whitespace-nowrap px-0.5 leading-none h-full flex items-center`,
                             children: j.text,
                           }),

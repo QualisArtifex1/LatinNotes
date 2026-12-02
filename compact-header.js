@@ -1,5 +1,5 @@
 import {EditorActions} from './editor-history.js';
-import {HOME_URL,showShortcuts} from './enhancements.js?v=20261202-keys-2';
+import {HOME_URL,showShortcuts} from './enhancements.js?v=20261202-steady-7';
 export function CompactHeader({React,history,dark,onTheme,toolsHidden,onToggleTools}) {
   const h=React.createElement;
   return h('header',{className:'compact-header'},

@@ -1,6 +1,6 @@
 // Study tools layered on the annotator: scansion marks, tap-to-connect (phones),
 // a passage word list, a printable worksheet, and "Check my cases".
-import { COLORS, DEFAULT_LEGEND, legendFor } from './enhancements.js?v=20261202-keys-2';
+import { COLORS, DEFAULT_LEGEND, legendFor } from './enhancements.js?v=20261202-steady-7';
 
 let dictionaryModule = null;
 const dictionary = () => (dictionaryModule ||= import('./dictionary/open-words.js?v=2026-11-22-1'));

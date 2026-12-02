@@ -528,3 +528,13 @@ body.qa-scan-over-palette .qa-scan-help::after { content: ' — let go to delete
 #qa-commentary-popover button:hover:not(:disabled) { background: var(--qa-gold-soft) !important; }
 #qa-commentary-popover .qa-card-missing { color: var(--qa-muted) !important; }
 
+
+/* Brackets [ ] < > take no width: the glyph sits in the gap beside its word,
+   so adding or removing one never moves the text. */
+.qa-bracket { width: 0; padding: 0 !important; color: transparent !important; overflow: visible; }
+.qa-bracket::after { content: attr(data-glyph); position: absolute; top: 50%; transform: translateY(-52%); font: 600 max(15px, .55em)/1 system-ui, -apple-system, sans-serif; color: rgba(180, 83, 9, .85); }
+.dark .qa-bracket::after { color: rgba(245, 158, 11, .85); }
+.qa-bracket-open::after { right: -3px; }
+.qa-bracket-close::after { left: -3px; }
+div[draggable]:has(> .qa-bracket), .inline-flex:has(> div[draggable] > .qa-bracket) { padding: 0 !important; width: 0 !important; min-width: 0 !important; margin: 0 !important; }
+.qa-bracket[data-glyph="‹"]::after, .qa-bracket[data-glyph="›"]::after { font-size: max(18px, .62em); transform: translateY(-56%); }

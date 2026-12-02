@@ -1,6 +1,6 @@
 // Coordinates are relative to the reading container. Each occupied lane reserves
 // whitespace above its row; gutter lanes are reused for disjoint row ranges.
-export function routeConnections(connections, width) {
+export function routeConnections(connections, width, maxRise = Infinity) {
   const lanes = [];
   const gutters = { left: [], right: [] };
   return [...connections].sort((a, b) => Math.abs(a.x2-a.x1)-Math.abs(b.x2-b.x1)).map(c => {
@@ -19,7 +19,8 @@ export function routeConnections(connections, width) {
     let lane = 0;
     while ((lanes[lane] || []).some(a => spans.some(b => Math.abs(a[0]-b[0])<2 && a[1]-8<=b[2] && a[2]+8>=b[1]))) lane++;
     (lanes[lane] ||= []).push(...spans);
-    const rise = 28 + lane*14;
+    // Stay inside the existing gap between rows instead of asking for more room.
+    const rise = Math.min(28 + lane*14, Math.max(20, maxRise));
     const y1 = c.y1-5, y2 = c.y2-5;
     let d;
     if (sameRow) {
