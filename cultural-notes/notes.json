@@ -2936,5 +2936,35 @@
       }
     ],
     "figures": []
+  },
+  {
+    "id": "caesar-1-1",
+    "author": null,
+    "lesson": null,
+    "reading": "De Bello Gallico, 1.1",
+    "label": "Caesar",
+    "passage": "De Bello Gallico 1.1",
+    "subtitle": "Gaul and its three parts",
+    "source": "Maps",
+    "figureKicker": "Maps",
+    "blocks": [],
+    "figures": [
+      {
+        "src": "/figures/caesar-1-1-gallia-map.jpg",
+        "alt": "Historical map of Gallia showing the Belgae, the Celtae or Galli, Aquitania, the Provincia, and the neighbouring Germani, Helvetii, Britannia, and Hispania",
+        "caption": "Gallia in Caesar's time: the Belgae in the north, the Celtae (Galli) in the middle, and the Aquitani in the southwest, with the Roman Provincia along the Mediterranean. Select the map to open it full size.",
+        "credit": ""
+      },
+      {
+        "src": "/figures/caesar-1-1-gaul-write-on-map.png",
+        "alt": "Blank write-on map of Gaul with rivers and the Pyrenees marked and a word bank of Latin labels",
+        "caption": "Write-on map: label the divisions of Gaul, the rivers, the other peoples, and the other places from the word bank.",
+        "credit": "Caesar 1.1 · Dickinson College Commentaries | Historical reference · Harper & Tolman | Coastlines and rivers · Natural Earth",
+        "download": {
+          "src": "/files/caesar-1-1-gaul-write-on-map.pdf",
+          "label": "Open the printable PDF"
+        }
+      }
+    ]
   }
 ]

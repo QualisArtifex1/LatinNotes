@@ -1,7 +1,7 @@
 import { GatherText } from "../gather-text.js?v=20261117-gather-1";
 import { exportAnnotatedPdf } from "../pdf-export.js?v=20261122-qol-1";
-import { AuthorIntroduction } from "../before-you-read.js?v=20261122-video-1";
-import { SnapshotPanel } from "../snapshot.js?v=20261123-scan-1";
+import { AuthorIntroduction } from "../before-you-read.js?v=20261203-gaul-1";
+import { SnapshotPanel } from "../snapshot.js?v=20261203-gaul-1";
 import { NotesDrawer } from "../notes-drawer.js";
 import { CompactHeader } from "../compact-header.js?v=20261202-steady-7";
 import {

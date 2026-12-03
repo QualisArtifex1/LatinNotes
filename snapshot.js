@@ -1,4 +1,4 @@
-import {BeforeYouRead} from './before-you-read.js?v=20261122-video-1';
+import {BeforeYouRead} from './before-you-read.js?v=20261203-gaul-1';
 export const SNAPSHOT_APP_URL="https://qualisartifex1.github.io/LatinNotes/";
 const LIMIT=2_000_000;
 export function validateSnapshot(data) {
