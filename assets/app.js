@@ -14409,8 +14409,7 @@ mittere si velles, vel si componere scires.`,
                     ft = he.has(j.id)
                       ? "ring-2 ring-teal-600 bg-teal-100/60 dark:bg-teal-900/60"
                       : "",
-                    // Brackets take no width (drawn in the gap beside the word), so
-                    // adding one never pushes the following words along.
+                    // Each bracket has its own width, including repeated nested marks.
                     $e = E
                       ? j.text === "┃"
                         ? "qa-divider"
