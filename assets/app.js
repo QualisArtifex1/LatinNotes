@@ -15265,7 +15265,7 @@ mittere si velles, vel si componere scires.`,
                         r.jsx("p", {
                           className:
                             "text-[10px] uppercase tracking-[0.3em] text-stone-500 dark:text-stone-400 font-bold opacity-80",
-                          children: "Digital Scriptorium",
+                          children: "A Latin Note-Taking App",
                         }),
                       ],
                     }),

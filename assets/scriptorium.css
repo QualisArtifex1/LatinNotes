@@ -1,0 +1,151 @@
+/* Decorative layer shared by the annotator and Gather Text. */
+@font-face{font-family:Artifex;src:url(roman.ttf) format("truetype");font-weight:700;font-display:swap}
+:root{
+ --qa-parchment:#efe2c7;--qa-paper:#fff9e9;--qa-ink:#321f16;--qa-muted:#6e513d;--qa-line:#c9ae80;
+ --qa-red:#7b261b;--qa-red-dark:#56190f;--qa-gold:#9a6a25;--qa-gold-soft:#f8e8c4;--qa-focus:#98551d;
+ --binding:linear-gradient(108deg,#241108f5,#46210fe6 49%,#1c0c06f5),url(library.webp) center 13%/cover;
+ --leaf:linear-gradient(#fff2ba 5%,#e5ae51 35%,#fff3b4 50%,#d69948 62%,#ffdc88 85%);
+ --gilt:#efc27d;--forest:#143e31;
+}
+.dark{
+ --qa-paper:#241b15;--qa-parchment:#19120e;--qa-line:#634a34;--qa-ink:#fff0d5;--qa-muted:#cfb89c;
+ --qa-gold:#e7b563;--qa-gold-soft:#422f1e;--qa-red:#f2a27f;--qa-red-dark:#ffcc93;--qa-focus:#f9cc72
+}
+#root>div>header,body:has(#library)>header{
+ background:var(--binding)!important;border-bottom:1px solid #dda453!important;
+ box-shadow:inset 0 -3px #321506,inset 0 -4px #926121,0 3px 12px #1e0a0326;color:#ffdfa6!important
+}
+#root header .qa-home-link,body:has(#library) h1{
+ font-family:Artifex,Georgia,serif;letter-spacing:.025em;font-variant:small-caps;
+ color:#ffdc88;background:var(--leaf);background-clip:text;-webkit-background-clip:text;
+ -webkit-text-fill-color:transparent;filter:drop-shadow(0 2px 1px #180800)
+}
+#root header:not(.compact-header) h1{font-size:30px;line-height:1.06}
+#root header:not(.compact-header) p{color:#ffe2a6;opacity:.9;font-size:10px;letter-spacing:.16em;margin-top:3px}
+#root header:not(.compact-header)>div:first-child>div:first-child{
+ border:1px solid #dab069;background:linear-gradient(140deg,#225340,#0e271e);color:#ffd788;
+ box-shadow:inset 0 0 0 3px #133424,inset 0 0 0 4px #a6854f;border-radius:6px
+}
+#root header:not(.compact-header)>div:first-child svg{color:#ffda90}
+#root header:not(.compact-header) button,.compact-header [role=group] button:not([aria-pressed=true]),
+.compact-header .compact-utilities>button,.compact-help summary,.compact-header .qa-tools-toggle:not(.is-hidden){
+ background:#251208;color:#ffe1a2;border:1px solid #b98a4d!important;border-radius:5px
+}
+#root header button:focus-visible,#root header summary:focus-visible,#root header a:focus-visible{outline-color:#ffdf88}
+.compact-utilities{border-color:#b07a40}
+.compact-help-panel{background:var(--qa-paper);color:var(--qa-ink);border-color:var(--qa-gold)}
+.snapshot-bar .qa-share-button{background:linear-gradient(#fff0c9,#eac186);border:1px solid #b28549;color:#422314;border-radius:5px}
+#root>div:has(.qa-start)>.snapshot-bar{position:static!important;flex:none;justify-content:center;min-height:40px;padding:4px 15px!important;background:#230f08!important;border-bottom:1px solid #93672a!important}
+@media(min-width:650px){
+ #root>div:has(.qa-start)>.snapshot-bar{position:absolute!important;left:auto;right:85px;top:0;height:82px;padding:0!important;min-height:0;background:transparent!important;border:0!important;z-index:61}
+}
+/* The left leaf uses the same Cicero scene as Annotate Text on the shelf. */
+#root main>div:has(.qa-start){
+ background:linear-gradient(#1d0d0666,#1a0b05a6),url(library.webp) center/cover!important;
+ padding:clamp(16px,4vh,54px) clamp(20px,6vw,110px);justify-content:center;overflow:auto
+}
+#root main div:has(>.qa-start){
+ display:grid;grid-template-columns:38% minmax(0,1fr);border-radius:7px 12px 12px 7px;
+ max-width:1100px;max-height:780px;flex:0 0 auto;height:100%;min-height:0;isolation:isolate;
+ border:5px solid #1a402f!important;outline:1px solid #c79648;
+ box-shadow:0 4px #996935,0 7px #e6c690,0 11px #1f3824,0 22px 55px #100600cc!important
+}
+#root main div:has(>.qa-start):before{
+ content:"";background:linear-gradient(90deg,#230b0029,transparent 17%,transparent 85%,#190b0099),url(cicero.webp) 21% 50%/auto 145%;
+ border:1px solid #cb9b53;box-shadow:inset 0 0 0 6px #173021,inset 0 0 0 7px #c39851,inset 0 0 26px #1a0700
+}
+.qa-start{
+ min-height:0;min-width:0;overflow:auto;padding:clamp(20px,3vw,43px);position:relative;
+ background:linear-gradient(90deg,#58240140,transparent 5%,transparent 93%,#bf7d2817),radial-gradient(ellipse at top,#fff8e5,#f4dfb5);
+ box-shadow:inset 0 0 0 5px #e7ca93,inset 0 0 0 6px #9a662f,inset 0 0 0 9px #f3e2bd,inset 0 0 0 10px #ba8c4c
+}
+.dark .qa-start{background:radial-gradient(ellipse at top,#39291e,#1c130e);box-shadow:inset 0 0 0 5px #281a0c,inset 0 0 0 6px #b48a51,inset 0 0 0 9px #281a0c,inset 0 0 0 10px #755029}
+.dark main div:has(>.qa-start):before{filter:brightness(.74)}
+.qa-start-heading{padding:0 0 22px}
+.qa-start-heading h2{font:700 clamp(33px,3.3vw,50px)/1.1 Artifex,Georgia,serif;color:var(--qa-red)}
+.qa-start-heading h2:after{display:block;content:"";height:14px;width:195px;background:url(vine.svg) center/contain no-repeat;margin:10px auto}
+.qa-start-heading p{font:17px/1.42 Georgia,serif;max-width:47ch;margin:auto;text-wrap:balance;color:var(--qa-muted)}
+#root form:has(.gather-text-control){padding:0;min-height:auto;overflow:visible}
+.qa-start select,.qa-start textarea{
+ border-radius:5px;border:1px solid var(--qa-gold);color:var(--qa-ink);background:var(--qa-paper)!important;
+ box-shadow:inset 0 2px 7px #47200012,0 1px #fff3;min-height:45px
+}
+.qa-start textarea{min-height:135px;padding:16px;font:20px/1.55 'EB Garamond',Georgia,serif}
+.qa-start textarea::placeholder{color:var(--qa-muted);font-style:italic}
+.qa-start .gather-text-control{margin-top:13px}
+.qa-start .gather-text-hint,.qa-start .gather-text-control p,.qa-start .meet-authors{color:var(--qa-muted)}
+.qa-start .meet-authors{padding:10px 0;border:0;border-top:1px solid var(--qa-line);border-radius:0;margin:0 0 6px}
+.qa-start :is(.gather-text-button,.meet-authors>button,.author-intro-link>button){background:var(--qa-paper);color:var(--qa-red);border:1px solid var(--qa-line);border-radius:5px}
+.qa-start :is(.gather-text-button,.meet-authors>button,.author-intro-link>button):hover{border-color:var(--qa-gold)}
+.qa-start button[type=submit],body:has(#library) button.primary{
+ background:linear-gradient(115deg,#0d2e23,#22543f,#0d2e23)!important;color:#ffe1a1!important;
+ border-radius:5px;border:1px solid #89612d;box-shadow:inset 0 0 0 3px #113325,inset 0 0 0 4px #cda25c,0 3px 8px #3c1b0026;
+ font:700 20px Artifex,Georgia,serif;letter-spacing:.025em;padding:12px 28px!important
+}
+.qa-start button[type=submit]:disabled{opacity:.66}
+.qa-start button[type=submit]:enabled:hover{filter:brightness(1.17)}
+.qa-start form>.mt-4>div{flex-wrap:wrap;gap:8px}
+.qa-start .qa-restore{flex-wrap:wrap;margin:0 0 12px}
+/* Keep the annotation canvas, highlights, tool sizes and connection coordinates intact. */
+#root main>div:has(#editor-container){background:linear-gradient(90deg,#9c682311,transparent 12%,transparent 88%,#9c682311),var(--qa-parchment)}
+#root main>div>div:has(>#editor-container){border-color:var(--qa-line)!important;box-shadow:0 2px 6px #43230b15!important}
+#root #editor-container{background:var(--qa-paper)!important}
+#root .notes-drawer,.qa-color-key{background:var(--qa-paper)!important;border-color:var(--qa-line)!important;color:var(--qa-ink)}
+#root .drawer-tabs button{color:var(--qa-muted)}
+#root .drawer-tabs button[aria-expanded=true]{color:var(--qa-red)}
+#root .annotation-toolbar{border-color:var(--qa-line)!important}
+.qa-share-dialog,.compact-help-panel,.snapshot-dialog{border-radius:7px;box-shadow:0 14px 42px #1408004f}
+body:has(#library) header :is(p,a){color:#f3dcb0}
+body:has(#library) button.primary{font-size:16px;padding:8px 16px!important}
+@media(max-width:920px){
+ #root main div:has(>.qa-start){grid-template-columns:minmax(0,1fr);max-width:650px}
+ #root main div:has(>.qa-start):before{display:none}
+ #root main>div:has(.qa-start){padding:18px 12px 24px}
+ .qa-start{padding:24px}
+}
+@media(max-width:649px){
+ #root header:not(.compact-header){padding:9px 14px}
+ #root header:not(.compact-header) h1{font-size:24px}
+ .qa-start-heading{padding-bottom:12px}
+ .qa-start-heading p{font-size:15px}
+ .qa-start .meet-authors{gap:7px}
+ .qa-start form>.mb-4{margin-bottom:8px}
+ .qa-start button[type=submit]{font-size:18px}
+}
+@media(max-height:760px){
+ .qa-start{padding:19px 24px}
+ .qa-start-heading{padding-bottom:10px}
+ .qa-start-heading h2{font-size:32px}
+ .qa-start-heading h2:after{margin:4px auto}
+ .qa-start-heading p{font-size:15px}
+}
+/* Keep the built-in picker and the start-screen controls in the same palette. */
+#root main:has(.qa-start){padding-bottom:0!important}
+#root .qa-start{scrollbar-color:var(--qa-gold) var(--qa-gold-soft);scrollbar-width:thin}
+#root .qa-reading-picker :is(.qa-reading-picker-button,.qa-reading-picker-panel,.qa-reading-picker-search){
+ background:var(--qa-paper);border-color:var(--qa-line);color:var(--qa-ink)
+}
+#root .qa-reading-picker .qa-reading-picker-button{border-color:var(--qa-gold)}
+#root .qa-reading-picker .qa-reading-picker-group{color:var(--qa-muted)}
+#root .qa-reading-picker-option:is(:hover,:focus,[aria-selected=true]){background:var(--qa-gold-soft);color:var(--qa-ink)}
+#root .snapshot-bar .before-you-read>summary{
+ color:var(--qa-ink);background:var(--qa-paper);border-color:var(--qa-line);border-radius:5px
+}
+#root .snapshot-bar .before-you-read[open]>summary{background:var(--qa-gold-soft)}
+#root .compact-header h1{font-size:21px;letter-spacing:0}
+#root .compact-header .qa-home-link{letter-spacing:0}
+#root header.compact-header [role=group] button:disabled{opacity:.55}
+#root .compact-header .compact-help-panel strong{color:var(--qa-ink)}
+#root header.compact-header .qa-home-link:hover,#root header .qa-home-link:hover{text-decoration-color:var(--gilt)}
+@media(min-width:650px){
+ #root>div:has(.qa-start)>.snapshot-bar .before-you-read-panel{left:auto;right:0;width:min(840px,calc(100vw - 110px))}
+}
+@media(max-width:640px){
+ .qa-start{padding:20px}
+ .qa-start .meet-authors{font-size:12px;gap:5px}
+ .qa-start .meet-authors>button{padding:7px}
+ .qa-start .qa-restore{padding:10px;gap:6px}
+ .qa-start .qa-restore p{font-size:12px}
+ .qa-start .qa-restore .qa-btn{padding:6px 10px}
+}
+@media(max-width:370px){#root header:not(.compact-header) p{font-size:9px;letter-spacing:.09em}}
