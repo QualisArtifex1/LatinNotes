@@ -1,5 +1,5 @@
 import {BeforeYouRead} from './before-you-read.js?v=20261223-latin23';
-export const SNAPSHOT_APP_URL="https://qualisartifex1.github.io/LatinNotes/";
+export const SNAPSHOT_APP_URL="https://notes.qualisartifex.com/";
 const LIMIT=2_000_000;
 export function validateSnapshot(data) {
  if(data?.format!=='latin-notes-snapshot'||data.version!==1)throw Error('This is not a supported Latin Notes snapshot.');
@@ -109,7 +109,7 @@ export function SnapshotPanel({React,session,onLoad,onSaveSlot,savedSlots=[]}) {
    :h('div',{role:'tabpanel'},
     h('div',{className:`qa-drop ${dragging?'is-dragging':''}`,onDragOver:e=>{e.preventDefault();setDragging(true)},onDragLeave:()=>setDragging(false),onDrop:e=>{e.preventDefault();setDragging(false);openFile(e.dataTransfer.files[0])}},
      h('label',{htmlFor:'qa-open-link'},'Paste a shared link'),
-     h('textarea',{id:'qa-open-link',value:pasted,onChange:e=>setPasted(e.target.value),placeholder:'https://qualisartifex1.github.io/LatinNotes/#snapshot=…'}),
+     h('textarea',{id:'qa-open-link',value:pasted,onChange:e=>setPasted(e.target.value),placeholder:'https://notes.qualisartifex.com/#snapshot=…'}),
      h('p',{className:'qa-drop-or'},'— or drop a file here, or —'),
      h('button',{type:'button',className:'qa-btn',onClick:()=>file.current.click()},'Choose a file…'),
      h('input',{ref:file,type:'file',accept:'.json,application/json',hidden:true,onChange:e=>{openFile(e.target.files[0]);e.target.value=''}})),
