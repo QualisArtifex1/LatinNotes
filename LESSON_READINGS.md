@@ -36,3 +36,13 @@ Validation: `node tests/lesson-readings.test.cjs`
 The regression check verifies 69 ordered lesson entries, complete preservation of
 the original Latin without duplicated segments, combined lessons, verse-note
 boundaries, unchanged other-author groups, and the cache-versioned script loading.
+
+## Latin 2/3 coursepack
+
+`coursepack-readings.js` holds the 46 lessons of the *Latin 2/3 Coursepack 2026-2027*
+Google Doc, with its spelling, punctuation and verse numbers unchanged. They appear in
+the reading menu's **Latin 2/3** submenu (`commentary-mode.js`), and each reading's
+summary shows under "Before you read". When the document changes, update this file and
+bump its version in `index.html`.
+
+Validation: `node tests/coursepack-readings.test.mjs`

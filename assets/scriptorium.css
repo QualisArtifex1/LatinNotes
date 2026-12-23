@@ -45,7 +45,7 @@
 @media(min-width:650px){
  #root>div:has(.qa-start)>.snapshot-bar{position:absolute!important;left:auto;right:85px;top:0;height:82px;padding:0!important;min-height:0;background:transparent!important;border:0!important;z-index:61}
 }
-/* The left leaf uses the same Cicero scene as Annotate Text on the shelf. */
+/* The left leaf is a crop of Cesare Maccari's fresco, Cicero Denounces Catiline (1880s). */
 #root main>div:has(.qa-start){
  background:linear-gradient(#1d0d0666,#1a0b05a6),url(library.webp) center/cover!important;
  padding:clamp(16px,4vh,54px) clamp(20px,6vw,110px);justify-content:center;overflow:auto
@@ -57,7 +57,7 @@
  box-shadow:0 4px #996935,0 7px #e6c690,0 11px #1f3824,0 22px 55px #100600cc!important
 }
 #root main div:has(>.qa-start):before{
- content:"";background:linear-gradient(90deg,#230b0029,transparent 17%,transparent 85%,#190b0099),url(cicero.webp) 21% 50%/auto 145%;
+ content:"";background:linear-gradient(90deg,#230b0029,transparent 17%,transparent 85%,#190b0099),url(cicero-maccari.webp) 40% 50%/cover;
  border:1px solid #cb9b53;box-shadow:inset 0 0 0 6px #173021,inset 0 0 0 7px #c39851,inset 0 0 26px #1a0700
 }
 .qa-start{
@@ -140,6 +140,8 @@ body:has(#library) button.primary{font-size:16px;padding:8px 16px!important}
 }
 #root .qa-reading-picker .qa-reading-picker-button{border-color:var(--qa-gold)}
 #root .qa-reading-picker .qa-reading-picker-group{color:var(--qa-muted)}
+#root .qa-reading-picker :is(.qa-reading-picker-folder,.qa-reading-picker-back){color:var(--qa-red);font-weight:700}
+#root .qa-reading-picker .qa-reading-picker-back{border-bottom:1px solid var(--qa-line)}
 #root .qa-reading-picker-option:is(:hover,:focus,[aria-selected=true]){background:var(--qa-gold-soft);color:var(--qa-ink)}
 #root .snapshot-bar .before-you-read>summary{
  color:var(--qa-ink);background:var(--qa-paper);border-color:var(--qa-line);border-radius:5px
@@ -162,3 +164,5 @@ body:has(#library) button.primary{font-size:16px;padding:8px 16px!important}
  .qa-start .qa-restore .qa-btn{padding:6px 10px}
 }
 @media(max-width:370px){#root header:not(.compact-header) p{font-size:9px;letter-spacing:.09em}}
+/* Note headings sit on paper, not on the leather header, so they need dark ink. */
+#root .before-you-read-panel article header p{color:var(--qa-muted);opacity:1;font-size:11px}

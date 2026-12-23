@@ -166,10 +166,36 @@
     });
   }
 
-  function pickerEntries(select, filterText) {
+  // The coursepack has its own submenu so its lessons stay out of the main list.
+  const COURSEPACK = "Latin 2/3";
+  const isCoursepack = (value) => (value || "").startsWith(`${COURSEPACK}||`);
+
+  function coursepackEntries(group, filter) {
+    const entries = [];
+    const lessons = window.LATIN_COURSEPACK || [];
+    let part = "";
+    for (const option of group.children) {
+      const lesson = lessons.find((item) => `${COURSEPACK}||${item.label}` === option.value);
+      const label = option.textContent || "";
+      if (filter && !normalize(`${lesson?.part || ""} ${label}`).includes(filter)) continue;
+      if (lesson && lesson.part !== part) {
+        part = lesson.part;
+        entries.push({ type: "group", label: part });
+      }
+      entries.push({ type: "option", label, value: option.value });
+    }
+    return entries;
+  }
+
+  function pickerEntries(select, filterText, view) {
     const filter = normalize(filterText || "");
+    const coursepack = Array.from(select.children).find((child) => child.tagName === "OPTGROUP" && child.label === COURSEPACK);
+    if (coursepack && view === "coursepack") {
+      return [{ type: "back", label: "‹ All readings" }, ...coursepackEntries(coursepack, filter)];
+    }
     const entries = [];
     for (const child of select.children) {
+      if (child === coursepack) continue;
       if (child.tagName === "OPTGROUP") {
         const groupOptions = Array.from(child.children).filter((option) => !filter || normalize(option.textContent).includes(filter));
         if (!groupOptions.length) continue;
@@ -177,6 +203,15 @@
         groupOptions.forEach((option) => entries.push({ type: "option", label: option.textContent || "", value: option.value }));
       } else if (child.tagName === "OPTION" && (!filter || normalize(child.textContent).includes(filter))) {
         entries.push({ type: "option", label: child.textContent || "", value: child.value });
+      }
+    }
+    if (coursepack) {
+      // Folder first, under "Choose a reading…"; a search also lists matching coursepack lessons last.
+      if (!filter) entries.splice(1, 0, { type: "folder", label: `${COURSEPACK} ›` });
+      else if (normalize(COURSEPACK).startsWith(filter)) entries.unshift({ type: "folder", label: `${COURSEPACK} ›` });
+      if (filter) {
+        entries.push(...coursepackEntries(coursepack, filter).map((entry) =>
+          entry.type === "group" ? { ...entry, label: `${COURSEPACK} · ${entry.label}` } : entry));
       }
     }
     return entries;
@@ -188,6 +223,12 @@
       .join("|")}`;
   }
 
+  function setPickerView(picker, view) {
+    picker.dataset.view = view;
+    picker.querySelector(".qa-reading-picker-search").placeholder =
+      view === "coursepack" ? `Search ${COURSEPACK} lessons...` : "Search readings...";
+  }
+
   function renderReadingPicker(select, picker) {
     const list = picker.querySelector(".qa-reading-picker-list");
     const buttonLabel = picker.querySelector(".qa-reading-picker-label");
@@ -195,17 +236,18 @@
     if (!list || !buttonLabel || !search) return;
 
     const selectedOption = select.selectedIndex >= 0 ? select.options[select.selectedIndex] : null;
-    buttonLabel.textContent = selectedOption?.textContent || "-- Select a Pre-loaded Text --";
+    buttonLabel.textContent = selectedOption
+      ? `${isCoursepack(selectedOption.value) ? `${COURSEPACK} · ` : ""}${selectedOption.textContent}`
+      : "-- Select a Pre-loaded Text --";
     list.innerHTML = "";
     picker.dataset.renderSignature = pickerSignature(select);
 
-    const entries = pickerEntries(select, search.value);
-    if (!entries.length) {
+    const entries = pickerEntries(select, search.value, picker.dataset.view);
+    if (!entries.some((entry) => entry.type !== "back")) {
       const empty = document.createElement("div");
       empty.className = "qa-reading-picker-empty";
       empty.textContent = "No readings match.";
       list.appendChild(empty);
-      return;
     }
 
     for (const entry of entries) {
@@ -220,6 +262,19 @@
       const item = document.createElement("button");
       item.type = "button";
       item.className = "qa-reading-picker-option";
+      if (entry.type === "folder" || entry.type === "back") {
+        item.classList.add(`qa-reading-picker-${entry.type}`);
+        item.textContent = entry.label;
+        item.addEventListener("click", () => {
+          setPickerView(picker, entry.type === "folder" ? "coursepack" : "");
+          search.value = "";
+          renderReadingPicker(select, picker);
+          list.scrollTop = 0;
+          list.querySelector(".qa-reading-picker-option")?.focus();
+        });
+        list.appendChild(item);
+        continue;
+      }
       item.textContent = entry.label;
       item.setAttribute("role", "option");
       item.setAttribute("aria-selected", String(entry.value === select.value));
@@ -270,6 +325,8 @@
         panel.hidden = !isOpen;
         button.setAttribute("aria-expanded", String(isOpen));
         if (isOpen) {
+          setPickerView(picker, isCoursepack(select.value) ? "coursepack" : "");
+          search.value = "";
           renderReadingPicker(select, picker);
           search.focus();
         }
