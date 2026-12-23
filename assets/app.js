@@ -15245,6 +15245,12 @@ mittere si velles, vel si componere scires.`,
                 r.jsxs("div", {
                   className: "flex items-center gap-4",
                   children: [
+                    r.jsx("a", {
+                      href: HOME_URL,
+                      className: "qa-library-link",
+                      title: "Back to the Qualis Artifex library",
+                      children: "\u2190 Library",
+                    }),
                     r.jsx("div", {
                       className:
                         "bg-amber-100 dark:bg-amber-900/40 p-2.5 rounded-xl shadow-inner transition-colors duration-500",

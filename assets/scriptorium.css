@@ -22,7 +22,13 @@
 }
 #root header:not(.compact-header) h1{font-size:30px;line-height:1.06}
 #root header:not(.compact-header) p{color:#ffe2a6;opacity:.9;font-size:10px;letter-spacing:.16em;margin-top:3px}
-#root header:not(.compact-header)>div:first-child>div:first-child{
+#root header .qa-library-link{
+ display:flex;align-items:center;min-height:44px;padding:0 14px;white-space:nowrap;
+ font:700 17px Artifex,Georgia,serif;letter-spacing:.025em;color:#ffe1a2;
+ background:#251208;border:1px solid #b98a4d;border-radius:5px
+}
+#root header .qa-library-link:hover{color:#fff5d8;background:#3a1d0d}
+#root header:not(.compact-header)>div:first-child>div:first-of-type{
  border:1px solid #dab069;background:linear-gradient(140deg,#225340,#0e271e);color:#ffd788;
  box-shadow:inset 0 0 0 3px #133424,inset 0 0 0 4px #a6854f;border-radius:6px
 }
@@ -102,6 +108,13 @@ body:has(#library) button.primary{font-size:16px;padding:8px 16px!important}
  #root main div:has(>.qa-start):before{display:none}
  #root main>div:has(.qa-start){padding:18px 12px 24px}
  .qa-start{padding:24px}
+}
+/* On phones and small tablets the Library link takes the place of the pencil emblem. */
+@media(max-width:820px){
+ #root header:not(.compact-header) h1{font-size:24px}
+ #root header:not(.compact-header)>div:first-child{gap:12px}
+ #root header:not(.compact-header)>div:first-child>div:first-of-type{display:none}
+ #root header .qa-library-link{padding:0 10px;font-size:16px}
 }
 @media(max-width:649px){
  #root header:not(.compact-header){padding:9px 14px}
