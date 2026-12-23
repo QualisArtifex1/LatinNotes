@@ -3,7 +3,7 @@
 // popup, a keyboard-shortcut sheet, and a resizable commentary panel.
 
 export const AUTOSAVE_KEY = 'qa-autosave';
-export const HOME_URL = 'https://qualisartifex1.github.io/QualisArtifex/';
+export const HOME_URL = 'https://qualisartifex.com/';
 export const COLORS = ['red', 'orange', 'yellow', 'green', 'blue', 'purple'];
 // Default meaning of each highlight color (the six cases). A passage can rename any of them.
 export const DEFAULT_LEGEND = { red: 'Nominative', orange: 'Dative', yellow: 'Vocative', green: 'Genitive', blue: 'Accusative', purple: 'Ablative' };
