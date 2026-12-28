@@ -37,7 +37,7 @@ export function readNotes(id) {
 }
 
 // Test the revision and write in one transaction, including across tabs.
-export async function saveNotes(session) {
+export async function saveNotes(session, merged=[]) {
   const {readingId,revision}=session;
   if (!readingId) throw new Error('Missing reading');
   let expected=revision;
@@ -48,7 +48,8 @@ export async function saveNotes(session) {
         const old=check.result;
         if (old && old.revision!==expected) return done({conflict:old});
         const next=crypto.randomUUID();
-        store.put({...session,revision:next,timestamp:Date.now()},readingId);
+        const ancestors=old ? [...(old.ancestors||[]),old.revision] : [];
+        store.put({...session,ancestors:[...new Set([...ancestors,...merged])],revision:next,timestamp:Date.now()},readingId);
         done({revision:next});
       };
     });
@@ -79,9 +80,32 @@ export function matchingSlots(readings) {
   for (let n=1;n<=5;n++) {
     try {
       const data=JSON.parse(localStorage.getItem('qualis-artifex-save-'+n));
-      const id=matchReading(data,readings);
+      const id=data?.readingId?.startsWith('custom:') ? data.readingId : matchReading(data,readings);
       if (id) slots.set(id,[...(slots.get(id)||[]),n]);
     } catch { /* A damaged slot must not block other readings. */ }
   }
   return slots;
+}
+
+export const originalText = data => data.sourceText ?? data.linesOfWords
+  .map(line=>line.filter(word=>!word.annotationBracket).map(word=>word.text).join('')).join('\n');
+
+export function allReadings() {
+  return transaction('readonly',(store,done)=>{
+    const request=store.getAll();
+    request.onsuccess=()=>done(request.result);
+  });
+}
+
+export function receiveReading(data) {
+  return transaction('readwrite',(store,done)=>{
+    const check=store.get(data.readingId);
+    check.onsuccess=()=>{
+      const old=check.result;
+      if (old?.revision===data.revision || old?.ancestors?.includes(data.revision)) return done(false);
+      if (old && !data.ancestors.includes(old.revision)) return done('conflict');
+      store.put(data,data.readingId);
+      done(true);
+    };
+  });
 }

@@ -1,10 +1,11 @@
-import {savedIds,readNotes,matchingSlots} from './reading-notes.js?v=20261228-library';
+import {allReadings,originalText,readNotes,matchingSlots} from './reading-notes.js?v=20261228-personal';
 
 const shelves = [
   ['Latin 2/3', 'Vulgate, Hyginus, Eutropius, Augustine and Vergil', 'cicero-maccari.webp'],
   ['AP Latin', 'Pliny the Younger and Vergil', '../cultural-notes/images/vergil.jpg'],
   ['Caesar', 'De Bello Gallico', '../cultural-notes/images/figures/caesar-1-1-gallia-map.jpg'],
-  ['AP Projects', 'Selections by year', 'library.webp']
+  ['AP Projects', 'Selections by year', 'library.webp'],
+  ['My Passages', 'Latin you paste or gather and save', 'cicero.webp']
 ];
 const letters = [
   [9, 'The Eruption of Vesuvius'], [17, 'Pliny’s Escape'],
@@ -84,7 +85,9 @@ export function rememberReading(id) {
 
 export function ReadingLibrary({React,readings,value,onChoose,onOpen,onSlot}) {
   const h = React.createElement;
-  const rows = React.useMemo(()=>buildLibrary(readings,window.LATIN_COURSEPACK),[readings]);
+  const [custom,setCustom]=React.useState([]);
+  const builtIn = React.useMemo(()=>buildLibrary(readings,window.LATIN_COURSEPACK),[readings]);
+  const rows = [...builtIn,...custom];
   const dialog = React.useRef(), list = React.useRef(), search = React.useRef(), previous = React.useRef();
   const [shelf,setShelf] = React.useState(null), [query,setQuery] = React.useState('');
   const [preview,setPreview] = React.useState(null), [recent,setRecent] = React.useState([]);
@@ -100,16 +103,32 @@ export function ReadingLibrary({React,readings,value,onChoose,onOpen,onSlot}) {
     setSavedOnly(false);
     setSlots(matchingSlots(readings));
     setWarning('');
-    savedIds().then(setSaved).catch(()=>{
-      setSaved(new Set());
-      setWarning('Reading saves are unavailable in this browser. You can still use the numbered slots.');
-    });
-    setRecent(recentIds().map(id=>rows.find(r=>r.id===id)).filter(Boolean));
+    refreshLibrary();
     setShelf(null); setPreview(null); setQuery('');
     dialog.current.showModal();
     if (innerWidth<=640) dialog.current.querySelector('.rl-close').focus();
-    requestAnimationFrame(()=>{ list.current.scrollTop=0; if (innerWidth>640) search.current.focus(); });
+    requestAnimationFrame(()=>{ if (!list.current) return; list.current.scrollTop=0; if (innerWidth>640) search.current.focus(); });
   }
+  function refreshLibrary() {
+    allReadings().then(records=>{
+      setSaved(new Set(records.map(r=>r.readingId)));
+      const mine=records.filter(r=>r.readingId.startsWith('custom:')).sort((a,b)=>b.timestamp-a.timestamp).map(data=>{
+        const text=originalText(data);
+        return {id:data.readingId,title:data.title,text,shelf:4,collection:'My Passages',heading:'My Passages',
+          group:'Personal texts',index:fold(data.title),latin:fold(text)};
+      });
+      setCustom(mine);
+      setRecent(recentIds().map(id=>[...builtIn,...mine].find(r=>r.id===id)).filter(Boolean));
+    }).catch(()=>{
+      setSaved(new Set());
+      setWarning('Reading saves are unavailable in this browser. You can still use the numbered slots.');
+    });
+  }
+  React.useEffect(()=>{
+    const refresh=()=>{if(dialog.current?.open) refreshLibrary()};
+    window.addEventListener('library-synced',refresh);
+    return ()=>window.removeEventListener('library-synced',refresh);
+  },[builtIn]);
   function chooseShelf(n) {
     setShelf(n); setQuery(''); list.current.scrollTop=0;
     requestAnimationFrame(()=>list.current.focus());
@@ -135,6 +154,9 @@ export function ReadingLibrary({React,readings,value,onChoose,onOpen,onSlot}) {
   }
   function sections() {
     const items=rows.filter(r=>r.shelf===shelf);
+    if (shelf===4) return [h('section',null,h('h3',null,'My Passages'),
+      items.length ? items.map(r=>row(r)) :
+        h('p',null,'Paste Latin on the opening page, start annotating, then choose Save and give the passage a title.'))];
     return [...new Set(items.map(r=>r.heading))].map(heading=>{
       const subset=items.filter(r=>r.heading===heading);
       return h('section',{key:heading},h('h3',null,heading),
@@ -186,10 +208,43 @@ export function ReadingLibrary({React,readings,value,onChoose,onOpen,onSlot}) {
           h('div',{className:'rl-actions'},
             saved.has(preview.id) && button('rl-use',()=>openSaved(preview),'Open saved notes'),
             saved.has(preview.id) || slots.has(preview.id)
-              ? button(saved.has(preview.id)?'rl-clean':'rl-use',()=>{dialog.current.close();onOpen(preview.id,preview.text)},'Open clean copy')
+              ? button(saved.has(preview.id)?'rl-clean':'rl-use',()=>{dialog.current.close();onOpen(preview.id,preview.text,null,preview.title)},'Open clean copy')
               : button('rl-use',()=>{dialog.current.close();onChoose(preview.id,preview.text)},'Use this passage')),
           slots.has(preview.id) && h('div',{className:'rl-slots'},'Separate copies',
             ...slots.get(preview.id).map(n=>button('rl-clean',()=>{dialog.current.close();onSlot(n)},'Open slot '+n,{key:n}))),
-          h('small',{className:'rl-info'},'Save keeps one version per reading in this browser. Numbered slots are separate.')))));
+          h('small',{className:'rl-info'},'Save keeps this reading in your browser. Numbered slots are separate.')))));
 
+}
+
+// Native modal keeps keyboard focus inside the naming form, including on mobile.
+export function askPassageTitle(suggestion) {
+  return new Promise(resolve=>{
+    const dialog=document.createElement('dialog');
+    dialog.className='rl-dialog rl-title-dialog';
+    dialog.setAttribute('aria-labelledby','rl-save-heading');
+    dialog.innerHTML=`<form method="dialog">
+      <h3 id="rl-save-heading">Save to My Passages</h3>
+      <label>Passage title<input name="title" maxlength="120" required autocomplete="off"></label>
+      <small>Save the Latin text, annotations, translation and notes together.</small>
+      <div class="rl-actions">
+        <button type="button" class="rl-clean">Cancel</button>
+        <button type="submit" value="save" class="rl-use">Save passage</button>
+      </div>
+    </form>`;
+    const input=dialog.querySelector('input');
+    input.value=suggestion.slice(0,120);
+    const validate=()=>{dialog.querySelector('[type=submit]').disabled=!input.value.trim()};
+    input.oninput=validate;
+    validate();
+    dialog.querySelector('.rl-clean').onclick=()=>dialog.close();
+    dialog.onclose=()=>{
+      const title=dialog.returnValue==='save'?input.value.trim():null;
+      dialog.remove();
+      resolve(title);
+    };
+    document.body.append(dialog);
+    dialog.showModal();
+    input.focus();
+    input.select();
+  });
 }

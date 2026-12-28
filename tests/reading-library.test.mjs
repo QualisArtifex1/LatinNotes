@@ -41,3 +41,13 @@ assert.equal(matchReading(annotated,{...sources,Other:{Same:'arma virumque'}}),'
 assert.equal(matchReading({...annotated,readingId:'Vergil||One'},{Vergil:{One:'different words'}}),'');
 localStorage.getItem=key=>key.endsWith('-3')?JSON.stringify(annotated):null;
 assert.deepEqual(matchingSlots(sources).get('Vergil||One'),[3]);
+
+const {originalText}=await import('../reading-notes.js');
+assert.equal(originalText(annotated),'arma virumque');
+const custom={...annotated,readingId:'custom:example',sourceText:'arma  virumque\ncanō'};
+assert.equal(originalText(custom),custom.sourceText);
+localStorage.getItem=key=>key.endsWith('-4')?JSON.stringify(custom):null;
+assert.deepEqual(matchingSlots(sources).get(custom.readingId),[4]);
+assert(!read('index.html').includes('accounts.google.com/gsi/client'));
+assert(!read('drive-pilot.js').includes('client_secret'));
+console.log('PASS: original pasted text, independent custom slot identity, no Google login script in normal page markup.');

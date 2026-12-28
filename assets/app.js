@@ -1,5 +1,5 @@
-import { matchReading, saveNotes } from "../reading-notes.js?v=20261228-library";
-import { ReadingLibrary, rememberReading } from "../reading-library.js?v=20261228-library";
+import { matchReading, saveNotes, originalText } from "../reading-notes.js?v=20261228-personal";
+import { ReadingLibrary, rememberReading, askPassageTitle } from "../reading-library.js?v=20261228-personal";
 import { GatherText } from "../gather-text.js?v=20261117-gather-1";
 import { exportAnnotatedPdf } from "../pdf-export.js?v=20261122-qol-1";
 import { AuthorIntroduction } from "../before-you-read.js?v=20261228-library";
@@ -33,6 +33,11 @@ import {
   HOME_URL,
 } from "../enhancements.js?v=20261228-library";
 installGlobalEnhancements();
+// The query flag controls visibility only. Google restricts this OAuth
+// project to its explicit tester list. Ordinary visits load no Drive client.
+const drivePilot = new URLSearchParams(location.search).get("drive") === "test"
+  ? await import("../drive-pilot.js?v=20261228-personal").catch(() => null)
+  : null;
 import {
   ScansionBar,
   ScanMarksLayer,
@@ -13572,7 +13577,7 @@ mittere si velles, vel si componere scires.`,
                   React: W,
                   readings: zc,
                   value: ae,
-                  onOpen: (id, text, data) => T(text, id, data),
+                  onOpen: (id, text, data, title) => T(text, id, data, title),
                   onSlot: _,
                   onChoose: (id, text) => { le(id); G(text); },
                 }),
@@ -14750,7 +14755,8 @@ mittere si velles, vel si componere scires.`,
     const session = W.useMemo(() => ({
       linesOfWords: G, lines: le, translation: R, notes: F, fontSize: N,
       lineSpacing: fe, legend, ...reading,
-      title: reading.readingId?.split("||")[1] || passageTitle(G),
+      title: reading.customTitle || reading.readingId?.split("||")[1] ||
+        G.flat().filter(w=>w.text.trim() && !w.annotationBracket).slice(0,6).map(w=>w.text).join(" "),
     }), [G, le, R, F, N, fe, legend, reading]);
     W.useEffect(() => {
       if (_ !== "annotating" || !G.length) return;
@@ -14760,13 +14766,22 @@ mittere si velles, vel si componere scires.`,
       return () => clearTimeout(timer);
     }, [_, session]);
     const saveReading = async () => {
-      if (savingReading || !session.readingId) return;
+      if (savingReading) return;
+      let target=session;
+      if (!session.readingId) {
+        const title = await askPassageTitle(session.title);
+        if (!title) return;
+        target={...session,title,customTitle:title,readingId:"custom:"+crypto.randomUUID(),sourceText:originalText(session)};
+      }
       setSavingReading(true);
       try {
-        const revision = await saveNotes(session);
+        const revision = await saveNotes(target);
         if (revision) {
-          setReading(current => current === reading ? {...current, revision} : current);
-          flashMessage("Notes saved for " + session.title);
+          const {readingId,customTitle,sourceText}=target;
+          setReading(current => current === reading ? {readingId,customTitle,sourceText,revision} : current);
+          rememberReading(readingId);
+          drivePilot?.syncAfterSave();
+          flashMessage("Saved locally · " + target.title);
         }
       } catch {
         alert("Could not save this reading in this browser. Try Save to slot or download a snapshot.");
@@ -14848,7 +14863,7 @@ mittere si velles, vel si componere scires.`,
             X.altKey ||
             X.isComposing ||
             history.reading ||
-            de ||
+            de || document.querySelector(".rl-title-dialog[open]") ||
             m ||
             ft ||
             X.target.closest?.(
@@ -14940,11 +14955,11 @@ mittere si velles, vel si componere scires.`,
         ae(X), O([]), $(null), M(""), J(""), K(""), Y(!1), j(!1);
         setLegend({}), setGloss(null), setScanMode(!1), setCaseCheck(null), setConnectFrom(null);
       },
-      Qi = (z, readingId, saved) => {
+      Qi = (z, readingId, saved, customTitle) => {
         if (!z.trim()) return;
         if (saved) return restoreSession(saved, readingId);
         rememberReading(readingId);
-        setReading({readingId});
+        setReading({readingId,sourceText:readingId && !readingId.startsWith("custom:") ? undefined : z,customTitle:readingId?.startsWith("custom:") ? customTitle : undefined});
         Yt(z);
         H("annotating");
       },
@@ -15192,7 +15207,7 @@ mittere si velles, vel si componere scires.`,
         }
         try {
           const w = JSON.parse(Z);
-          restoreSession({...w, revision: undefined}, matchReading(w, zc));
+          restoreSession({...w, revision: undefined}, w.readingId?.startsWith("custom:") ? w.readingId : matchReading(w, zc));
           Be(`Opened Slot ${z}${w.title ? `: ${w.title}` : ""}`);
         } catch (w) {
           console.error("Failed to load session:", w),
@@ -15205,7 +15220,7 @@ mittere si velles, vel si componere scires.`,
       restoreSession = (w, readingId) => {
         history.reset();
         rememberReading(readingId);
-        setReading({readingId, revision:w.revision});
+        setReading({readingId, revision:w.revision, sourceText:w.sourceText, customTitle:w.customTitle});
         ae(w.linesOfWords);
         O(w.lines || []);
         M(w.translation || "");
@@ -15310,6 +15325,7 @@ mittere si velles, vel si componere scires.`,
                 }),
               ],
             }),
+        drivePilot && r.jsx(drivePilot.DriveBar, {React: W}),
         r.jsx(SnapshotPanel, {
           React: W,
           onSaveSlot: sn,
@@ -15325,7 +15341,7 @@ mittere si velles, vel si componere scires.`,
             lineSpacing: fe,
           },
           onLoad: (value) => {
-            setReading({readingId: value.readingId ?? matchReading({linesOfWords:value.words}, zc), revision:value.revision});
+            setReading({readingId: value.readingId ?? matchReading({linesOfWords:value.words}, zc), revision:value.revision, customTitle:value.customTitle, sourceText:value.sourceText});
             history.reset();
             ae(value.words);
             O(value.lines);
@@ -15524,7 +15540,7 @@ mittere si velles, vel si componere scires.`,
                             onAddNote: ln,
                             onLookupWord: it,
                             onSave: sn,
-                            onSaveReading: reading.readingId ? saveReading : null,
+                            onSaveReading: saveReading,
                             savingReading,
                             onLoad: Qu,
                             onDelete: Xu,
