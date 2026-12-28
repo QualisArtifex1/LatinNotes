@@ -62,7 +62,7 @@ export function SaveStatus({ React, status }) {
   const h = React.createElement;
   if (!status) return null;
   return h('span', { className: `qa-save-status ${status.ok ? '' : 'is-error'}`, 'aria-live': 'polite' },
-    status.ok ? `✓ Autosaved ${new Date(status.time).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })}` : '⚠ Not saved — storage full');
+    status.ok ? `✓ Draft autosaved ${new Date(status.time).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })}` : '⚠ Draft could not be saved');
 }
 
 // Hover card for a saved slot: which reading it is, its opening words, and when it was saved.

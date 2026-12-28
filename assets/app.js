@@ -1,6 +1,8 @@
+import { matchReading, saveNotes } from "../reading-notes.js?v=20261228-library";
+import { ReadingLibrary, rememberReading } from "../reading-library.js?v=20261228-library";
 import { GatherText } from "../gather-text.js?v=20261117-gather-1";
 import { exportAnnotatedPdf } from "../pdf-export.js?v=20261122-qol-1";
-import { AuthorIntroduction } from "../before-you-read.js?v=20261223-latin23";
+import { AuthorIntroduction } from "../before-you-read.js?v=20261228-library";
 import { SnapshotPanel } from "../snapshot.js?v=20261228-participle";
 import { NotesDrawer } from "../notes-drawer.js";
 import { CompactHeader } from "../compact-header.js?v=20261228-participle";
@@ -29,7 +31,7 @@ import {
   installGlobalEnhancements,
   flashMessage,
   HOME_URL,
-} from "../enhancements.js?v=20261228-participle";
+} from "../enhancements.js?v=20261228-library";
 installGlobalEnhancements();
 import {
   ScansionBar,
@@ -13535,15 +13537,9 @@ mittere si velles, vel si componere scires.`,
     const [L, G] = W.useState(""),
       [ae, le] = W.useState(""),
       [O, b] = W.useState(!1),
-      $ = (M) => {
-        const F = M.target.value;
-        if ((le(F), F)) {
-          const [J, oe] = F.split("||");
-          G(zc[J][oe]);
-        } else G("");
-      },
       R = (M) => {
-        M.preventDefault(), T(L);
+        M.preventDefault();
+        T(L, ae);
       };
     return r.jsxs("div", {
       className: "flex flex-col h-full qa-start",
@@ -13560,44 +13556,25 @@ mittere si velles, vel si componere scires.`,
             r.jsx("h2", { children: "Choose a passage" }),
             r.jsx("p", {
               children:
-                "Pick a reading from the list, gather one from The Latin Library, or paste your own Latin below.",
+                "Choose from the Reading Library, gather one from The Latin Library, or paste your own Latin below.",
             }),
           ],
         }),
         r.jsxs("form", {
           onSubmit: R,
+          "data-reading-key": ae.split("||")[1] || "",
           className: "flex-grow flex flex-col p-4 pt-0",
           children: [
             r.jsxs("div", {
               className: "mb-4",
               children: [
-                r.jsxs("select", {
+                r.jsx(ReadingLibrary, {
+                  React: W,
+                  readings: zc,
                   value: ae,
-                  onChange: $,
-                  className:
-                    "w-full p-2 border border-stone-300 dark:border-stone-600 rounded-md bg-stone-50 dark:bg-stone-800 focus:outline-none focus:ring-2 focus:ring-amber-500",
-                  children: [
-                    r.jsx("option", {
-                      value: "",
-                      children: "Choose a reading…",
-                    }),
-                    Object.keys(zc).map((M) =>
-                      r.jsx(
-                        "optgroup",
-                        {
-                          label: M,
-                          children: Object.keys(zc[M]).map((F) =>
-                            r.jsx(
-                              "option",
-                              { value: `${M}||${F}`, children: F },
-                              `${M}||${F}`,
-                            ),
-                          ),
-                        },
-                        M,
-                      ),
-                    ),
-                  ],
+                  onOpen: (id, text, data) => T(text, id, data),
+                  onSlot: _,
+                  onChoose: (id, text) => { le(id); G(text); },
                 }),
                 r.jsx(GatherText, {
                   React: W,
@@ -13869,6 +13846,8 @@ mittere si velles, vel si componere scires.`,
     onAddNote: le,
     onLookupWord: O,
     onSave: b,
+    onSaveReading,
+    savingReading,
     onLoad: $,
     onDelete: R,
     isWordSelected: M,
@@ -14027,6 +14006,14 @@ mittere si velles, vel si componere scires.`,
             "flex items-center gap-1 border-r border-stone-200 dark:border-stone-800 pr-3 relative",
           "data-tool-group": "Session",
           children: [
+            onSaveReading && r.jsx("button", {
+              type: "button",
+              disabled: savingReading,
+              className: "rl-save",
+              title: "Save notes for this reading in this browser",
+              onClick: () => { Y(false); j(false); setSheet(false); onSaveReading(); },
+              children: r.jsxs("span", { className: "qa-tool-inline", children: [r.jsx(Mp, {}), savingReading ? "Saving…" : "Save"] }),
+            }),
             r.jsxs("div", {
               className: "relative",
               children: [
@@ -14036,7 +14023,7 @@ mittere si velles, vel si componere scires.`,
                   },
                   className: `p-2 rounded-lg transition-colors ${he ? "bg-stone-200 dark:bg-stone-700" : "hover:bg-stone-100 dark:hover:bg-stone-800"} text-stone-600 dark:text-stone-400`,
                   title: "Save to one of 5 slots in this browser",
-                  children: r.jsxs("span", { className: "qa-tool-inline", children: [r.jsx(Mp, {}), "Save"] }),
+                  children: r.jsxs("span", { className: "qa-tool-inline", children: [onSaveReading ? null : r.jsx(Mp, {}), "Save to slot"] }),
                 }),
                 he &&
                   r.jsx("div", {
@@ -14073,7 +14060,7 @@ mittere si velles, vel si componere scires.`,
                   },
                   className: `p-2 rounded-lg transition-colors ${ee ? "bg-stone-200 dark:bg-stone-700" : "hover:bg-stone-100 dark:hover:bg-stone-800"} text-stone-600 dark:text-stone-400`,
                   title: "Open a saved slot",
-                  children: r.jsxs("span", { className: "qa-tool-inline", children: [r.jsx(Dp, {}), "Open"] }),
+                  children: r.jsxs("span", { className: "qa-tool-inline", children: [r.jsx(Dp, {}), "Open slot"] }),
                 }),
                 ee &&
                   r.jsx("div", {
@@ -14729,6 +14716,8 @@ mittere si velles, vel si componere scires.`,
       [connectFrom, setConnectFrom] = W.useState(null),
       [caseCheck, setCaseCheck] = W.useState(null),
       [studyDialog, setStudyDialog] = W.useState(null),
+      [reading, setReading] = W.useState({}),
+      [savingReading, setSavingReading] = W.useState(false),
       [saveStatus, setSaveStatus] = W.useState(null),
       [autosaveData, setAutosaveData] = W.useState(() => readAutosave());
     const [de, we] = W.useState(!1),
@@ -14757,24 +14746,34 @@ mittere si velles, vel si componere scires.`,
       _ === "annotating",
       de || m || ft,
     );
-    // Autosave the working passage a moment after every change.
+    // The recovery draft, numbered slots and the library have distinct destinations.
+    const session = W.useMemo(() => ({
+      linesOfWords: G, lines: le, translation: R, notes: F, fontSize: N,
+      lineSpacing: fe, legend, ...reading,
+      title: reading.readingId?.split("||")[1] || passageTitle(G),
+    }), [G, le, R, F, N, fe, legend, reading]);
     W.useEffect(() => {
       if (_ !== "annotating" || !G.length) return;
       const timer = setTimeout(() => {
-        const ok = writeAutosave({
-          linesOfWords: G,
-          lines: le,
-          translation: R,
-          notes: F,
-          fontSize: N,
-          lineSpacing: fe,
-          legend,
-          title: passageTitle(G),
-        });
-        setSaveStatus({ ok, time: Date.now() });
+        setSaveStatus({ ok: writeAutosave(session), time: Date.now() });
       }, 600);
       return () => clearTimeout(timer);
-    }, [_, G, le, R, F, N, fe, legend]);
+    }, [_, session]);
+    const saveReading = async () => {
+      if (savingReading || !session.readingId) return;
+      setSavingReading(true);
+      try {
+        const revision = await saveNotes(session);
+        if (revision) {
+          setReading(current => current === reading ? {...current, revision} : current);
+          flashMessage("Notes saved for " + session.title);
+        }
+      } catch {
+        alert("Could not save this reading in this browser. Try Save to slot or download a snapshot.");
+      } finally {
+        setSavingReading(false);
+      }
+    };
     // Only warn on leaving if the latest autosave failed.
     W.useEffect(() => {
       if (!saveStatus || saveStatus.ok) return;
@@ -14941,8 +14940,13 @@ mittere si velles, vel si componere scires.`,
         ae(X), O([]), $(null), M(""), J(""), K(""), Y(!1), j(!1);
         setLegend({}), setGloss(null), setScanMode(!1), setCaseCheck(null), setConnectFrom(null);
       },
-      Qi = (z) => {
-        z.trim() && (Yt(z), H("annotating"));
+      Qi = (z, readingId, saved) => {
+        if (!z.trim()) return;
+        if (saved) return restoreSession(saved, readingId);
+        rememberReading(readingId);
+        setReading({readingId});
+        Yt(z);
+        H("annotating");
       },
       Xi = (z) => {
         if (connectFrom) {
@@ -15160,30 +15164,14 @@ mittere si velles, vel si componere scires.`,
       ki = (z) => {
         const X = `qualis-artifex-save-${z}`;
         try {
-          const Z = {
-              linesOfWords: JSON.parse(JSON.stringify(G)),
-              lines: JSON.parse(JSON.stringify(le)),
-              translation: R,
-              notes: F,
-              timestamp: Date.now(),
-              fontSize: N,
-              lineSpacing: fe,
-              legend,
-              title: passageTitle(G),
-            },
-            w = JSON.stringify(Z);
-          if (
-            (localStorage.removeItem(X),
-            localStorage.setItem(X, w),
-            !localStorage.getItem(X))
-          )
-            throw new Error(
-              "Verification failed: Data not found in storage after write.",
-            );
+          // Slot copies don't own the library revision. Replacing a library save
+          // from one of these copies always requires confirmation.
+          const w = JSON.stringify({...session, revision: undefined, timestamp: Date.now()});
+          localStorage.setItem(X, w);
           const sa = [];
           for (let xt = 1; xt <= 5; xt++)
             localStorage.getItem(`qualis-artifex-save-${xt}`) && sa.push(xt);
-          Ne(sa), Be(`Saved to Slot ${z}: ${passageTitle(G)}`), S(!1), C(null), ue(null);
+          Ne(sa), Be(`Saved to Slot ${z}: ${session.title}`), S(!1), C(null), ue(null);
         } catch (Z) {
           console.error("Failed to save session:", Z),
             Z instanceof Error && Z.name === "QuotaExceededError"
@@ -15204,20 +15192,8 @@ mittere si velles, vel si componere scires.`,
         }
         try {
           const w = JSON.parse(Z);
-          history.reset();
-          w.linesOfWords && ae(w.linesOfWords),
-            w.lines && O(w.lines),
-            M(w.translation || ""),
-            J(w.notes || ""),
-            w.fontSize && V(w.fontSize),
-            w.lineSpacing && ye(w.lineSpacing),
-            setLegend(w.legend || {}),
-            $(null),
-            K(""),
-            Y(!1),
-            j(!1),
-            H("annotating"),
-            Be(`Opened Slot ${z}${w.title ? `: ${w.title}` : ""}`);
+          restoreSession({...w, revision: undefined}, matchReading(w, zc));
+          Be(`Opened Slot ${z}${w.title ? `: ${w.title}` : ""}`);
         } catch (w) {
           console.error("Failed to load session:", w),
             alert("Error loading saved session. The data might be corrupted.");
@@ -15226,21 +15202,26 @@ mittere si velles, vel si componere scires.`,
       Xu = (z) => {
         y(z), $e(!0);
       },
-      restoreAutosave = () => {
-        const w = autosaveData;
-        if (!w) return;
+      restoreSession = (w, readingId) => {
         history.reset();
-        ae(w.linesOfWords),
-          O(w.lines || []),
-          M(w.translation || ""),
-          J(w.notes || ""),
-          w.fontSize && V(window.innerWidth < 640 ? Math.min(w.fontSize, 30) : w.fontSize),
-          w.lineSpacing && ye(w.lineSpacing),
-          setLegend(w.legend || {}),
-          $(null),
-          H("annotating"),
-          setAutosaveData(null),
-          Be("Welcome back — your work is restored");
+        rememberReading(readingId);
+        setReading({readingId, revision:w.revision});
+        ae(w.linesOfWords);
+        O(w.lines || []);
+        M(w.translation || "");
+        J(w.notes || "");
+        if (w.fontSize) V(window.innerWidth < 640 ? Math.min(w.fontSize, 30) : w.fontSize);
+        if (w.lineSpacing != null) ye(w.lineSpacing);
+        setLegend(w.legend || {});
+        $(null); K(""); Y(false); j(false);
+        setCaseCheck(null); setSelectedMark(null); setConnectFrom(null); setGloss(null);
+        H("annotating");
+        setAutosaveData(null);
+      },
+      restoreAutosave = () => {
+        if (!autosaveData) return;
+        restoreSession(autosaveData, autosaveData.readingId ?? matchReading(autosaveData, zc));
+        Be("Welcome back — your work is restored");
       },
       discardAutosave = () => {
         clearAutosave(), setAutosaveData(null);
@@ -15334,6 +15315,7 @@ mittere si velles, vel si componere scires.`,
           onSaveSlot: sn,
           savedSlots: be,
           session: {
+            ...reading,
             legend,
             words: G,
             lines: le,
@@ -15343,6 +15325,7 @@ mittere si velles, vel si componere scires.`,
             lineSpacing: fe,
           },
           onLoad: (value) => {
+            setReading({readingId: value.readingId ?? matchReading({linesOfWords:value.words}, zc), revision:value.revision});
             history.reset();
             ae(value.words);
             O(value.lines);
@@ -15541,6 +15524,8 @@ mittere si velles, vel si componere scires.`,
                             onAddNote: ln,
                             onLookupWord: it,
                             onSave: sn,
+                            onSaveReading: reading.readingId ? saveReading : null,
+                            savingReading,
                             onLoad: Qu,
                             onDelete: Xu,
                             isWordSelected: !!b && !history.reading,

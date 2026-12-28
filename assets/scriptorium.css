@@ -72,7 +72,7 @@
 .qa-start-heading h2:after{display:block;content:"";height:14px;width:195px;background:url(vine.svg) center/contain no-repeat;margin:10px auto}
 .qa-start-heading p{font:17px/1.42 Georgia,serif;max-width:47ch;margin:auto;text-wrap:balance;color:var(--qa-muted)}
 #root form:has(.gather-text-control){padding:0;min-height:auto;overflow:visible}
-.qa-start select,.qa-start textarea{
+.qa-start textarea{
  border-radius:5px;border:1px solid var(--qa-gold);color:var(--qa-ink);background:var(--qa-paper)!important;
  box-shadow:inset 0 2px 7px #47200012,0 1px #fff3;min-height:45px
 }
@@ -132,17 +132,9 @@ body:has(#library) button.primary{font-size:16px;padding:8px 16px!important}
  .qa-start-heading h2:after{margin:4px auto}
  .qa-start-heading p{font-size:15px}
 }
-/* Keep the built-in picker and the start-screen controls in the same palette. */
+/* Start-screen controls. */
 #root main:has(.qa-start){padding-bottom:0!important}
 #root .qa-start{scrollbar-color:var(--qa-gold) var(--qa-gold-soft);scrollbar-width:thin}
-#root .qa-reading-picker :is(.qa-reading-picker-button,.qa-reading-picker-panel,.qa-reading-picker-search){
- background:var(--qa-paper);border-color:var(--qa-line);color:var(--qa-ink)
-}
-#root .qa-reading-picker .qa-reading-picker-button{border-color:var(--qa-gold)}
-#root .qa-reading-picker .qa-reading-picker-group{color:var(--qa-muted)}
-#root .qa-reading-picker :is(.qa-reading-picker-folder,.qa-reading-picker-back){color:var(--qa-red);font-weight:700}
-#root .qa-reading-picker .qa-reading-picker-back{border-bottom:1px solid var(--qa-line)}
-#root .qa-reading-picker-option:is(:hover,:focus,[aria-selected=true]){background:var(--qa-gold-soft);color:var(--qa-ink)}
 #root .snapshot-bar .before-you-read>summary{
  color:var(--qa-ink);background:var(--qa-paper);border-color:var(--qa-line);border-radius:5px
 }
