@@ -132,7 +132,7 @@ export async function restoreBackup(file,catalog) {
   window.dispatchEvent(new Event('library-synced'));
 }
 
-export function BackupControls({React,readings,onRestored,current,drivePilot}) {
+export function BackupControls({React,readings,onRestored,current}) {
   const h=React.createElement;
   const input=React.useRef(), dialog=React.useRef();
   const [file,setFile]=React.useState(null), [busy,setBusy]=React.useState(false), [message,setMessage]=React.useState('');
@@ -159,7 +159,6 @@ export function BackupControls({React,readings,onRestored,current,drivePilot}) {
     close();
     run(async()=>{
       const ids=new Set(Object.entries(readings).flatMap(([author,items])=>Object.keys(items).map(title=>author+'||'+title)));
-      if (drivePilot && !drivePilot.pauseForRestore()) return 'Wait for Google Drive to finish, then choose the backup again.';
       await restoreBackup(backup,ids);
       onRestored();
       return 'Restored · '+summary(backup)+'.';
@@ -179,7 +178,6 @@ export function BackupControls({React,readings,onRestored,current,drivePilot}) {
           h('strong',null,summary(file)),
           h('p',null,'This replaces every saved reading, My Passages, all five slots and the draft in this browser. Anything missing from the file will be removed.'),
           h('p',null,'Close other Latin Notes tabs first. Only restore a file you trust. This cannot be undone.'),
-          drivePilot && h('p',null,'Drive will disconnect. Its files will stay unchanged and can return if you reconnect.'),
           h('div',{className:'rl-actions'},h('button',{type:'button',className:'rl-clean',onClick:close},'Cancel'),
             h('button',{type:'button',className:'rl-use',onClick:restore},'Replace everything'))))),
     (message||busy) && h('small',{role:'status'},busy?'Working…':message));

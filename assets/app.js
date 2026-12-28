@@ -1,4 +1,4 @@
-import { BackupControls } from "../library-backup.js?v=20261228-backup";
+import { BackupControls } from "../library-backup.js?v=20261228-manual";
 import { matchReading, saveNotes, originalText } from "../reading-notes.js?v=20261228-backup";
 import { ReadingLibrary, rememberReading, askPassageTitle } from "../reading-library.js?v=20261228-backup";
 import { GatherText } from "../gather-text.js?v=20261117-gather-1";
@@ -34,11 +34,6 @@ import {
   HOME_URL,
 } from "../enhancements.js?v=20261228-library";
 installGlobalEnhancements();
-// The query flag controls visibility only. Google restricts this OAuth
-// project to its explicit tester list. Ordinary visits load no Drive client.
-const drivePilot = new URLSearchParams(location.search).get("drive") === "test"
-  ? await import("../drive-pilot.js?v=20261228-backup").catch(() => null)
-  : null;
 import {
   ScansionBar,
   ScanMarksLayer,
@@ -13623,7 +13618,7 @@ mittere si velles, vel si componere scires.`,
                       }),
                   ],
                 }),
-                r.jsx(BackupControls, { React: W, readings: zc, onRestored: onBackupRestored, drivePilot }),
+                r.jsx(BackupControls, { React: W, readings: zc, onRestored: onBackupRestored }),
                 O &&
                   r.jsx("div", {
                     className:
@@ -14782,7 +14777,6 @@ mittere si velles, vel si componere scires.`,
           const {readingId,customTitle,sourceText}=target;
           setReading(current => current === reading ? {readingId,customTitle,sourceText,revision} : current);
           rememberReading(readingId);
-          drivePilot?.syncAfterSave();
           flashMessage("Saved locally · " + target.title);
         }
       } catch {
@@ -15327,7 +15321,6 @@ mittere si velles, vel si componere scires.`,
                 }),
               ],
             }),
-        drivePilot && r.jsx(drivePilot.DriveBar, {React: W}),
         r.jsx(SnapshotPanel, {
           React: W,
           onSaveSlot: sn,

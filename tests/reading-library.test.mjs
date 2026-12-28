@@ -48,6 +48,7 @@ const custom={...annotated,readingId:'custom:example',sourceText:'arma  virumque
 assert.equal(originalText(custom),custom.sourceText);
 localStorage.getItem=key=>key.endsWith('-4')?JSON.stringify(custom):null;
 assert.deepEqual(matchingSlots(sources).get(custom.readingId),[4]);
-assert(!read('index.html').includes('accounts.google.com/gsi/client'));
-assert(!read('drive-pilot.js').includes('client_secret'));
-console.log('PASS: original pasted text, independent custom slot identity, no Google login script in normal page markup.');
+for (const path of ['index.html','assets/app.js','library-backup.js']) {
+  assert.doesNotMatch(read(path), /drive-pilot|drivePilot|accounts\.google\.com\/gsi|googleapis\.com\/drive/i);
+}
+console.log('PASS: pasted text, independent custom slot identity and no Drive integration.');
