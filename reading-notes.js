@@ -109,3 +109,29 @@ export function receiveReading(data) {
     };
   });
 }
+
+// Stage library changes in one transaction. Only touch the small localStorage
+// records once all inserts succeeded. A failed write aborts the library changes.
+export async function replaceReadings(records, updateStorage) {
+  const db=await openDatabase();
+  try {
+    await new Promise((resolve,reject)=>{
+      const tx=db.transaction('readings','readwrite');
+      const store=tx.objectStore('readings');
+      let undo, failure;
+      tx.oncomplete=()=>resolve();
+      tx.onabort=()=>{
+        try { undo?.(); } catch (error) { failure=error; }
+        reject(failure || tx.error || Error('Restore aborted'));
+      };
+      try {
+        store.clear();
+        for (const record of records) store.add(record,record.readingId);
+        store.count().onsuccess=()=>{
+          try { undo=updateStorage(); }
+          catch(error) { failure=error; tx.abort(); }
+        };
+      } catch(error) { failure=error; tx.abort(); }
+    });
+  } finally { db.close(); }
+}

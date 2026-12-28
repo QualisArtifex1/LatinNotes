@@ -1,9 +1,10 @@
-import { matchReading, saveNotes, originalText } from "../reading-notes.js?v=20261228-personal";
-import { ReadingLibrary, rememberReading, askPassageTitle } from "../reading-library.js?v=20261228-personal";
+import { BackupControls } from "../library-backup.js?v=20261228-backup";
+import { matchReading, saveNotes, originalText } from "../reading-notes.js?v=20261228-backup";
+import { ReadingLibrary, rememberReading, askPassageTitle } from "../reading-library.js?v=20261228-backup";
 import { GatherText } from "../gather-text.js?v=20261117-gather-1";
 import { exportAnnotatedPdf } from "../pdf-export.js?v=20261122-qol-1";
 import { AuthorIntroduction } from "../before-you-read.js?v=20261228-library";
-import { SnapshotPanel } from "../snapshot.js?v=20261228-participle";
+import { SnapshotPanel } from "../snapshot.js?v=20261228-backup";
 import { NotesDrawer } from "../notes-drawer.js";
 import { CompactHeader } from "../compact-header.js?v=20261228-participle";
 import {
@@ -36,7 +37,7 @@ installGlobalEnhancements();
 // The query flag controls visibility only. Google restricts this OAuth
 // project to its explicit tester list. Ordinary visits load no Drive client.
 const drivePilot = new URLSearchParams(location.search).get("drive") === "test"
-  ? await import("../drive-pilot.js?v=20261228-personal").catch(() => null)
+  ? await import("../drive-pilot.js?v=20261228-backup").catch(() => null)
   : null;
 import {
   ScansionBar,
@@ -13538,7 +13539,7 @@ mittere si velles, vel si componere scires.`,
     window.LATIN_LESSON_READINGS,
     window.LATIN_COURSEPACK_READINGS,
   ),
-  Op = ({ onStartAnnotating: T, onLoad: _, onDelete: H, savedSlots: f, autosave: AS, onRestore: onRestoreAS, onDiscard: onDiscardAS }) => {
+  Op = ({ onStartAnnotating: T, onBackupRestored, onLoad: _, onDelete: H, savedSlots: f, autosave: AS, onRestore: onRestoreAS, onDiscard: onDiscardAS }) => {
     const [L, G] = W.useState(""),
       [ae, le] = W.useState(""),
       [O, b] = W.useState(!1),
@@ -13622,6 +13623,7 @@ mittere si velles, vel si componere scires.`,
                       }),
                   ],
                 }),
+                r.jsx(BackupControls, { React: W, readings: zc, onRestored: onBackupRestored, drivePilot }),
                 O &&
                   r.jsx("div", {
                     className:
@@ -15329,6 +15331,7 @@ mittere si velles, vel si componere scires.`,
         r.jsx(SnapshotPanel, {
           React: W,
           onSaveSlot: sn,
+          backupButton: _ === "annotating" && r.jsx(BackupControls, { React: W, current: session }),
           savedSlots: be,
           session: {
             ...reading,
@@ -15510,6 +15513,10 @@ mittere si velles, vel si componere scires.`,
                       "max-w-4xl w-full mx-auto flex-grow rounded-2xl bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 shadow-2xl overflow-hidden animate-fadeInUp",
                     children: r.jsx(Op, {
                       onStartAnnotating: Qi,
+                      onBackupRestored: () => {
+                        Ne([1,2,3,4,5].filter(n => localStorage.getItem("qualis-artifex-save-"+n)));
+                        setAutosaveData(readAutosave());
+                      },
                       onLoad: Qu,
                       onDelete: Xu,
                       savedSlots: be,

@@ -94,3 +94,11 @@
  .pilot-bar span {max-width:100%;overflow-wrap:anywhere}
  .rl-title-dialog .rl-actions {flex-direction:column-reverse}
 }
+.ln-backup {display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:5px 14px;color:var(--qa-muted);font:600 13px/1.4 Inter,system-ui}
+.ln-backup>button {color:var(--qa-red);text-decoration:underline;text-underline-offset:3px;padding:6px 2px}
+.ln-backup>button:hover {color:var(--qa-ink)}
+.ln-backup small {flex-basis:100%;font-size:12px;text-align:center}
+.ln-backup .ln-restore {max-width:465px;padding:22px}
+.ln-restore p {margin:13px 0;font-size:14px}
+.ln-restore .rl-use {background:#882f20;color:white}
+.qa-share-dialog .ln-backup {margin-top:10px}

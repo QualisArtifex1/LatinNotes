@@ -1,4 +1,4 @@
-import {allReadings,originalText,readNotes,matchingSlots} from './reading-notes.js?v=20261228-personal';
+import {allReadings,originalText,readNotes,matchingSlots} from './reading-notes.js?v=20261228-backup';
 
 const shelves = [
   ['Latin 2/3', 'Vulgate, Hyginus, Eutropius, Augustine and Vergil', 'cicero-maccari.webp'],

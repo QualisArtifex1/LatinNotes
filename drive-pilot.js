@@ -1,4 +1,4 @@
-import {allReadings,receiveReading,readNotes,saveNotes} from './reading-notes.js?v=20261228-personal';
+import {allReadings,receiveReading,readNotes,saveNotes} from './reading-notes.js?v=20261228-backup';
 const clientId='877862035517-7ib2vm7qbgbr46vjlbbq5jctm5kvpg4u.apps.googleusercontent.com';
 const scope='https://www.googleapis.com/auth/drive.appdata';
 const api='https://www.googleapis.com/drive/v3/files';
@@ -122,4 +122,10 @@ export function DriveBar({React}){
     h('span',{role:'status'},message),
     h('button',{type:'button',disabled:running||!ready||waiting,onClick:()=>connected()?sync():connect()},active?'Sync now':'Connect Google Drive'),
     active&&h('button',{type:'button',disabled:running,onClick:()=>disconnect()},'Disconnect'));
+}
+
+export function pauseForRestore() {
+  if(running || waiting) return false;
+  disconnect('Local only');
+  return true;
 }

@@ -1,18 +1,18 @@
 import {BeforeYouRead} from './before-you-read.js?v=20261223-latin23';
 export const SNAPSHOT_APP_URL="https://notes.qualisartifex.com/";
 const LIMIT=2_000_000;
-export function validateSnapshot(data) {
+export function validateSnapshot(data,{backup=false}={}) {
  if(data?.format!=='latin-notes-snapshot'||data.version!==1)throw Error('This is not a supported Latin Notes snapshot.');
  const s=data.session, ids=new Set();
- if(!s||!Array.isArray(s.words)||s.words.length>5000||!Array.isArray(s.lines)||s.lines.length>10000)throw Error('Invalid passage or connections.');
+ if(!s||!Array.isArray(s.words)||(!backup && s.words.length>5000)||!Array.isArray(s.lines)||(!backup && s.lines.length>10000))throw Error('Invalid passage or connections.');
  let count=0;
  const words=s.words.map(row=>{if(!Array.isArray(row))throw Error('Invalid passage.');return row.map(w=>{
- if(++count>20000||typeof w.id!=='string'||ids.has(w.id)||typeof w.text!=='string')throw Error('Invalid word data.');ids.add(w.id);
+ if((!backup && ++count>20000)||typeof w.id!=='string'||ids.has(w.id)||typeof w.text!=='string')throw Error('Invalid word data.');ids.add(w.id);
  const clean={id:w.id,text:w.text};
  for(const key of ['highlight','marker','interlinearNote'])if(w[key]!==undefined){if(typeof w[key]!=='string')throw Error('Invalid annotation.');clean[key]=w[key];}
  if(clean.highlight&&!['red','green','blue','yellow','purple','orange'].includes(clean.highlight))throw Error('Invalid highlight.');
  for(const key of ['underline','participle','annotationBracket'])if(w[key]!==undefined)clean[key]=!!w[key];
- if(Array.isArray(w.scanMarks)){const marks=w.scanMarks.filter(m=>m&&typeof m.id==='string'&&['L','S','F','X','U'].includes(m.t)&&Number.isFinite(m.x)).slice(0,40).map(m=>({id:m.id.slice(0,64),t:m.t,x:Math.min(1.6,Math.max(-0.6,m.x))}));if(marks.length)clean.scanMarks=marks;}
+ if(Array.isArray(w.scanMarks)){const marks=w.scanMarks.filter(m=>m&&typeof m.id==='string'&&['L','S','F','X','U'].includes(m.t)&&Number.isFinite(m.x)).slice(0,backup?undefined:40).map(m=>({id:m.id.slice(0,64),t:m.t,x:Math.min(1.6,Math.max(-0.6,m.x))}));if(marks.length)clean.scanMarks=marks;}
  return clean;
  });});
  const lineIds=new Set();const lines=s.lines.map(l=>{if(typeof l.id!=='string'||lineIds.has(l.id)||!ids.has(l.fromWordId)||!ids.has(l.toWordId))throw Error('Invalid connection.');lineIds.add(l.id);return {id:l.id,fromWordId:l.fromWordId,toWordId:l.toWordId};});
@@ -40,7 +40,7 @@ const NAME_KEY='qa-share-name';
 function readingName(){try{const k=localStorage.getItem('qa-commentary-current-reading');return k?(k.includes('||')?k.split('||')[1]:k):'latin-notes'}catch{return 'latin-notes'}}
 const slug=t=>t.replace(/[^A-Za-z0-9]+/g,'-').replace(/^-|-$/g,'')||'latin-notes';
 
-export function SnapshotPanel({React,session,onLoad,onSaveSlot,savedSlots=[]}) {
+export function SnapshotPanel({React,session,onLoad,onSaveSlot,savedSlots=[],backupButton}) {
  const h=React.createElement;
  const [open,setOpen]=React.useState(false),[tab,setTab]=React.useState('send'),[status,setStatus]=React.useState('');
  const [name,setName]=React.useState(()=>{try{return localStorage.getItem(NAME_KEY)||''}catch{return ''}});
@@ -103,7 +103,8 @@ export function SnapshotPanel({React,session,onLoad,onSaveSlot,savedSlots=[]}) {
      h('div',{className:'qa-share-actions'},
       h('button',{type:'button',className:'qa-btn qa-btn-primary',onClick:copyLink,disabled:busy},'Copy link'),
       h('button',{type:'button',className:'qa-btn',onClick:download},'Download file')),
-     h('p',{role:'status',className:'qa-share-status'},status),
+     backupButton,
+    h('p',{role:'status',className:'qa-share-status'},status),
      manual&&h('textarea',{readOnly:true,value:manual,className:'qa-manual-link','aria-label':'Shared link',onFocus:e=>e.target.select()}),
      h('p',{className:'qa-share-note'},'Sends a copy of the passage with your highlights, connections, notes, translation, and color key. No account or upload — anyone with the link or file can open it.')))
    :h('div',{role:'tabpanel'},
