@@ -5,6 +5,8 @@ const {SNAPSHOT_APP_URL,encodeSnapshot,decodeSnapshot,validateSnapshot}=await im
 assert.equal(SNAPSHOT_APP_URL,'https://notes.qualisartifex.com/');
 assert(source.includes('new URL(SNAPSHOT_APP_URL)'));
 const session={words:[[{id:'a',text:'parva',highlight:'blue',marker:'①',interlinearNote:'agrees with corpora'},{id:'b',text:'corpora',underline:true}]],lines:[{id:'c',fromWordId:'a',toWordId:'b'}],translation:'Small bodies',notes:'Neuter plural — evidence.',fontSize:48,lineSpacing:32};
+const marked = { ...session, words: [[{id:'a',text:'Aeneas',highlight:'red'}, {id:'b',text:'volvens',highlight:'red',participle:true}]] };
+assert.deepEqual((await decodeSnapshot((await encodeSnapshot(marked)).code)).session,marked);
 const {code}=await encodeSnapshot(session);assert.deepEqual((await decodeSnapshot(code)).session,session);
 await assert.rejects(()=>decodeSnapshot('invalid!'));
 assert.throws(()=>validateSnapshot({format:'latin-notes-snapshot',version:99}));

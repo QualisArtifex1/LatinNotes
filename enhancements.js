@@ -48,7 +48,7 @@ export function RestoreBanner({ React, data, onRestore, onDiscard }) {
   const h = React.createElement;
   if (!data) return null;
   const words = data.linesOfWords.flat();
-  const marked = words.filter(w => w.highlight || w.underline || w.marker || w.interlinearNote).length;
+  const marked = words.filter(w => w.highlight || w.underline || w.participle || w.marker || w.interlinearNote).length;
   return h('div', { className: 'qa-restore', role: 'status' },
     h('div', null,
       h('strong', null, 'Continue where you left off?'),
@@ -72,7 +72,7 @@ export function slotSummary(slot) {
     if (!data || !Array.isArray(data.linesOfWords)) return null;
     const words = data.linesOfWords.flat().filter(w => w.text.trim() && !w.annotationBracket);
     const snippet = words.slice(0, 8).map(w => w.text).join(' ') + (words.length > 8 ? ' …' : '');
-    const marked = words.filter(w => w.highlight || w.underline || w.marker || w.interlinearNote).length;
+    const marked = words.filter(w => w.highlight || w.underline || w.participle || w.marker || w.interlinearNote).length;
     return { title: data.title || null, snippet, marked, time: data.timestamp ? timeLabel(data.timestamp) : null };
   } catch { return null; }
 }
@@ -192,7 +192,7 @@ export function readToolsHidden() { try { return localStorage.getItem(TOOLS_KEY)
 export function writeToolsHidden(v) { try { localStorage.setItem(TOOLS_KEY, v ? '1' : '0'); } catch {} }
 
 // Shown above the selected word while the toolbar is hidden.
-export function FloatingPalette({ React, wordId, current, legend, onHighlight, onUnderline, onLookup, onNote, onClear, onConnect, canLookup }) {
+export function FloatingPalette({ React, wordId, current, legend, onHighlight, onUnderline, onParticiple, onLookup, onNote, onClear, onConnect, canLookup }) {
   const h = React.createElement;
   const [pos, setPos] = React.useState(null);
   const box = React.useRef(null);
@@ -219,6 +219,7 @@ export function FloatingPalette({ React, wordId, current, legend, onHighlight, o
     COLORS.map(c => tool('', `${legendFor(legend)[c]} [${c[0].toUpperCase()}]`, () => onHighlight(c), { key: c, className: `qa-palette-color qa-highlight-${c} ${current?.highlight === c ? 'is-on' : ''}` })),
     h('span', { className: 'qa-palette-sep' }),
     tool('U', 'Underline [U]', onUnderline, { className: `qa-palette-u ${current?.underline ? 'is-on' : ''}` }),
+    tool('P', 'Participle [Shift + U]', onParticiple, { 'aria-pressed': !!current?.participle, className: `qa-palette-u qa-dashed-glyph ${current?.participle ? 'is-on' : ''}` }),
     tool('📖', 'Look up [L]', onLookup, { disabled: !canLookup }),
     tool('✎', 'Interlinear note [N]', onNote),
     onConnect && tool('🔗', 'Connect to another word', onConnect, { className: 'qa-mobile-only' }),
@@ -229,7 +230,7 @@ export function FloatingPalette({ React, wordId, current, legend, onHighlight, o
 const SHORTCUTS = [
   ['Click a word', 'Select it'], ['Drag word → word', 'Connect two words'],
   ['R O Y G B P', 'Highlight red / orange / yellow / green / blue / purple (default: nominative / dative / vocative / genitive / accusative / ablative)'],
-  ['U', 'Underline'], ['1 – 5', 'Add marker ① – ⑤'], ['Shift + A  Shift + B  Shift + C', 'Add marker Ⓐ Ⓑ Ⓒ'], ['\\', 'Bold divider line after the word'], ['[  ]', 'Square brackets'], ['<  >', 'Caret brackets'],
+  ['U', 'Underline'], ['Shift + U', 'Participle (dashed underline)'], ['1 – 5', 'Add marker ① – ⑤'], ['Shift + A  Shift + B  Shift + C', 'Add marker Ⓐ Ⓑ Ⓒ'], ['\\', 'Bold divider line after the word'], ['[  ]', 'Square brackets'], ['<  >', 'Caret brackets'],
   ['T', 'Hide / show the toolbar'], ['C', 'Turn commentary on / off'], ['V  L', 'Quick dictionary look-up'], ['N', 'Add interlinear note'], ['Backspace  X', 'Clear marks on word'],
   ['Space', 'Skip to next word'], ['← → ↑ ↓', 'Move to the previous / next word, or the word above / below'], ['Esc', 'Close popups'],
   ['Ctrl/Cmd + Z', 'Undo'], ['Ctrl/Cmd + Shift + Z', 'Redo'], ['Alt/Option + Shift + R', 'Reading view'], ['?', 'Show this list'],

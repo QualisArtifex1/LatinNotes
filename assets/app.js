@@ -1,9 +1,9 @@
 import { GatherText } from "../gather-text.js?v=20261117-gather-1";
 import { exportAnnotatedPdf } from "../pdf-export.js?v=20261122-qol-1";
 import { AuthorIntroduction } from "../before-you-read.js?v=20261223-latin23";
-import { SnapshotPanel } from "../snapshot.js?v=20261223-latin23";
+import { SnapshotPanel } from "../snapshot.js?v=20261228-participle";
 import { NotesDrawer } from "../notes-drawer.js";
-import { CompactHeader } from "../compact-header.js?v=20261202-steady-7";
+import { CompactHeader } from "../compact-header.js?v=20261228-participle";
 import {
   useEditorHistory,
   EditorActions,
@@ -29,7 +29,7 @@ import {
   installGlobalEnhancements,
   flashMessage,
   HOME_URL,
-} from "../enhancements.js?v=20261202-steady-7";
+} from "../enhancements.js?v=20261228-participle";
 installGlobalEnhancements();
 import {
   ScansionBar,
@@ -13859,6 +13859,8 @@ mittere si velles, vel si componere scires.`,
   Kp = ({
     onHighlight: T,
     onUnderline: _,
+    onParticiple,
+    participleActive,
     onMarker: H,
     onBracket: f,
     onClear: L,
@@ -13944,6 +13946,15 @@ mittere si velles, vel si componere scires.`,
                 "p-2 rounded-lg hover:bg-stone-100 dark:hover:bg-stone-800 transition-colors disabled:opacity-30",
               title: "Underline [U]",
               children: [r.jsx("span", { className: "qa-underline-glyph", children: "U" }), r.jsx("span", { className: "qa-phone-label", children: "Underline" })],
+            }),
+            r.jsxs("button", {
+              onClick: onParticiple,
+              disabled: !M,
+              "aria-pressed": participleActive,
+              "aria-label": "Participle",
+              title: "Participle [Shift + U]",
+              className: "qa-participle-button p-2 rounded-lg hover:bg-stone-100 dark:hover:bg-stone-800 disabled:opacity-30",
+              children: [r.jsx("span", { className: "qa-underline-glyph qa-dashed-glyph", children: "P" }), r.jsx("span", { className: "qa-phone-label", children: "Participle" })],
             }),
             r.jsxs("button", {
               onClick: O,
@@ -14400,7 +14411,7 @@ mittere si velles, vel si componere scires.`,
                     );
                   const E = /^[\[\]<>┃]$/.test(j.text),
                     K = j.highlight ? Cp[j.highlight] : "",
-                    be = j.underline
+                    be = j.participle ? "qa-participle" : j.underline
                       ? "underline decoration-[3px] decoration-amber-600/40 underline-offset-4"
                       : "",
                     _e =
@@ -14853,6 +14864,11 @@ mittere si velles, vel si componere scires.`,
             moveSelection(ARROWS[X.key]);
             return;
           }
+          if (X.shiftKey && X.key.toLowerCase() === "u") {
+            X.preventDefault();
+            if (!X.repeat) toggleParticiple();
+            return;
+          }
           if (X.shiftKey && /^[abc]$/i.test(X.key)) {
             X.preventDefault();
             Rt({ a: "Ⓐ", b: "Ⓑ", c: "Ⓒ" }[X.key.toLowerCase()]);
@@ -14985,7 +15001,11 @@ mittere si velles, vel si componere scires.`,
         Ua((X) => ({ ...X, highlight: X.highlight === z ? void 0 : z })), na();
       },
       ti = () => {
-        Ua((z) => ({ ...z, underline: !z.underline })), na();
+        Ua((z) => ({ ...z, underline: !z.underline, participle: void 0 })), na();
+      },
+      toggleParticiple = () => {
+        // Leave the selection in place for the case highlight, which advances it.
+        Ua((word) => ({ ...word, participle: word.participle ? void 0 : true, underline: void 0 }));
       },
       Rt = (z) => {
         Ua((X) => ({ ...X, marker: X.marker === z ? void 0 : z })), na();
@@ -15084,6 +15104,7 @@ mittere si velles, vel si componere scires.`,
               ...Z,
               highlight: void 0,
               underline: void 0,
+              participle: void 0,
               interlinearNote: void 0,
               marker: void 0,
             })),
@@ -15510,7 +15531,8 @@ mittere si velles, vel si componere scires.`,
                         !history.reading &&
                           r.jsx(Kp, {
                             onHighlight: Zi,
-                            onUnderline: ti,
+                            onUnderline: ti, onParticiple: toggleParticiple,
+                            participleActive: !!Ut?.participle,
                             onMarker: Rt,
                             onBracket: Ra,
                             onClear: Vi,
@@ -15658,7 +15680,7 @@ mittere si velles, vel si componere scires.`,
                 current: Ut,
                 legend,
                 onHighlight: Zi,
-                onUnderline: ti,
+                onUnderline: ti, onParticiple: toggleParticiple,
                 onLookup: it,
                 onNote: ln,
                 onClear: Vi,

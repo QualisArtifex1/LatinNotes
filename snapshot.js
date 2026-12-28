@@ -11,7 +11,7 @@ export function validateSnapshot(data) {
  const clean={id:w.id,text:w.text};
  for(const key of ['highlight','marker','interlinearNote'])if(w[key]!==undefined){if(typeof w[key]!=='string')throw Error('Invalid annotation.');clean[key]=w[key];}
  if(clean.highlight&&!['red','green','blue','yellow','purple','orange'].includes(clean.highlight))throw Error('Invalid highlight.');
- for(const key of ['underline','annotationBracket'])if(w[key]!==undefined)clean[key]=!!w[key];
+ for(const key of ['underline','participle','annotationBracket'])if(w[key]!==undefined)clean[key]=!!w[key];
  if(Array.isArray(w.scanMarks)){const marks=w.scanMarks.filter(m=>m&&typeof m.id==='string'&&['L','S','F','X','U'].includes(m.t)&&Number.isFinite(m.x)).slice(0,40).map(m=>({id:m.id.slice(0,64),t:m.t,x:Math.min(1.6,Math.max(-0.6,m.x))}));if(marks.length)clean.scanMarks=marks;}
  return clean;
  });});
